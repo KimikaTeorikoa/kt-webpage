@@ -2,22 +2,28 @@
 
 next:
   entries:
-    - iso: "2026-11-06"
-      date: "November 6th, 10:00"
-      place: "DIPC, Josebe Olarra Seminar Room"
+    - iso: "2026-12-04"
+      date: "December 4th, 10:00"
+      place: "Kimika Fakultatea, Aula 2"
       talks:
-        - title: "Computational Analysis of the Induced Magnetic Field in Cyclic Molecules"
-          speaker: "Fernando Martínez-Villarino"
-    - iso: "2026-11-20"
-      date: "November 20th, 10:00"
-      place: "DIPC (Olarra)"
-      talks:
-        - title: "Occupation Numbers as Reduced Variables for Variational Quantum Computing"
-          speaker: "Edison Salazar"
+        - title: "A Radical Understanding of Nitroaromatics’ Chemistry - Mechanism and Implications"
+          speaker: "Daniel Reta"
 
 items:
   - year: 2026
     entries:
+      - date: "November 20th, 10:00"
+        place: "DIPC (Olarra)"
+        talks:
+          - title: "Occupation Numbers as Reduced Variables for Variational Quantum Computing"
+            speaker: "Edison Salazar"
+
+      - date: "November 6th, 10:00"
+        place: "DIPC, Josebe Olarra Seminar Room"
+        talks:
+          - title: "Computational Analysis of the Induced Magnetic Field in Cyclic Molecules"
+            speaker: "Fernando Martínez-Villarino"
+
       - date: "October 23rd, 10:00 am"
         place: "Olarra (DIPC)"
         talks:
