@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
 """Add an upcoming seminar and archive the ones whose date has already passed.
 
 Upcoming seminars live under `next.entries` in data/seminars.yaml, each with an
