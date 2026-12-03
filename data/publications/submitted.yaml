@@ -66,3 +66,19 @@ items:
   tags:
   - MatCat-KT
   doi: 10.26434/chemrxiv.15012327/v1
+- id: submitted-2026-12-03-occupation-numbers-as-reduced-variables-for-variational-quantum-computing
+  status: submitted
+  title: Occupation Numbers as Reduced Variables for Variational Quantum Computing
+  authors:
+  - Edison X. Salazar
+  - Juan Felipe Huan Lew-Yee
+  - Mario Piris
+  date: '2026-12-03'
+  profile_ids:
+  - edison-salazar
+  - mario-piris
+  tags:
+  - NOFT-KT
+  doi: 10.26434/chemrxiv.15013252/v1
+  source: ChemRxiv
+  year: 2026

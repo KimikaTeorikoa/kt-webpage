@@ -853,3 +853,154 @@ items:
   - NOFT-KT
   journal: arXiv:2607.15425 [physics.chem-ph]
   url: https://arxiv.org/abs/2607.15425
+- id: mastrobuono-cordeiro-2026-influence-of-6-trifluoromethyluracil
+  type: article
+  title: 'Influence of 6‐Trifluoromethyluracil Versus Chloride Counterions in the Properties of Bis‐(1,10‐Phenanthroline)chloridecopper(II) Motif: Spectroscopic and In Vitro Biological Activity Assays'
+  doi: 10.1002/ejic.70358
+  year: 2026
+  journal: European Journal of Inorganic Chemistry
+  groups:
+  - momag
+  tags:
+  - MoMag-KT
+  - IT2067
+  authors:
+  - Francisco Mastrobuono‐Cordeiro
+  - Gabriele de M. Pereira
+  - Douglas H. Nakahata
+  - Stefano Scoditti
+  - Fernanda V. P. de V. Azevedo
+  - Letícia P. de Oliveira
+  - Silmara C. L. Frajácomo
+  - Javier Ellena
+  - Pedro H. de O. Santiago
+  - Daniel Reta
+  - Gilberto C. Franchi
+  - Wilton R. Lustri
+  - Carmen S. P. Lima
+  - Pedro P. Corbi
+  - Raphael E. F. de Paiva
+  pages: e70358
+- id: marco-guimbao-2026-benzylic-oxidation-of-pillar
+  type: article
+  title: 'Benzylic Oxidation of Pillar[5]Arene: From Homo‐ to Cross‐Conjugated Macrocyclic Systems'
+  doi: 10.1002/chem.71754
+  year: 2026
+  journal: Chemistry – A European Journal
+  groups:
+  - polkt
+  tags:
+  - Pol-KT
+  - IT2067
+  authors:
+  - Jorge Juan Marco‐Guimbao
+  - Eric Meichsner
+  - Unai Calvo
+  - Michel Holler
+  - Béatrice Delavaux‐Nicot
+  - Jon M. Matxain
+  - Juan Luis Delgado
+  - Jean‐François Nierengarten
+  - Iwona Nierengarten
+  volume: '32'
+  issue: '44'
+  pages: e71754
+- id: maierhofer-2026-tuning-fluorescence-and-singlet
+  type: article
+  title: Tuning Fluorescence and Singlet Oxygen Generation in Heavy‐Atom‐Free BODIPYs Through Charge‐Transfer State Modulation
+  doi: 10.1002/ceur.70361
+  year: 2026
+  journal: ChemistryEurope
+  groups:
+  - moleles
+  tags:
+  - MolEleS-KT
+  - IT2067
+  authors:
+  - Larissa Maierhofer
+  - Andrea Albaya
+  - Ruth Prieto‐Montero
+  - Noelia Morales‐Benitez
+  - Josianne Owona
+  - David Casanova
+  - Teresa Arbeloa
+  - Asier Longarte
+  - Raul Montero
+  - Claire Tonnelé
+  - Virginia Martínez‐Martínez
+  - Enrique Mann
+  - Jose Luis Chiara
+  volume: '4'
+  issue: '9'
+  pages: e70361
+- id: singh-2026-exploring-the-quasi-dark
+  type: article
+  title: Exploring the quasi-dark absorption and dual emission in 1,8-naphthalimide derivatives, and their potential for efficient triplet harvesting
+  doi: 10.1039/d6tc02712a
+  year: 2026
+  journal: Journal of Materials Chemistry C
+  groups:
+  - moleles
+  tags:
+  - MolEleS-KT
+  - IT2067
+  authors:
+  - Ajeet K. Singh
+  - Lucy A. Weatherill
+  - Annu Agarwal
+  - M. Sridevi
+  - Claire Tonnelé
+  - David Casanova
+  - Rajiv K. Singh
+  - Fernando B. Dias
+  - Inamur Rahaman Laskar
+  volume: '14'
+  issue: '44'
+  pages: 21569-21579
+- id: zhou-2026-a-robust-spin-coupled
+  type: article
+  title: A robust spin-coupled tetraradical via nonalternant design
+  doi: 10.1126/sciadv.aef6604
+  year: 2026
+  journal: Science Advances
+  groups:
+  - moleles
+  tags:
+  - MolEleS-KT
+  - IT2067
+  authors:
+  - Weixiang Zhou
+  - Yu-Shuang Zhang
+  - Gaetano Ricci
+  - Yubin Fu
+  - David Casanova
+  - Juan Casado
+  - Shang-Da Jiang
+  - Junzhi Liu
+  volume: '12'
+  issue: '45'
+  pages: eaef6604
+- id: vinod-2026-azulene-as-an-anomaly
+  type: article
+  title: "Azulene as an anomaly in triplet-state engineering\n                    <i>via</i>\n                    bromination and/or carbonylation: internal conversion overrides intersystem crossing"
+  doi: 10.1039/d6sc00694a
+  year: 2026
+  journal: Chemical Science
+  groups:
+  - moleles
+  tags:
+  - MolEleS-KT
+  - IT2067
+  authors:
+  - Kavya Vinod
+  - Claire Tonnelé
+  - Anup Rana
+  - T. Amalnadh
+  - P. E. Swathi Krishna
+  - Juan Carlos Roldao
+  - Henrik Ottosson
+  - David Casanova
+  - Mahesh Hariharan
+  volume: '17'
+  issue: '42'
+  pages: 20446-20453
