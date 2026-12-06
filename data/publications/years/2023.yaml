@@ -26,6 +26,7 @@ items:
   type: article
   title: Accurate and Efficient Spin–Phonon Coupling and Spin Dynamics Calculations for Molecular Solids
   doi: 10.1021/jacs.3c06015
+  open_access: true
   year: 2023
   journal: J. Am. Chem. Soc.
   authors:
@@ -41,6 +42,7 @@ items:
   type: article
   title: Air-Stable 14-Electron Rhodium(III) Complexes Bearing Si,N Ligands as Catalysts in Hydrolysis of Silanes
   doi: 10.1021/acs.organomet.3c00324
+  open_access: true
   year: 2023
   journal: Organometallics
   volume: '42'
@@ -61,6 +63,7 @@ items:
   type: article
   title: All-Purpose Measure of Electron Correlation for Multireference Diagnostics
   doi: 10.1021/acs.jctc.3c01073
+  open_access: true
   year: 2023
   journal: J. Chem. Theory Comput.
   volume: '20'
@@ -85,6 +88,7 @@ items:
   type: article
   title: Are Accelerated and Enhanced Wave Function Methods Accurate to Compute Static Linear and Nonlinear Optical Properties?
   doi: 10.1021/acs.jctc.2c01212
+  open_access: true
   year: 2023
   journal: JOURNAL OF CHEMICAL THEORY AND COMPUTATION
   volume: '19'
@@ -106,6 +110,7 @@ items:
   type: article
   title: Aufbau principle and singlet-triplet gap in spherical Hooke atoms
   doi: 10.1002/qua.27019
+  open_access: true
   year: 2023
   journal: International Journal of Quantum Chemistry
   volume: '123'
@@ -127,6 +132,7 @@ items:
   type: article
   title: Bio-Based Polyhydroxyanthraquinones as High-Voltage Organic Electrode Materials for Batteries
   doi: 10.1021/acsapm.3c01616
+  open_access: true
   year: 2023
   journal: ACS Appl. Polym. Mater.
   volume: '5'
@@ -172,6 +178,7 @@ items:
   type: article
   title: Compliant mechanical response of the ultrafast folding protein EnHD under force
   doi: 10.1038/s42005-022-01125-5
+  open_access: true
   year: 2023
   journal: Communications Physics
   volume: '6'
@@ -191,6 +198,7 @@ items:
   type: article
   title: Correlation vs. exchange competition drives the singlet-triplet excited-state inversion in non-alternant hydrocarbons
   doi: 10.1039/d3cp02465b
+  open_access: true
   year: 2023
   journal: PHYSICAL CHEMISTRY CHEMICAL PHYSICS
   volume: '25'
@@ -224,6 +232,7 @@ items:
   type: article
   title: Deciphering the role of (anti)aromaticity in cofacial excimers of linear acenes
   doi: 10.1002/poc.4438
+  open_access: true
   year: 2023
   journal: JOURNAL OF PHYSICAL ORGANIC CHEMISTRY
   volume: 36(1
@@ -259,6 +268,7 @@ items:
   type: article
   title: Efficient Modeling of Quantum Dynamics of Charge Carriers in Materials Using Short Nonequilibrium Molecular Dynamics
   doi: 10.1021/acs.jpclett.3c02187
+  open_access: true
   year: 2023
   journal: JOURNAL OF PHYSICAL CHEMISTRY LETTERS
   volume: '14'
@@ -280,6 +290,7 @@ items:
   type: article
   title: 'Electric-field induced second harmonic generation responses of push-pull polyenic dyes: experimental and theoretical characterizations'
   doi: 10.1039/d3cp00750b
+  open_access: true
   year: 2023
   journal: PHYSICAL CHEMISTRY CHEMICAL PHYSICS
   volume: '25'
@@ -303,6 +314,7 @@ items:
   type: article
   title: Electron Correlation in the Iron(II) Porphyrin by Natural Orbital Functional Approximations
   doi: 10.1021/acs.jctc.2c01093
+  open_access: true
   year: 2023
   journal: J. Chem. Theory Comput.
   volume: '19'
@@ -325,6 +337,7 @@ items:
   type: article
   title: 'Emergence of π-Magnetism in Fused Aza-Triangulenes: Symmetry and Charge Transfer Effects'
   doi: 10.1021/acs.nanolett.3c02586
+  open_access: true
   year: 2023
   journal: NANO LETTERS
   volume: '23'
@@ -349,6 +362,7 @@ items:
   type: article
   title: Entropy-enthalpy interplay in aluminum bound neurofilaments
   doi: 10.1016/j.bpj.2022.11.1221
+  open_access: true
   year: 2023
   journal: Biophysical Journal
   volume: '122'
@@ -364,6 +378,7 @@ items:
   type: article
   title: Few electron systems confined in Gaussian potential wells and connection to Hooke atoms
   doi: 10.1002/qua.27043
+  open_access: true
   year: 2023
   journal: International Journal of Quantum Chemistry
   volume: '123'
@@ -383,6 +398,7 @@ items:
   type: article
   title: 'Fluorescence Amplification of Unsaturated Oxazolones Using Palladium: Photophysical and Computational Studies'
   doi: 10.1021/acs.inorgchem.3c00601
+  open_access: true
   year: 2023
   journal: Inorg. Chem.
   volume: '62'
@@ -400,6 +416,7 @@ items:
   type: article
   title: 'Ga···C Triel Bonds—Why They Are Not Strong Enough to Change Trigonal Configuration into Tetrahedral One: DFT Calculations on Dimers That Occur in Crystal Structures'
   doi: 10.3390/ijms241512212
+  open_access: true
   year: 2023
   journal: IJMS
   volume: '24'
@@ -413,6 +430,7 @@ items:
   type: article
   title: 'Halogen Bonds between Diiodotetrafluorobenzenes and Halide Anions: Theoretical Analysis'
   doi: 10.1021/acs.cgd.2c01139
+  open_access: true
   year: 2023
   journal: Crystal Growth & Design
   volume: '23'
@@ -425,6 +443,7 @@ items:
   type: article
   title: 'Halogen bonds with carbenes acting as Lewis base units: complexes of imidazol-2-ylidene: theoretical analysis and experimental evidence'
   doi: 10.1039/d3cp00348e
+  open_access: true
   year: 2023
   journal: Physical Chemistry Chemical Physics
   volume: '25'
@@ -437,6 +456,7 @@ items:
   type: article
   title: Hydrogen Tunneling in Stoichiometric and Catalytic Reactions involving Transition Metals
   doi: 10.1002/cctc.202300962
+  open_access: true
   year: 2023
   journal: ChemCatChem
   volume: '15'
@@ -464,6 +484,7 @@ items:
   type: article
   title: Intermolecular Interactions and Charge Resonance Contributions to Triplet and Singlet Exciton States of Oligoacene Aggregates
   doi: 10.3390/molecules28010119
+  open_access: true
   year: 2023
   journal: MOLECULES
   volume: '28'
@@ -483,6 +504,7 @@ items:
   type: article
   title: Long-lasting XUV activation of helium nanodroplets for avalanche ionization
   doi: 10.1088/1367-2630/acd5f6
+  open_access: true
   year: 2023
   journal: New J. Phys.
   volume: '25'
@@ -529,6 +551,7 @@ items:
   type: article
   title: On-Surface Synthesis and Characterization of a High-Spin Aza-[5]-Triangulene
   doi: 10.1002/anie.202307884
+  open_access: true
   year: 2023
   journal: ANGEWANDTE CHEMIE-INTERNATIONAL EDITION
   volume: '62'
@@ -560,6 +583,7 @@ items:
   type: article
   title: One‐ and Two‐Electron Reductions in MiniSOG and their Implication in Catalysis**
   doi: 10.1002/cphc.202300091
+  open_access: true
   year: 2023
   journal: ChemPhysChem
   groups:
@@ -582,6 +606,7 @@ items:
   type: article
   title: Outstanding improvement in removing the delocalization error by global natural orbital functional
   doi: 10.1063/5.0137378
+  open_access: true
   year: 2023
   journal: Journal of Chemical Physics
   volume: '158'
@@ -601,6 +626,7 @@ items:
   type: article
   title: 'Pitfall in simulations of vibronic TD-DFT spectra: diagnosis and assessment'
   doi: 10.1039/d3cp04276f
+  open_access: true
   year: 2023
   journal: PHYSICAL CHEMISTRY CHEMICAL PHYSICS
   volume: '25'
@@ -620,6 +646,7 @@ items:
   type: article
   title: 'Pt : Ge Ratio as a Lever of Activity and Selectivity Control of Supported PtGe Clusters in Thermal Dehydrogenation'
   doi: 10.1002/cctc.202201533
+  open_access: true
   year: 2023
   journal: Chemcatchem
   groups:
@@ -638,6 +665,7 @@ items:
   type: article
   title: Quest for the Most Aromatic Pathway in Charged Expanded Porphyrins
   doi: 10.1002/chem.202202264
+  open_access: true
   year: 2023
   journal: CHEMISTRY-A EUROPEAN JOURNAL
   volume: '29'
@@ -660,6 +688,7 @@ items:
   type: article
   title: Rational design of anti-Kasha photoemission from a biazulene core embedded in an antiaromatic/aromatic hybrid
   doi: 10.1039/d3sc00405h
+  open_access: true
   year: 2023
   journal: CHEMICAL SCIENCE
   volume: '14'
@@ -681,6 +710,7 @@ items:
   type: article
   title: Reversible spin-optical interface in luminescent organic radicals
   doi: 10.1038/s41586-023-06222-1
+  open_access: true
   year: 2023
   journal: NATURE
   volume: '620'
@@ -715,6 +745,7 @@ items:
   type: article
   title: 'Rigidified Bis(sulfonyl)ethylenes as Effective Michael Acceptors for Asymmetric Catalysis: Application to the Enantioselective Synthesis of Quaternary Hydantoins'
   doi: 10.1021/acs.joc.2c02403
+  open_access: true
   year: 2023
   journal: J. Org. Chem.
   volume: '88'
@@ -736,6 +767,7 @@ items:
   type: article
   title: Rules governing metal coordination in Aβ–Zn( ii ) complex models from quantum mechanical calculations
   doi: 10.1039/d3cp02070c
+  open_access: true
   year: 2023
   journal: Phys. Chem. Chem. Phys.
   volume: '25'
@@ -754,6 +786,7 @@ items:
   type: article
   title: Shedding light on the microstructural differences of polymer latexes synthesized from bio-based and oil-based C8 acrylate isomers
   doi: 10.1016/j.eurpolymj.2023.112410
+  open_access: true
   year: 2023
   journal: European Polymer Journal
   volume: '198'
@@ -791,6 +824,7 @@ items:
   type: article
   title: Spin–phonon coupling and magnetic relaxation in single-molecule magnets
   doi: 10.1039/d2cs00705c
+  open_access: true
   year: 2023
   journal: Chem. Soc. Rev.
   authors:
@@ -842,6 +876,7 @@ items:
   type: article
   title: Structural basis of domain destabilization by dilated-cardiomyopathy-causing missense mutations in titin
   doi: 10.1016/j.bpj.2022.11.1077
+  open_access: true
   year: 2023
   journal: Biophysical Journal
   volume: '122'
@@ -886,6 +921,7 @@ items:
   type: article
   title: Titin domains with reduced core hydrophobicity cause dilated cardiomyopathy
   doi: 10.1016/j.celrep.2023.113490
+  open_access: true
   year: 2023
   journal: Cell Reports
   volume: '42'
@@ -934,6 +970,7 @@ items:
   type: article
   title: Tuning the Diradical Character of Pentacene Derivatives via Non- Benzenoid Coupling Motifs
   doi: 10.1021/jacs.3c02027
+  open_access: true
   year: 2023
   journal: JOURNAL OF THE AMERICAN CHEMICAL SOCIETY
   volume: '145'
@@ -962,6 +999,7 @@ items:
   type: article
   title: V-Shaped Troger Oligothiophenes Boost Triplet Formation by CT Mediation and Symmetry Breaking
   doi: 10.1021/jacs.3c06916
+  open_access: true
   year: 2023
   journal: JOURNAL OF THE AMERICAN CHEMICAL SOCIETY
   volume: '145'
@@ -990,6 +1028,7 @@ items:
   type: article
   title: 'Dynamic Protonation States Underlie Carbene Formation in ThDP-Dependent Enzymes: A Theoretical Study'
   doi: 10.1021/acs.jpcb.3c03137
+  open_access: true
   year: 2023
   journal: The Journal of Physical Chemistry B
   groups:
@@ -1009,6 +1048,7 @@ items:
   type: article
   title: Mechanisms of Cysteine‐Lysine Covalent Linkage—The Role of Reactive Oxygen Species and Competition with Disulfide Bonds**
   doi: 10.1002/anie.202304163
+  open_access: true
   year: 2023
   journal: Angewandte Chemie International Edition
   groups:
@@ -1030,6 +1070,7 @@ items:
   type: article
   title: Modulating Secondary Structure Motifs Through Photo‐Labile Peptide Staples
   doi: 10.1002/cbic.202300270
+  open_access: true
   year: 2023
   journal: ChemBioChem
   groups:
@@ -1052,6 +1093,7 @@ items:
   type: article
   title: 'The Catalytic Mechanism of Acetoacetate Decarboxylase: A Detailed Study of Schiff Base Formation, Protonation States, and Their Impact on Catalysis'
   doi: 10.1021/acs.jcim.3c00241
+  open_access: true
   year: 2023
   journal: Journal of Chemical Information and Modeling
   groups:

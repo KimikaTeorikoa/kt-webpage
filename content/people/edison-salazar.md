@@ -15,6 +15,7 @@ orcid: "https://orcid.org/0000-0002-1975-1870"
 research_gate: "https://www.researchgate.net/profile/Edison-Salazar-2"
 publication_names:
   - "Edison Salazar"
+  - "Edison X. Salazar"
   - "E. Salazar"
   - "E.Salazar"
   - "E. X. Salazar"

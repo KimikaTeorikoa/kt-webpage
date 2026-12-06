@@ -18,6 +18,7 @@ affiliation: "EHU & DIPC"
 twitter: "https://twitter.com/TxoniMatxain"
 publication_names:
   - "Jon M. Matxain"
+  - "Jon Mattin Matxain"
   - "J. M. Matxain"
   - "J.M. Matxain"
 orcid: "https://orcid.org/0000-0002-6342-0649"

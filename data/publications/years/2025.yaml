@@ -3,6 +3,7 @@ items:
   type: article
   title: A carnitine-based BODIPY photosensitizer
   doi: 10.1039/d4tb02782e
+  open_access: true
   year: 2025
   journal: JOURNAL OF MATERIALS CHEMISTRY B
   volume: '13'
@@ -27,6 +28,7 @@ items:
   type: article
   title: 'A New Class of Diarylethene Compounds that Exhibit Turn-On Emission: From Aggregation-Induced Emission to Anti-Kasha Emission'
   doi: 10.1002/adom.202500422
+  open_access: true
   year: 2025
   journal: ADVANCED OPTICAL MATERIALS
   volume: '13'
@@ -54,6 +56,7 @@ items:
   type: article
   title: Advancing Natural Orbital Functional Calculations through Deep Learning-Inspired Techniques for Large-Scale Strongly Correlated Electron Systems
   doi: 10.1103/physrevlett.134.206401
+  open_access: true
   year: 2025
   journal: Phys. Rev. Lett.
   volume: '134'
@@ -72,6 +75,7 @@ items:
   type: article
   title: Anàlisi de la correlació electrònica mitjançant funcions intraculars Electronic correlation analysis using intracule functions
   year: 2025
+  open_access: true
   journal: Rev. Soc. Cat. Quim.
   volume: '24'
   pages: '51'
@@ -88,6 +92,7 @@ items:
   type: article
   title: Assessing Second-Order Perturbative Corrections to Restricted Active Space CI for Valence Excitations in Organic Molecules
   doi: 10.1021/acs.jpca.5c06818
+  open_access: true
   year: 2025
   journal: JOURNAL OF PHYSICAL CHEMISTRY A
   volume: '129'
@@ -163,6 +168,7 @@ items:
   type: article
   title: Computational Analysis of the Lewis Acid-Catalyzed Zwitterionic Ring-Expansion Polymerization (ZREP) of Monosubstituted Ethylene Oxide
   doi: 10.1021/acs.joc.4c02264
+  open_access: true
   year: 2025
   journal: J. Org. Chem.
   volume: '90'
@@ -183,6 +189,7 @@ items:
   type: article
   title: Correlation-Driven Spin-Component-Scaled Second-Order Møller-Plesset Perturbation Theory (CD-SCS-MP2)
   doi: 10.1021/acs.jctc.5c01167
+  open_access: true
   year: 2025
   journal: JOURNAL OF CHEMICAL THEORY AND COMPUTATION
   volume: '21'
@@ -201,6 +208,7 @@ items:
   type: article
   title: Crossover in aromatic amino acid interaction strength between tyrosine and phenylalanine in biomolecular condensates
   doi: 10.7554/elife.104950
+  open_access: true
   year: 2025
   journal: ELIFE
   volume: '14'
@@ -216,6 +224,7 @@ items:
   type: article
   title: 'Designing mimosine-containing peptides as efficient metal chelators: Insights from molecular dynamics and quantum calculations'
   doi: 10.1016/j.jinorgbio.2024.112807
+  open_access: true
   year: 2025
   journal: Journal of Inorganic Biochemistry
   volume: '264'
@@ -233,6 +242,7 @@ items:
   type: article
   title: Dibenzoquinone Cyclopentadithiophene Diradicaloids Show Optical Transitions of Different Spin States and Anomalous Near-Infrared Emission
   doi: 10.1002/anie.202413988
+  open_access: true
   year: 2025
   journal: ANGEWANDTE CHEMIE-INTERNATIONAL EDITION
   volume: '64'
@@ -255,6 +265,7 @@ items:
   type: article
   title: 'Dual Lewis Acid–Base Molecular Cages Facilitate Cooperative N 2 Activation: Insights from Theory'
   doi: 10.1002/cphc.202500624
+  open_access: true
   year: 2025
   journal: ChemPhysChem
   groups:
@@ -287,6 +298,7 @@ items:
   type: article
   title: Efficient state-interaction approach for the g-matrix analysis in high-spin molecules
   doi: 10.1039/d4cp04511d
+  open_access: true
   year: 2025
   journal: PHYSICAL CHEMISTRY CHEMICAL PHYSICS
   volume: '27'
@@ -304,6 +316,7 @@ items:
   type: article
   title: Enhancing the computational efficiency of the DoNOF program through a new orbital sorting scheme
   doi: 10.1016/bs.aiq.2025.03.001
+  open_access: true
   year: 2025
   journal: Advances in Quantum Chemistry
   volume: '91'
@@ -324,6 +337,7 @@ items:
   type: article
   title: Eutectozymes as Soft Hybrid Materials for Advanced Biocatalysis
   doi: 10.1002/adma.202517014
+  open_access: true
   year: 2025
   journal: Advanced Materials
   groups:
@@ -349,6 +363,7 @@ items:
   type: article
   title: 'Exploring N 2 activation using novel Lewis acid/base pairs: computational insight into frustrated Lewis pair reactivity'
   doi: 10.1039/d4dt03425b
+  open_access: true
   year: 2025
   journal: Dalton Trans.
   volume: '54'
@@ -368,6 +383,7 @@ items:
   type: article
   title: Folded-twisted mechanisms control dynamic redox properties, photophysics and electron transfer of anthanthrene-quinodimethanes
   doi: 10.1039/d4sc06442a
+  open_access: true
   year: 2025
   journal: CHEMICAL SCIENCE
   volume: '16'
@@ -409,6 +425,7 @@ items:
   type: article
   title: How many distinct and reliable multireference diagnostics are there?
   doi: 10.1063/5.0250636
+  open_access: true
   year: 2025
   volume: '162'
   issue: '12'
@@ -430,6 +447,7 @@ items:
   type: article
   title: Introduction of 9‐Bromo‐9‐Borafluorene Scaffold Into Deep Blue Emitting π‐Conjugated Polymers
   doi: 10.1002/pol.20241163
+  open_access: true
   year: 2025
   journal: Journal of Polymer Science
   volume: '63'
@@ -454,6 +472,7 @@ items:
   type: article
   title: Isolable monoatomic monovalent bismuth complexes with a redox non-innocent bis-silylenyl carborane ligand
   doi: 10.1039/d5sc02644j
+  open_access: true
   year: 2025
   journal: CHEMICAL SCIENCE
   volume: '16'
@@ -495,6 +514,7 @@ items:
   type: article
   title: Metal-Insulator Transition described by NOFT
   year: 2025
+  open_access: true
   journal: Revista Cubana de Física
   volume: '42'
   issue: '1'
@@ -513,6 +533,7 @@ items:
   type: article
   title: Molecular Hydrogen as a Proton Donor in HH···F Hydrogen Bonds—BF 4 − ···(H 2 ) n Clusters
   doi: 10.1002/cphc.202500243
+  open_access: true
   year: 2025
   journal: ChemPhysChem
   volume: '26'
@@ -526,6 +547,7 @@ items:
   type: article
   title: New platinum derivatives selectively cause double-strand DNA breaks and death in naïve and cisplatin-resistant cholangiocarcinomas
   doi: 10.1016/j.jhep.2025.04.034
+  open_access: true
   year: 2025
   journal: Journal of Hepatology
   volume: '83'
@@ -588,6 +610,7 @@ items:
   type: article
   title: 'Piercing Molecular Graphenes: Precision Synthesis and Photophysics of NBN-Edged Porous Molecular Carbons'
   doi: 10.1021/jacs.5c06175
+  open_access: true
   year: 2025
   journal: J. Am. Chem. Soc.
   volume: '147'
@@ -613,6 +636,7 @@ items:
   type: article
   title: 'Pruned-ADAPT-VQE: Compacting Molecular Ansatze by Removing Irrelevant Operators'
   doi: 10.1021/acs.jctc.5c00535
+  open_access: true
   year: 2025
   journal: JOURNAL OF CHEMICAL THEORY AND COMPUTATION
   volume: '21'
@@ -631,6 +655,7 @@ items:
   type: article
   title: Pursuit of singlet fission fulvene candidates using inverse design
   doi: 10.1039/d4dd00389f
+  open_access: true
   year: 2025
   journal: Digital Discovery
   volume: '4'
@@ -652,6 +677,7 @@ items:
   type: article
   title: Radical Formation by Direct Single Electron Transfer between Nitrobenzene and Anionic Organo Bases
   doi: 10.1021/acsomega.5c02989
+  open_access: true
   year: 2025
   journal: ACS Omega
   volume: '10'
@@ -673,6 +699,7 @@ items:
   type: article
   title: 'Redefining the dielectric response of nanoconfined liquids: Insights from water'
   doi: 10.1103/qp52-s5d5
+  open_access: true
   year: 2025
   journal: Phys. Rev. Research
   volume: '7'
@@ -690,6 +717,7 @@ items:
   type: article
   title: Resolving Molecular Interactions in Protein Folding Trajectories with NCIPLOT
   doi: 10.1021/acs.jcim.5c01501
+  open_access: true
   year: 2025
   journal: J. Chem. Inf. Model.
   volume: '65'
@@ -708,6 +736,7 @@ items:
   type: article
   title: 'SNUPN ‐Related Muscular Dystrophy: Novel Phenotypic, Pathological and Functional Protein Insights'
   doi: 10.1002/acn3.70211
+  open_access: true
   year: 2025
   journal: Ann Clin Transl Neurol
   tags:
@@ -738,6 +767,7 @@ items:
   type: article
   title: 'State-Interaction Approach for g-Matrix Calculations in TDDFT: Ground-Excited State Couplings and beyond First-Order Spin-Orbit Effects'
   doi: 10.1021/acs.jctc.5c00514
+  open_access: true
   year: 2025
   journal: JOURNAL OF CHEMICAL THEORY AND COMPUTATION
   volume: '21'
@@ -755,6 +785,7 @@ items:
   type: article
   title: Synthesis, characterization and reactivity of a series of alkaline earth and rare earth iminophosphoranomethanide complexes
   doi: 10.1038/s42004-025-01572-5
+  open_access: true
   year: 2025
   journal: Commun Chem
   volume: '8'
@@ -776,6 +807,7 @@ items:
   type: article
   title: The Aromaticity of Osmapentalenes Derivatives – An Analysis Based on Electron‐Delocalization Indices
   doi: 10.1002/cphc.202400713
+  open_access: true
   year: 2025
   journal: ChemPhysChem
   volume: '26'
@@ -828,6 +860,7 @@ items:
   type: article
   title: 'Ultra-Low Atomic Diffusion Barrier on Two-Dimensional Materials: The Case of Pt on Epitaxial Graphene'
   doi: 10.1021/acsnano.5c13305
+  open_access: true
   year: 2025
   journal: ACS Nano
   volume: '19'

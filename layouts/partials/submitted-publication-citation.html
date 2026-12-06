@@ -45,6 +45,7 @@
     {{ with $year }}
       {{ if $source }}, {{ else }} {{ end }}<strong>{{ . }}</strong>
     {{ end }}
+    {{ if partial "publication-is-open-access.html" $publication }}<span class="publication-entry__open-access">Open access</span>{{ end }}
   </p>
   <div class="publication-entry__actions publication-entry__actions--inline">
     {{ with $publication.doi }}

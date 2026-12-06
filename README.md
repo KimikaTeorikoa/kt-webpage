@@ -81,6 +81,17 @@ Keep each kind of information in one place:
   `data/` sources. Do not create backups or templates under `content/`, because
   Hugo publishes every content file.
 
+Add a published article from its DOI with:
+
+```bash
+python3 scripts/add_publication.py
+```
+
+The helper checks the DOI in OpenAlex and uses its open-access status. If
+OpenAlex cannot provide a status, it asks you to enter one manually. Authors
+matching group members are shown in bold; recognized author-name variants are
+listed in `data/publication_member_authors.yaml`.
+
 When adding a group, use its `_index.md` as the only source for its key, label,
 logo, leaders, research lines and contact data. Navigation and scripts derive
 the public label from that definition.

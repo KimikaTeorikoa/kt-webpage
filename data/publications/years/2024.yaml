@@ -94,6 +94,7 @@ items:
   type: article
   title: '3,4-Dimethylenecyclobutene: A Building Block for Design of Macrocycles with Excited State Aromatic Low-Lying High-Spin States'
   doi: 10.1002/chem.202303549
+  open_access: true
   year: 2024
   journal: CHEMISTRY-A EUROPEAN JOURNAL
   volume: '30'
@@ -114,6 +115,7 @@ items:
   type: article
   title: A combined computational and experimental study of metathesis and nucleophile-mediated exchange mechanisms in boronic ester-containing vitrimers
   doi: 10.1039/d3py01047c
+  open_access: true
   year: 2024
   journal: Polym. Chem.
   volume: '15'
@@ -136,6 +138,7 @@ items:
   type: article
   title: 'Advances in approximate natural orbital functionals: From historical perspectives to contemporary developments'
   doi: 10.1016/bs.aiq.2024.04.002
+  open_access: true
   year: 2024
   journal: Advances in Quantum Chemistry
   volume: '90'
@@ -152,6 +155,7 @@ items:
   type: article
   title: Alloxazine-Based Ligands and Their Ruthenium Complexes as NADH Oxidation Catalysts and G4 Binders
   doi: 10.1021/acs.inorgchem.4c02314
+  open_access: true
   year: 2024
   journal: Inorg. Chem.
   volume: '63'
@@ -200,6 +204,7 @@ items:
   type: article
   title: An integrated experimental and theoretical approach to probe Cr( vi ) uptake using decorated halloysite nanotubes for efficient water treatment
   doi: 10.1039/d3ra07675j
+  open_access: true
   year: 2024
   journal: RSC Adv.
   volume: '14'
@@ -223,6 +228,7 @@ items:
   type: article
   title: 'APOST-3D: Chemical concepts from wavefunction analysis'
   doi: 10.1063/5.0206187
+  open_access: true
   year: 2024
   volume: '160'
   issue: '17'
@@ -238,6 +244,7 @@ items:
   type: article
   title: Artificial Spores as Multi‐Functional Biocatalysts to Perform Biosynthetic Cascades
   doi: 10.1002/adfm.202406097
+  open_access: true
   year: 2024
   journal: Adv Funct Materials
   tags:
@@ -256,6 +263,7 @@ items:
   type: article
   title: Assessing the global natural orbital functional approximation on model systems with strong correlation
   doi: 10.1063/5.0207325
+  open_access: true
   year: 2024
   journal: J. Chem. Phys.
   volume: '160'
@@ -274,6 +282,7 @@ items:
   type: article
   title: Biallelic variants in SNUPN cause a limb girdle muscular dystrophy with myofibrillar-like features
   doi: 10.1093/brain/awae046
+  open_access: true
   year: 2024
   volume: '147'
   issue: '8'
@@ -319,6 +328,7 @@ items:
   type: article
   title: Boosting synergistic effects between PtGe nanoalloys and 2D materials for PEMFC applications
   doi: 10.1016/j.ijhydene.2024.09.279
+  open_access: true
   year: 2024
   journal: International Journal of Hydrogen Energy
   volume: '89'
@@ -343,6 +353,7 @@ items:
   type: article
   title: Can Aromaticity Be Evaluated Using Atomic Partitions Based on the Hilbert-Space?
   doi: 10.1002/chem.202401282
+  open_access: true
   year: 2024
   journal: CHEMISTRY-A EUROPEAN JOURNAL
   volume: '30'
@@ -360,6 +371,7 @@ items:
   type: article
   title: Core-electron contributions to the magnetic response of molecules with heavy elements and their significance in aromaticity assessments
   doi: 10.1039/d4sc02269f
+  open_access: true
   year: 2024
   journal: CHEMICAL SCIENCE
   volume: '15'
@@ -380,6 +392,7 @@ items:
   type: article
   title: Deciphering the chemical bonding of the trivalent oxygen atom in oxygen doped graphene
   doi: 10.1039/d4sc00142g
+  open_access: true
   year: 2024
   journal: Chem. Sci.
   volume: '15'
@@ -409,6 +422,7 @@ items:
   type: article
   title: Deposited PtGe Clusters as Active and Durable Catalysts for CO Oxidation**
   doi: 10.1002/cctc.202301137
+  open_access: true
   year: 2024
   journal: ChemCatChem
   volume: '16'
@@ -435,6 +449,7 @@ items:
   type: article
   title: Doping Efects on Ethane/Ethylene Dehydrogenation Catalyzed by Pt 2 X Nanoclusters
   doi: 10.1002/cphc.202400095
+  open_access: true
   year: 2024
   journal: ChemPhysChem
   volume: '25'
@@ -454,6 +469,7 @@ items:
   type: article
   title: Efficient near-infrared organic light-emitting diodes with emission from spin doublet excitons
   doi: 10.1038/s41566-024-01458-3
+  open_access: true
   year: 2024
   journal: NATURE PHOTONICS
   volume: '18'
@@ -502,6 +518,7 @@ items:
   type: article
   title: Electronic Couplings for Triplet-Triplet Annihilation Upconversion in Crystal Rubrene
   doi: 10.1021/acs.jctc.4c00185
+  open_access: true
   year: 2024
   journal: JOURNAL OF CHEMICAL THEORY AND COMPUTATION
   volume: '20'
@@ -520,6 +537,7 @@ items:
   type: article
   title: 'Enhanced Charge Separation in Single Atom Cobalt Based Graphitic Carbon Nitride: Time Domain Ab Initio Analysis'
   doi: 10.1021/acs.jpclett.3c03621
+  open_access: true
   year: 2024
   journal: JOURNAL OF PHYSICAL CHEMISTRY LETTERS
   volume: '15'
@@ -539,6 +557,7 @@ items:
   type: article
   title: Excited States by Coupling Piris Natural Orbital Functionals with the Extended Random-Phase Approximation
   doi: 10.1021/acs.jctc.3c01194
+  open_access: true
   year: 2024
   journal: J. Chem. Theory Comput.
   volume: '20'
@@ -558,6 +577,7 @@ items:
   type: article
   title: Exploring the potential of natural orbital functionals
   doi: 10.1039/d4sc05810k
+  open_access: true
   year: 2024
   journal: Chem. Sci.
   volume: '15'
@@ -575,6 +595,7 @@ items:
   type: article
   title: 'From (Sub)Porphyrins to (Sub)Phthalocyanines: Aromaticity Signatures in the UV-Vis Absorption Spectra'
   doi: 10.1021/acs.inorgchem.4c03139
+  open_access: true
   year: 2024
   journal: INORGANIC CHEMISTRY
   volume: '63'
@@ -597,6 +618,7 @@ items:
   type: article
   title: Gold‐Promoted Biocompatible Selenium Arylation of Small Molecules, Peptides and Proteins
   doi: 10.1002/chem.202304050
+  open_access: true
   year: 2024
   journal: Chemistry A European J
   volume: '30'
@@ -619,6 +641,7 @@ items:
   type: article
   title: High-throughput virtual search of small molecules for controlling the mechanical stability of human CD4
   doi: 10.1016/j.jbc.2024.107133
+  open_access: true
   year: 2024
   journal: Journal of Biological Chemistry
   volume: '300'
@@ -644,6 +667,7 @@ items:
   type: article
   title: Hydrogen bond types which do not fit accepted definitions
   doi: 10.1039/d4cc01769b
+  open_access: true
   year: 2024
   journal: Chem. Commun.
   volume: '60'
@@ -656,6 +680,7 @@ items:
   type: article
   title: Kinetics of heterogeneous polymerization of glycidol with B(C6F5)3 in toluene in the absence and presence of water
   doi: 10.1016/j.mtchem.2024.101993
+  open_access: true
   year: 2024
   journal: Materials Today Chemistry
   volume: '37'
@@ -674,6 +699,7 @@ items:
   type: article
   title: Metabolites from Marine Macroorganisms of the Red Sea Acting as Promoters or Inhibitors of Amylin Aggregation
   doi: 10.3390/biom14080951
+  open_access: true
   year: 2024
   journal: Biomolecules
   volume: '14'
@@ -698,6 +724,7 @@ items:
   type: article
   title: Mixed Stereochemistry Macrocycle Acts as a Helix-Stabilizing Peptide N-Cap
   doi: 10.1021/jacs.4c05378
+  open_access: true
   year: 2024
   journal: J. Am. Chem. Soc.
   volume: '146'
@@ -717,6 +744,7 @@ items:
   type: article
   title: Modeling of pressure-induced charge transfer character in piezoluminescent pyridylvinylanthracene crystals
   doi: 10.1039/d4tc02550d
+  open_access: true
   year: 2024
   journal: JOURNAL OF MATERIALS CHEMISTRY C
   volume: '12'
@@ -737,6 +765,7 @@ items:
   type: article
   title: Modulated spin dynamics of [Co 2 ] coordination helicates via differential strand composition
   doi: 10.1039/d4dt00629a
+  open_access: true
   year: 2024
   journal: Dalton Trans.
   volume: '53'
@@ -755,6 +784,7 @@ items:
   type: article
   title: PdTi alloys as an excellent catalyst for semi-hydrogenation reactions
   doi: 10.1016/j.apsusc.2024.160798
+  open_access: true
   year: 2024
   journal: Applied Surface Science
   volume: '672'
@@ -774,6 +804,7 @@ items:
   type: article
   title: Perylene-derivative singlet exciton fission in water solution
   doi: 10.1039/d4sc04732j
+  open_access: true
   year: 2024
   journal: CHEMICAL SCIENCE
   volume: '15'
@@ -808,6 +839,7 @@ items:
   type: article
   title: Perylene-derivative singlet exciton fission in water solution (vol 15, pg 17831, 2024)
   doi: 10.1039/d4sc90232g
+  open_access: true
   year: 2024
   journal: CHEMICAL SCIENCE
   volume: '16'
@@ -843,6 +875,7 @@ items:
   type: article
   title: 'Photocatalytic activity of dual defect modified graphitic carbon nitride is robust to tautomerism: machine learning assisted ab initio quantum dynamics'
   doi: 10.1039/d4nr00606b
+  open_access: true
   year: 2024
   journal: NANOSCALE
   volume: '16'
@@ -863,6 +896,7 @@ items:
   type: article
   title: Physically Motivated Improvements of Variational Quantum Eigensolvers
   doi: 10.1021/acs.jctc.4c00329
+  open_access: true
   year: 2024
   journal: JOURNAL OF CHEMICAL THEORY AND COMPUTATION
   volume: '20'
@@ -883,6 +917,7 @@ items:
   type: article
   title: Prediction of long-term creep modulus of thermoplastics using brief tests and interpretable machine learning
   doi: 10.1016/j.ijsolstr.2024.113014
+  open_access: true
   year: 2024
   journal: International Journal of Solids and Structures
   volume: '304'
@@ -900,6 +935,7 @@ items:
   type: article
   title: Predictive Guidelines for Electrocyclization of Dithienylethenes
   doi: 10.1021/acs.jpclett.4c01616
+  open_access: true
   year: 2024
   journal: JOURNAL OF PHYSICAL CHEMISTRY LETTERS
   volume: '15'
@@ -919,6 +955,7 @@ items:
   type: article
   title: Promoting exchange coupling in (Cp iPr 5 ) 2 Gd 2 X 3 complexes
   doi: 10.1039/d4cc03025g
+  open_access: true
   year: 2024
   journal: Chem. Commun.
   volume: '60'
@@ -933,6 +970,7 @@ items:
   type: article
   title: 'Quantum-centric supercomputing for materials science: A perspective on challenges and future directions'
   doi: 10.1016/j.future.2024.04.060
+  open_access: true
   year: 2024
   journal: FUTURE GENERATION COMPUTER SYSTEMS-THE INTERNATIONAL JOURNAL OF ESCIENCE
   volume: '160'
@@ -1075,6 +1113,7 @@ items:
   type: article
   title: Reverse intersystem crossing mechanisms in doped triangulenes
   doi: 10.1039/d4cp00304g
+  open_access: true
   year: 2024
   journal: Phys. Chem. Chem. Phys.
   volume: '26'
@@ -1116,6 +1155,7 @@ items:
   type: article
   title: Small-Occupation Density Functional Correlation Energy Correction to Wave Function Approximations
   doi: 10.1021/acs.jctc.3c01067
+  open_access: true
   year: 2024
   journal: JOURNAL OF CHEMICAL THEORY AND COMPUTATION
   volume: '20'
@@ -1134,6 +1174,7 @@ items:
   type: article
   title: Softmax parameterization of the occupation numbers for natural orbital functionals based on electron pairing approaches
   doi: 10.1063/5.0213719
+  open_access: true
   year: 2024
   journal: J. Chem. Phys.
   volume: '160'
@@ -1156,6 +1197,7 @@ items:
   type: article
   title: 'Spurious Oscillations Caused by Density Functional Approximations: Who is to Blame? Exchange or Correlation?'
   doi: 10.1021/acs.jctc.3c01339
+  open_access: true
   year: 2024
   journal: JOURNAL OF CHEMICAL THEORY AND COMPUTATION
   volume: '20'
@@ -1177,6 +1219,7 @@ items:
   type: article
   title: 'Structural insights into carboxylic-acid based DES across H-bond donor ratios: impact of CL&Pol refinement'
   doi: 10.1039/d4cp03233k
+  open_access: true
   year: 2024
   journal: Phys. Chem. Chem. Phys.
   volume: '26'
@@ -1192,6 +1235,7 @@ items:
   type: article
   title: The strongest protein binder is surprisingly labile
   doi: 10.1002/pro.5030
+  open_access: true
   year: 2024
   journal: Protein Science
   volume: '33'
@@ -1210,6 +1254,7 @@ items:
   type: article
   title: Theoretical Insights into Bifurcated Intramolecular Dihydrogen Bonds
   doi: 10.1002/cphc.202300849
+  open_access: true
   year: 2024
   journal: ChemPhysChem
   volume: '25'
@@ -1223,6 +1268,7 @@ items:
   type: article
   title: Time evolution of natural orbitals in ab initio molecular dynamics
   doi: 10.1063/5.0188491
+  open_access: true
   year: 2024
   journal: J. Chem. Phys.
   volume: '160'
@@ -1241,6 +1287,7 @@ items:
   type: article
   title: Time-Resolved Chemical Bonding Structure Evolution by Direct-Dynamics Chemical Simulations
   doi: 10.1021/acs.jpclett.4c03010
+  open_access: true
   year: 2024
   journal: J. Phys. Chem. Lett.
   volume: '15'
@@ -1260,6 +1307,7 @@ items:
   type: article
   title: Tuning Reprocessing Temperature of Aliphatic Polyurethane Networks by Alkoxyamine Selection
   doi: 10.1021/acsapm.4c00840
+  open_access: true
   year: 2024
   journal: ACS Appl. Polym. Mater.
   volume: '6'
@@ -1284,6 +1332,7 @@ items:
   type: article
   title: 'Understanding Aromaticity in [5]Helicene-Bridged Cyclophanes: A Comprehensive Study'
   doi: 10.1021/acs.joc.3c02485
+  open_access: true
   year: 2024
   journal: JOURNAL OF ORGANIC CHEMISTRY
   volume: '89'
@@ -1305,6 +1354,7 @@ items:
   type: article
   title: Unveiling the electronic origin of lanthanide based Metal Organic Framework with ideal spin filtering capacity
   doi: 10.1038/s42005-024-01651-4
+  open_access: true
   year: 2024
   journal: Commun Phys
   volume: '7'
@@ -1326,6 +1376,7 @@ items:
   type: article
   title: 'Unveiling the quantum secrets of triel metal triangles: a tale of stability, aromaticity, and relativistic effects'
   doi: 10.1039/d4cp00484a
+  open_access: true
   year: 2024
   journal: Phys. Chem. Chem. Phys.
   volume: '26'
@@ -1348,6 +1399,7 @@ items:
   type: article
   title: Vibronic effects on the quantum tunnelling of magnetisation in Kramers single-molecule magnets
   doi: 10.1038/s41467-023-44486-3
+  open_access: true
   year: 2024
   journal: Nat Commun
   volume: '15'
@@ -1365,6 +1417,7 @@ items:
   type: article
   title: Zwitterionic ring expansion polymerization of tert ‐butyl glycidyl ether with B(C 6 F 5 ) 3 towards the generation of cyclic chains
   doi: 10.1002/pol.20240112
+  open_access: true
   year: 2024
   journal: Journal of Polymer Science
   volume: '62'
@@ -1383,6 +1436,7 @@ items:
   type: article
   title: Multiple redox switches of the SARS-CoV-2 main protease in vitro provide opportunities for drug design
   doi: 10.1038/s41467-023-44621-0
+  open_access: true
   year: 2024
   journal: Nature Communications
   groups:

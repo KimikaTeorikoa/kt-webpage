@@ -15,6 +15,7 @@ before removing any possible match.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 import unicodedata
@@ -32,6 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data" / "publications" / "years"
 SUBMITTED_FILE = ROOT / "data" / "publications" / "submitted.yaml"
 CROSSREF_API = "https://api.crossref.org/works/"
+OPENALEX_API = "https://api.openalex.org/works"
 USER_AGENT = "kt-hugoblox-prototype/1.0 (publication import helper)"
 
 
@@ -44,6 +46,10 @@ def normalize_doi(raw: str) -> str:
     value = re.sub(r"^https?://(dx\.)?doi\.org/", "", value, flags=re.IGNORECASE)
     value = re.sub(r"^doi:\s*", "", value, flags=re.IGNORECASE)
     return value.strip()
+
+
+def is_chemrxiv_doi(doi: str) -> bool:
+    return normalize_doi(doi).lower().startswith("10.26434/")
 
 
 def looks_like_doi(value: str) -> bool:
@@ -87,6 +93,41 @@ def fetch_crossref_record(doi: str) -> dict:
     if not isinstance(data, dict) or "message" not in data:
         raise RuntimeError("Unexpected Crossref response")
     return data["message"]
+
+
+def fetch_openalex_open_access(doi: str) -> bool | None:
+    query = urllib.parse.urlencode(
+        {
+            "filter": f"doi:https://doi.org/{doi}",
+            "select": "doi,open_access",
+            "per-page": 1,
+        }
+    )
+    request = urllib.request.Request(
+        f"{OPENALEX_API}?{query}",
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "application/json",
+        },
+    )
+    with urllib.request.urlopen(request, timeout=20) as response:
+        payload = response.read()
+    data = json.loads(payload)
+    if not isinstance(data, dict) or not isinstance(data.get("results"), list):
+        raise RuntimeError("Unexpected OpenAlex response")
+    if not data["results"]:
+        return None
+
+    record = data["results"][0]
+    if not isinstance(record, dict):
+        raise RuntimeError("Unexpected OpenAlex work record")
+    if normalize_doi(str(record.get("doi") or "")).lower() != doi.lower():
+        return None
+
+    open_access = record.get("open_access")
+    if not isinstance(open_access, dict) or not isinstance(open_access.get("is_oa"), bool):
+        return None
+    return open_access["is_oa"]
 
 
 def extract_year(message: dict) -> int:
@@ -180,7 +221,11 @@ def build_tags(groups: list[str], extra_tags: list[str], group_labels: dict[str,
 
 
 def build_entry(
-    message: dict, groups: list[str], extra_tags: list[str], group_labels: dict[str, str]
+    message: dict,
+    groups: list[str],
+    extra_tags: list[str],
+    group_labels: dict[str, str],
+    open_access: bool,
 ) -> dict:
     year = extract_year(message)
     title = extract_title(message)
@@ -198,6 +243,8 @@ def build_entry(
         "tags": build_tags(groups, extra_tags, group_labels),
         "authors": authors,
     }
+    if open_access or is_chemrxiv_doi(str(message.get("DOI") or "")):
+        entry["open_access"] = True
 
     volume = extract_volume(message)
     if volume:
@@ -341,11 +388,26 @@ def main(argv: list[str] | None = None) -> int:
     extra_tags = []
     if confirm("Add extra tag IT2067?", default=True):
         extra_tags.append("IT2067")
+    if is_chemrxiv_doi(doi):
+        open_access = True
+        print("ChemRxiv preprints are free to access; marking open access automatically.")
+    else:
+        try:
+            open_access = fetch_openalex_open_access(doi)
+        except (OSError, json.JSONDecodeError, RuntimeError) as exc:
+            print(f"Could not check open-access status in OpenAlex: {exc}", file=sys.stderr)
+            open_access = None
+        if open_access is None:
+            print("OpenAlex did not return an open-access status; please enter it manually.")
+            open_access = confirm("Is this publication open access?", default=False)
+        else:
+            print(f"OpenAlex reports open access: {'yes' if open_access else 'no'}")
 
     print(f"\nGroups: {', '.join(groups)}")
     print(f"Tags:   {', '.join(build_tags(groups, extra_tags, group_labels))}")
+    print(f"Open access: {'yes' if open_access else 'no'}")
 
-    entry = build_entry(message, groups, extra_tags, group_labels)
+    entry = build_entry(message, groups, extra_tags, group_labels, open_access)
 
     year_path = DATA_DIR / f"{year}.yaml"
     data = load_year_file(year_path)

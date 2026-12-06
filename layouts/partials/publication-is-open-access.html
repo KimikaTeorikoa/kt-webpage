@@ -1,0 +1,13 @@
+{{- $publication := . -}}
+{{- $doi := lower ($publication.doi | default "") -}}
+{{- $journal := lower ($publication.journal | default "") -}}
+{{- $source := lower ($publication.source | default "") -}}
+{{- $url := lower ($publication.url | default "") -}}
+{{- return (or
+  $publication.open_access
+  (hasPrefix $doi "10.26434/")
+  (hasPrefix $journal "chemrxiv")
+  (hasPrefix $source "chemrxiv")
+  (hasPrefix $url "https://chemrxiv.org/")
+  (hasPrefix $url "http://chemrxiv.org/")
+) -}}

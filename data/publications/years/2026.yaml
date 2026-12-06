@@ -3,6 +3,7 @@ items:
   type: article
   title: '5- and 6-Membered Rings: A Natural Orbital Functional Study'
   doi: 10.1021/acs.jctc.5c01861
+  open_access: true
   year: 2026
   journal: Journal of Chemical Theory and Computation
   volume: '22'
@@ -22,6 +23,7 @@ items:
   type: article
   title: Acrylamide molecule detection by surface-enhanced infrared absorption spectroscopy using resonant nanoantennas
   doi: 10.1016/j.saa.2025.126772
+  open_access: true
   year: 2026
   journal: 'Spectrochimica Acta Part A: Molecular and Biomolecular Spectroscopy'
   volume: '345'
@@ -43,6 +45,7 @@ items:
   type: article
   title: 'An insight into the monomeric isomerism in the polymerization of glycidol with B(C6F5)3: A DFT study of the initiation, propagation and cyclization steps'
   doi: 10.1016/j.polymer.2026.129792
+  open_access: true
   year: 2026
   journal: Polymer
   volume: '350'
@@ -63,11 +66,14 @@ items:
   type: article
   title: Computational Analysis of a Next-Generation Platinum-Based Chemotherapies that Induce DNA Double-Strand Breaks
   doi: 10.1021/acs.jcim.5c01654
+  open_access: true
   year: 2026
   journal: J. Chem. Inf. Model.
   volume: '66'
   issue: '1'
   pages: 668--683
+  groups:
+  - biokt
   tags:
   - IT2067
   - Bio-KT
@@ -87,6 +93,7 @@ items:
   type: article
   title: Deciphering the molecular origin of the 19.3 eV electronic excitation energy of H 3 +
   doi: 10.1039/d5sc09067a
+  open_access: true
   year: 2026
   journal: Chem. Sci.
   volume: '17'
@@ -108,6 +115,7 @@ items:
   type: article
   title: 'DoNOF 2.0: A modern open-source electronic structure program for natural orbital functionals'
   doi: 10.1063/5.0316927
+  open_access: true
   year: 2026
   journal: The Journal of Chemical Physics
   volume: '164'
@@ -128,6 +136,7 @@ items:
   type: article
   title: 'Electronic structure origins of radical character in triangular fused acenes: sextet stabilization vs. antiaromaticity release'
   doi: 10.1039/d5qo01343g
+  open_access: true
   year: 2026
   journal: ORGANIC CHEMISTRY FRONTIERS
   volume: '13'
@@ -147,6 +156,7 @@ items:
   type: article
   title: Interplay between diradical character, aromaticity and conductance in oligothiophenes
   doi: 10.1039/d5sc05918f
+  open_access: true
   year: 2026
   journal: Chem. Sci.
   volume: '17'
@@ -169,6 +179,7 @@ items:
   type: article
   title: Limitations of quantum hardware for molecular energy estimation using VQE
   doi: 10.1039/d5cp03907j
+  open_access: true
   year: 2026
   journal: Phys. Chem. Chem. Phys.
   volume: '28'
@@ -207,6 +218,7 @@ items:
   type: article
   title: Mechanistic Determinants of Oriented Enzyme Immobilization from Martini Simulations
   doi: 10.1021/acs.jpclett.5c03753
+  open_access: true
   year: 2026
   journal: J. Phys. Chem. Lett.
   volume: '17'
@@ -228,6 +240,7 @@ items:
   type: article
   title: Photochemical reduction of aryl chlorides, bromides, and iodides via ternary EDA complexes with guanidine bases
   doi: 10.1039/d6sc00251j
+  open_access: true
   year: 2026
   journal: Chem. Sci.
   groups:
@@ -249,6 +262,7 @@ items:
   type: article
   title: 'Polymer-metal oxide interfaces in XHNBR/PA6 blends: computational insights toward sustainable crosslinking'
   doi: 10.1039/d5ra09279e
+  open_access: true
   year: 2026
   journal: RSC Adv.
   volume: '16'
@@ -270,6 +284,7 @@ items:
   type: article
   title: 'Pressure- and aggregation-induced modulation of linear and nonlinear optical properties in a push–pull chromophore: insights from computational modelling'
   doi: 10.1039/d5cp04030b
+  open_access: true
   year: 2026
   journal: Phys. Chem. Chem. Phys.
   volume: '28'
@@ -312,6 +327,7 @@ items:
   type: article
   title: Solvent switch strategy to facilitate the downstream process of chemical recycling of plastics
   doi: 10.1016/j.resconrec.2025.108686
+  open_access: true
   year: 2026
   journal: Resources, Conservation and Recycling
   volume: '226'
@@ -334,6 +350,7 @@ items:
   type: article
   title: 'Spin-Permutation Diabatization: A General Framework for Spin Localization and Exchange Coupling'
   doi: 10.1021/acs.jctc.5c01904
+  open_access: true
   year: 2026
   journal: J. Chem. Theory Comput.
   volume: '22'
@@ -352,6 +369,7 @@ items:
   type: article
   title: Synthesis, Biological Evaluation, and Theoretical Study of Indenoquinolinylphosphine Oxide Derivatives as Topoisomerase 1 Inhibitors and Antiproliferative Agents
   doi: 10.1002/cmdc.202500751
+  open_access: true
   year: 2026
   journal: ChemMedChem
   volume: '21'
@@ -373,6 +391,7 @@ items:
   type: article
   title: What lies beyond thioredoxin reductase? Cyclometallated gold compounds reveal Sec selectivity in glutathione peroxidases
   doi: 10.1016/j.freeradbiomed.2026.02.007
+  open_access: true
   year: 2026
   journal: Free Radical Biology and Medicine
   volume: '247'
@@ -405,6 +424,7 @@ items:
   type: article
   title: Addressing Intramolecular Vibrational Redistribution in a Single Molecule through Pump and Probe Surface-Enhanced Vibrational Spectroscopy
   doi: 10.1021/acsphotonics.6c00030
+  open_access: true
   year: 2026
   journal: ACS Photonics
   groups:
@@ -428,6 +448,7 @@ items:
 
     Biomolecular Systems with Martini'
   doi: 10.1021/acs.jcim.6c00953
+  open_access: true
   year: 2026
   journal: 'Journal of Chemical Information
 
@@ -467,6 +488,7 @@ items:
   type: article
   title: A new {Cr10Ni4} seahorse featuring an oxalate ligand
   doi: 10.1016/j.inoche.2026.116828
+  open_access: true
   year: 2026
   journal: Inorganic Chemistry Communications
   groups:
@@ -491,11 +513,14 @@ items:
   type: article
   title: A Python-Based Module for Exploring Machine Learning-Inspired Optimization Algorithms Using Quantum Chemistry
   doi: 10.1021/acs.jchemed.5c01470
+  open_access: true
   year: 2026
   journal: Journal of Chemical Education
   groups:
   - noft
   - matcat
+  - isom
+  - biokt
   tags:
   - NOFT-KT
   - MatCat-KT
@@ -515,6 +540,7 @@ items:
   type: article
   title: Reshaping Ru polypyridyl photochemistry with choline–geranate (CAGE) ionic liquids
   doi: 10.1039/d6cc02290a
+  open_access: true
   year: 2026
   journal: Chemical Communications
   groups:
@@ -536,6 +562,7 @@ items:
   type: article
   title: Spin-Dependent Fluorescence Mediated by Antisymmetric Exchange in Triplet Exciton Pairs
   doi: 10.1103/7mt2-968k
+  open_access: true
   year: 2026
   journal: Physical Review Letters
   groups:
@@ -561,6 +588,7 @@ items:
   type: article
   title: Anharmonic Effects Revealed by Temperature-Dependent Phonon Lifetimes and Thermal Conductivities in a π-Conjugated Molecular Crystal
   doi: 10.1021/acs.jctc.6c00412
+  open_access: true
   year: 2026
   journal: Journal of Chemical Theory and Computation
   groups:
@@ -604,6 +632,7 @@ items:
   type: article
   title: 'Electron transfer from singlet fission dimers: possibilities and limitations'
   doi: 10.1039/d6sc00259e
+  open_access: true
   year: 2026
   journal: Chemical Science
   groups:
@@ -626,6 +655,7 @@ items:
   type: article
   title: 'Tuning the spin-component scaling scheme for inverted singlet–triplet (INVEST) systems: improving CC2 and ADC(2) from excited-state energies to topological features'
   doi: 10.1007/s00214-026-03323-8
+  open_access: true
   year: 2026
   journal: Theoretical Chemistry Accounts
   groups:
@@ -673,6 +703,7 @@ items:
 
     in Pseudo-Single Component Mixtures for Upconversion'
   doi: 10.1021/jacs.6c04090
+  open_access: true
   year: 2026
   journal: 'Journal of the American
 
@@ -702,6 +733,7 @@ items:
   type: article
   title: 'Hydrogen-bond networks and proton transfer in choline geranate: insights from IR spectroscopy'
   doi: 10.1039/d6cp01217e
+  open_access: true
   year: 2026
   journal: Physical Chemistry Chemical Physics
   groups:
@@ -726,6 +758,7 @@ items:
   type: article
   title: Molecular determinants of arginine versus lysine cation–π interactions in biomolecular condensates
   doi: 10.1038/s42004-026-02075-7
+  open_access: true
   year: 2026
   journal: Communications Chemistry
   groups:
@@ -748,6 +781,7 @@ items:
 
     with Vinyl Monomers'
   doi: 10.1021/acs.macromol.6c00681
+  open_access: true
   year: 2026
   journal: Macromolecules
   groups:
@@ -772,6 +806,7 @@ items:
   type: article
   title: 'Toward more accurate natural orbital functional approximations: Including 4-index cumulant contributions'
   doi: 10.1063/5.0326054
+  open_access: true
   year: 2026
   journal: The Journal of Chemical Physics
   groups:
@@ -794,6 +829,7 @@ items:
 
     in Quantum-Chemical Formalisms'
   doi: 10.1021/acs.jctc.6c00413
+  open_access: true
   year: 2026
   journal: Journal of Chemical Theory and Computation
   groups:
@@ -812,6 +848,7 @@ items:
   type: article
   title: Chemical bonding concepts emerge naturally from maximally entangled atomic orbitals
   doi: 10.1038/s41467-026-73527-w
+  open_access: true
   year: 2026
   journal: Nature Communications
   groups:
@@ -838,6 +875,7 @@ items:
   tags:
   - NOFT-KT
   doi: 10.26434/chemrxiv.15008226/v1
+  open_access: true
   journal: ChemRxiv
 - id: salazar-2026-electronic-structure-occupation-numbers
   type: misc
@@ -853,10 +891,12 @@ items:
   - NOFT-KT
   journal: arXiv:2607.15425 [physics.chem-ph]
   url: https://arxiv.org/abs/2607.15425
+  open_access: true
 - id: mastrobuono-cordeiro-2026-influence-of-6-trifluoromethyluracil
   type: article
   title: 'Influence of 6‐Trifluoromethyluracil Versus Chloride Counterions in the Properties of Bis‐(1,10‐Phenanthroline)chloridecopper(II) Motif: Spectroscopic and In Vitro Biological Activity Assays'
   doi: 10.1002/ejic.70358
+  open_access: true
   year: 2026
   journal: European Journal of Inorganic Chemistry
   groups:
@@ -885,6 +925,7 @@ items:
   type: article
   title: 'Benzylic Oxidation of Pillar[5]Arene: From Homo‐ to Cross‐Conjugated Macrocyclic Systems'
   doi: 10.1002/chem.71754
+  open_access: true
   year: 2026
   journal: Chemistry – A European Journal
   groups:
@@ -909,6 +950,7 @@ items:
   type: article
   title: Tuning Fluorescence and Singlet Oxygen Generation in Heavy‐Atom‐Free BODIPYs Through Charge‐Transfer State Modulation
   doi: 10.1002/ceur.70361
+  open_access: true
   year: 2026
   journal: ChemistryEurope
   groups:
@@ -937,6 +979,7 @@ items:
   type: article
   title: Exploring the quasi-dark absorption and dual emission in 1,8-naphthalimide derivatives, and their potential for efficient triplet harvesting
   doi: 10.1039/d6tc02712a
+  open_access: true
   year: 2026
   journal: Journal of Materials Chemistry C
   groups:
@@ -961,6 +1004,7 @@ items:
   type: article
   title: A robust spin-coupled tetraradical via nonalternant design
   doi: 10.1126/sciadv.aef6604
+  open_access: true
   year: 2026
   journal: Science Advances
   groups:
@@ -984,6 +1028,7 @@ items:
   type: article
   title: "Azulene as an anomaly in triplet-state engineering\n                    <i>via</i>\n                    bromination and/or carbonylation: internal conversion overrides intersystem crossing"
   doi: 10.1039/d6sc00694a
+  open_access: true
   year: 2026
   journal: Chemical Science
   groups:

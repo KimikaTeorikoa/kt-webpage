@@ -1,0 +1,11 @@
+{{- $aliases := dict -}}
+{{- range where site.RegularPages "Params.member_type" "ne" nil -}}
+  {{- $names := .Params.publication_names | default (slice (replaceRE `^(Prof\.|Dr\.)\s+` `` .Title)) -}}
+  {{- range $names -}}
+    {{- $normalized := . | lower | replaceRE `[áàäâãå]` `a` | replaceRE `[éèëê]` `e` | replaceRE `[íìïî]` `i` | replaceRE `[óòöôõ]` `o` | replaceRE `[úùüû]` `u` | replaceRE `ñ` `n` | replaceRE `ç` `c` | replaceRE `[ýÿ]` `y` | replaceRE `\.` `` | replaceRE `\s+` `` | replaceRE `[-‐‑‒–—]` `` | replaceRE `[^[:alnum:]]` `` -}}
+    {{- if $normalized -}}
+      {{- $aliases = merge $aliases (dict $normalized true) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $aliases -}}

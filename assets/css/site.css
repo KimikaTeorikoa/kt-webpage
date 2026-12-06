@@ -3995,6 +3995,18 @@ a.matcat-topic-card:hover .matcat-topic-card__cta {
   line-height: 1.5;
 }
 
+.publication-entry__authors strong {
+  color: #1f2937;
+  font-weight: 700;
+}
+
+.publication-entry__open-access {
+  margin-left: 0.6rem;
+  color: #188038;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .publication-entry__title {
   margin: 0;
   color: #2f6ce5;
@@ -4004,6 +4016,18 @@ a.matcat-topic-card:hover .matcat-topic-card__cta {
   text-decoration: underline;
   text-underline-offset: 0.08em;
   flex: 1 1 auto;
+}
+
+.publication-entry__title--preprint,
+.publication-entry__title--preprint a,
+.publication-entry__title--preprint a:visited {
+  color: #6b7280;
+  font-weight: 500;
+  text-decoration-color: #9aa3af;
+}
+
+.publication-entry__title--preprint a:hover {
+  color: #4b5563;
 }
 
 .publication-entry__action {
@@ -4469,6 +4493,15 @@ a.matcat-topic-card:hover .matcat-topic-card__cta {
 .research-publication-entry .publication-entry__title a:hover {
   color: #1f5ea3;
   text-decoration: underline;
+}
+
+.research-publication-entry .publication-entry__title--preprint a,
+.research-publication-entry .publication-entry__title--preprint a:visited {
+  color: #6b7280;
+}
+
+.research-publication-entry .publication-entry__title--preprint a:hover {
+  color: #4b5563;
 }
 
 .research-publication-entry__toc {

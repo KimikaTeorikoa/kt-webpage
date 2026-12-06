@@ -170,24 +170,25 @@
       {{ if gt (len $submittedMatches) 0 }}
         <ol class="publication-list publication-list--submitted" data-publication-list>
           {{ range (sort $submittedMatches "date" "asc" | collections.Reverse) }}
+            {{ $publication := . }}
             {{ $tagSlugs := slice }}
-            {{ range .tags }}
+            {{ range $publication.tags }}
               {{ $tagSlugs = $tagSlugs | append (. | urlize) }}
             {{ end }}
-            {{ $publicationMemberIDs := split (partial "publication-member-ids.html" (dict "publication" . "memberAliases" $memberAliases)) " " }}
+            {{ $publicationMemberIDs := split (partial "publication-member-ids.html" (dict "publication" $publication "memberAliases" $memberAliases)) " " }}
             <li class="publication-entry publication-entry--submitted" data-publication-item data-publication-members="{{ delimit $publicationMemberIDs " " }}" data-tags="{{ delimit $tagSlugs " " }}">
               <span class="publication-entry__number" data-publication-number></span>
-              {{ with .authors }}
-                <p class="publication-entry__authors">{{ delimit . "; " }}</p>
+              {{ with $publication.authors }}
+                <p class="publication-entry__authors">{{ partial "publication-authors.html" $publication }}</p>
               {{ end }}
-              <h3 class="publication-entry__title">
-                {{ with .doi }}<a href="https://doi.org/{{ . }}" target="_blank" rel="noopener">{{ end }}
-                {{ .title }}
-                {{ with .doi }}</a>{{ end }}
+              <h3 class="publication-entry__title{{ if partial "publication-is-preprint.html" $publication }} publication-entry__title--preprint{{ end }}">
+                {{ with $publication.doi }}<a href="https://doi.org/{{ . }}" target="_blank" rel="noopener">{{ end }}
+                {{ $publication.title }}
+                {{ with $publication.doi }}</a>{{ end }}
               </h3>
-              {{ partial "submitted-publication-citation.html" . }}
+              {{ partial "submitted-publication-citation.html" $publication }}
               <div class="publication-tags">
-                {{ range .tags }}
+                {{ range $publication.tags }}
                   {{ $slug := . | urlize }}
                   <a class="publication-tag" href="#tag-{{ $slug }}" data-publication-filter="{{ $slug }}">{{ . }}</a>
                 {{ end }}
@@ -267,10 +268,10 @@
           {{ $publication := . }}
           <span class="publication-entry__number" data-publication-number></span>
           {{ with .authors }}
-            <p class="publication-entry__authors">{{ delimit . "; " }}</p>
+            <p class="publication-entry__authors">{{ partial "publication-authors.html" $publication }}</p>
           {{ end }}
 
-          <h3 class="publication-entry__title">
+          <h3 class="publication-entry__title{{ if partial "publication-is-preprint.html" $publication }} publication-entry__title--preprint{{ end }}">
             {{ if $publication.doi }}
               <a href="https://doi.org/{{ $publication.doi }}" target="_blank" rel="noopener">{{ $publication.title }}</a>
             {{ else if $publication.url }}
@@ -294,6 +295,7 @@
             {{ with .publisher }}, {{ . }}{{ end }}
             {{ with .institution }}, {{ . }}{{ end }}
             {{ with .report_number }}, {{ . }}{{ end }}
+            {{ if partial "publication-is-open-access.html" $publication }}<span class="publication-entry__open-access">Open access</span>{{ end }}
             </p>
             <div class="publication-entry__actions publication-entry__actions--inline">
               {{ with .doi }}
