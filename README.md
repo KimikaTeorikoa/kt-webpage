@@ -267,15 +267,19 @@ python3 scripts/update_citation_metrics.py --force --limit 1
 Add `--write` to save the successful result for that DOI. The updater reads the
 Scopus key from the macOS login Keychain item whose service is
 `kt-hugoblox-prototype-scopus-api`; create a **Generic Password** item with
-that service name and the new key as its password. The updater never prompts
-for or writes the key. Run Scopus updates while connected to a network that has
-institutional access, and keep the Mac awake with the login Keychain unlocked.
+that service name and the new key as its password. Alternatively,
+`--scopus-key-file /absolute/path/to/key` reads a private, user-owned file
+outside the repository (permissions `600`). This file contains the key in
+plaintext and is less secure than the Keychain; protect it from backups and
+other exposure. The updater never prompts for or writes the key. Run Scopus
+updates while connected to a network that has institutional access, and keep
+the Mac awake; Keychain access also requires the login Keychain to be unlocked.
 
 To run the due checks on weekdays at 13:00 local time, add a crontab entry,
 replacing both paths with the actual repository and Python executable paths:
 
 ```cron
-0 13 * * 1-5 cd "/absolute/path/to/repository" && "/absolute/path/to/python3" scripts/update_citation_metrics.py --write --quiet
+0 13 * * 1-5 cd "/absolute/path/to/repository" && "/absolute/path/to/python3" scripts/update_citation_metrics.py --write --quiet --scopus-key-file "/absolute/path/to/key"
 ```
 
 Cron does not run while the Mac is asleep. On the next weekday run, the updater

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import sys
+import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
@@ -14,6 +15,7 @@ from update_citation_metrics import (
     KEYCHAIN_COMMAND,
     KEYCHAIN_SERVICE,
     defer_monthly_during_recent_run,
+    get_file_api_key,
     get_keychain_api_key,
     interval_days,
     is_due,
@@ -84,6 +86,20 @@ class CitationScheduleTests(unittest.TestCase):
             text=True,
             timeout=10,
         )
+
+    def test_key_file_must_be_private_and_nonempty(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "key"
+            path.write_text("test-key\n", encoding="utf-8")
+            path.chmod(0o600)
+            self.assertEqual(get_file_api_key(path), "test-key")
+            path.chmod(0o644)
+            with self.assertRaisesRegex(RuntimeError, "private"):
+                get_file_api_key(path)
+            path.chmod(0o600)
+            path.write_text("", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, "empty"):
+                get_file_api_key(path)
 
 
 if __name__ == "__main__":

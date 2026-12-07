@@ -5,6 +5,8 @@ from __future__ import annotations
 import argparse
 import calendar
 import logging
+import os
+import stat
 import subprocess
 import sys
 from datetime import date, timedelta
@@ -162,6 +164,22 @@ def get_keychain_api_key() -> str:
     return api_key
 
 
+def get_file_api_key(path: Path) -> str:
+    path = path.expanduser()
+    try:
+        info = path.stat()
+        if not stat.S_ISREG(info.st_mode):
+            raise RuntimeError(f"Scopus key file is not a regular file: {path}")
+        if info.st_uid != os.getuid() or info.st_mode & 0o077:
+            raise RuntimeError(f"Scopus key file must be owned by this user and private: {path}")
+        api_key = path.read_text(encoding="utf-8").strip()
+    except (OSError, UnicodeError) as error:
+        raise RuntimeError(f"Could not read Scopus key file {path}: {error}") from error
+    if not api_key:
+        raise RuntimeError(f"Scopus key file is empty: {path}")
+    return api_key
+
+
 def collect_publication_data(
     publications: list[dict[str, Any]],
 ) -> tuple[dict[str, int], dict[str, dict[str, Any]], list[str]]:
@@ -227,6 +245,11 @@ def parse_args() -> argparse.Namespace:
         "--write",
         action="store_true",
         help="Write successful results to citation_metrics.yaml.",
+    )
+    parser.add_argument(
+        "--scopus-key-file",
+        type=Path,
+        help="Read the Scopus API key from a private file instead of the macOS Keychain.",
     )
     parser.add_argument(
         "--log-file",
@@ -323,7 +346,11 @@ def run_update(args: argparse.Namespace) -> int:
     scopus_dois = due_by_source.get("scopus", [])
     if scopus_dois:
         try:
-            api_key = get_keychain_api_key()
+            api_key = (
+                get_file_api_key(args.scopus_key_file)
+                if args.scopus_key_file is not None
+                else get_keychain_api_key()
+            )
         except RuntimeError as error:
             errors.append(str(error))
             LOGGER.error("%s", error)
