@@ -43,7 +43,9 @@ def normalize_name(value: str) -> list[str]:
     if "," in value:
         surname, given_names = value.split(",", 1)
         value = f"{given_names} {surname}"
-    value = unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode()
+    value = unicodedata.normalize("NFKD", value)
+    value = "".join("-" if unicodedata.category(char) == "Pd" else char for char in value)
+    value = value.encode("ascii", "ignore").decode()
     return re.findall(r"[a-z0-9]+", value.lower())
 
 
@@ -305,12 +307,6 @@ def main() -> int:
     scopus_map = load_scopus_map(args.scopus_map)
     citation_metrics = load_citation_metrics()
     publications = load_publications()
-    inline_metric_dois = {
-        normalize_doi(str(item["doi"]))
-        for item in publications
-        if item.get("doi") and isinstance(item.get("citation_metrics"), dict)
-        and item.get("citation_metrics")
-    }
     selected: list[dict[str, Any]] = []
     for item in publications:
         if args.year is not None and int(item.get("year", 0) or 0) != args.year:
@@ -351,14 +347,14 @@ def main() -> int:
                 scopus_updates += 1
                 print(f"Imported Scopus: {doi} -> {supplied_url}")
             scopus_count = supplied_scopus.get("citations")
-            if scopus_count is not None and doi not in inline_metric_dois:
+            if scopus_count is not None:
                 existing_metrics = citation_metrics.setdefault(doi, {})
                 if (
                     existing_metrics.get("scopus") != scopus_count
-                    or existing_metrics.get("as_of") != as_of
+                    or existing_metrics.get("scopus_as_of") != as_of
                 ):
                     existing_metrics["scopus"] = scopus_count
-                    existing_metrics["as_of"] = as_of
+                    existing_metrics["scopus_as_of"] = as_of
                     citation_updates += 1
 
         openalex_record = openalex_records.get(doi)
@@ -368,15 +364,14 @@ def main() -> int:
                 item_links["openalex"] = openalex_url
                 openalex_updates += 1
                 print(f"Resolved OpenAlex: {doi} -> {openalex_url}")
-            if doi not in inline_metric_dois:
-                existing_metrics = citation_metrics.setdefault(doi, {})
-                if (
-                    existing_metrics.get("openalex") != openalex_record["citations"]
-                    or existing_metrics.get("as_of") != as_of
-                ):
-                    existing_metrics["openalex"] = openalex_record["citations"]
-                    existing_metrics["as_of"] = as_of
-                    citation_updates += 1
+            existing_metrics = citation_metrics.setdefault(doi, {})
+            if (
+                existing_metrics.get("openalex") != openalex_record["citations"]
+                or existing_metrics.get("openalex_as_of") != as_of
+            ):
+                existing_metrics["openalex"] = openalex_record["citations"]
+                existing_metrics["openalex_as_of"] = as_of
+                citation_updates += 1
         if "scopus" not in item_links:
             missing_scopus.append(doi)
 

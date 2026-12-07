@@ -349,6 +349,7 @@ metrics:
     scopus: 6
     as_of: '2026-12-07'
     openalex: 6
+    openalex_as_of: '2026-12-07'
   10.1063/pt.3.4248:
     scopus: 12
     as_of: '2026-12-07'
@@ -2376,14 +2377,17 @@ metrics:
     scopus: 28
     as_of: '2026-12-07'
     openalex: 36
+    openalex_as_of: '2026-12-07'
   10.1002/anie.202108997:
     scopus: 59
     as_of: '2026-12-07'
     openalex: 71
+    openalex_as_of: '2026-12-07'
   10.1002/anie.202206836:
     scopus: 22
     as_of: '2026-12-07'
     openalex: 24
+    openalex_as_of: '2026-12-07'
   10.1002/chem.201102326:
     scopus: 42
     as_of: '2026-12-07'
@@ -2400,6 +2404,7 @@ metrics:
     scopus: 22
     as_of: '2026-12-07'
     openalex: 29
+    openalex_as_of: '2026-12-07'
   10.1002/chem.202401282:
     scopus: 13
     as_of: '2026-12-07'
@@ -2680,6 +2685,7 @@ metrics:
     scopus: 109
     as_of: '2026-12-07'
     openalex: 131
+    openalex_as_of: '2026-12-07'
   10.1039/c8cp03737j:
     scopus: 7
     as_of: '2026-12-07'
@@ -2716,6 +2722,7 @@ metrics:
     scopus: 15
     as_of: '2026-12-07'
     openalex: 18
+    openalex_as_of: '2026-12-07'
   10.1039/d3cp04276f:
     scopus: 8
     as_of: '2026-12-07'
@@ -2792,6 +2799,7 @@ metrics:
     scopus: 60
     as_of: '2026-12-07'
     openalex: 75
+    openalex_as_of: '2026-12-07'
   10.3390/sym2021156:
     scopus: 138
     as_of: '2026-12-07'
@@ -2803,6 +2811,7 @@ metrics:
     scopus: 6
     as_of: '2026-12-07'
     openalex: 8
+    openalex_as_of: '2026-12-07'
   10.1002/anie.200503597:
     scopus: 17
     as_of: '2026-12-07'
@@ -2839,6 +2848,7 @@ metrics:
     scopus: 5
     as_of: '2026-12-07'
     openalex: 6
+    openalex_as_of: '2026-12-07'
   10.1002/anie.202413988:
     scopus: 10
     as_of: '2026-12-07'
@@ -2846,6 +2856,7 @@ metrics:
   10.1002/ceur.70361:
     openalex: 0
     as_of: '2026-12-07'
+    openalex_as_of: '2026-12-07'
   10.1002/chem.200390145:
     scopus: 260
     as_of: '2026-12-07'
@@ -2986,6 +2997,7 @@ metrics:
     scopus: 5
     as_of: '2026-12-07'
     openalex: 5
+    openalex_as_of: '2026-12-07'
   10.1016/j.future.2024.04.060:
     scopus: 101
     as_of: '2026-12-07'
@@ -3026,6 +3038,7 @@ metrics:
     scopus: 5
     as_of: '2026-12-07'
     openalex: 5
+    openalex_as_of: '2026-12-07'
   10.1021/acs.jctc.4c00329:
     scopus: 13
     as_of: '2026-12-07'
@@ -3122,6 +3135,7 @@ metrics:
     scopus: 4
     as_of: '2026-12-07'
     openalex: 5
+    openalex_as_of: '2026-12-07'
   10.1021/acs.jpclett.6c01666:
     scopus: 0
     as_of: '2026-12-07'
@@ -3198,6 +3212,7 @@ metrics:
     scopus: 10
     as_of: '2026-12-07'
     openalex: 12
+    openalex_as_of: '2026-12-07'
   10.1021/jacs.1c12618:
     scopus: 127
     as_of: '2026-12-07'
@@ -3210,6 +3225,7 @@ metrics:
     scopus: 17
     as_of: '2026-12-07'
     openalex: 19
+    openalex_as_of: '2026-12-07'
   10.1021/jacs.5b05457:
     scopus: 45
     as_of: '2026-12-07'
@@ -3234,6 +3250,7 @@ metrics:
     scopus: 1
     as_of: '2026-12-07'
     openalex: 0
+    openalex_as_of: '2026-12-07'
   10.1021/jacs.6c09333:
     scopus: 1
     as_of: '2026-12-07'
@@ -3266,18 +3283,22 @@ metrics:
     scopus: 42
     as_of: '2026-12-07'
     openalex: 48
+    openalex_as_of: '2026-12-07'
   10.1038/s41566-024-01458-3:
     scopus: 83
     as_of: '2026-12-07'
     openalex: 98
+    openalex_as_of: '2026-12-07'
   10.1038/s41586-020-2431-5:
     scopus: 37
     as_of: '2026-12-07'
     openalex: 62
+    openalex_as_of: '2026-12-07'
   10.1038/s41586-023-06222-1:
     scopus: 212
     as_of: '2026-12-07'
     openalex: 277
+    openalex_as_of: '2026-12-07'
   10.1039/b718821h:
     scopus: 85
     as_of: '2026-12-07'
@@ -3378,6 +3399,7 @@ metrics:
     scopus: 16
     as_of: '2026-12-07'
     openalex: 20
+    openalex_as_of: '2026-12-07'
   10.1039/d3cp02465b:
     scopus: 39
     as_of: '2026-12-07'
@@ -3422,6 +3444,7 @@ metrics:
     scopus: 5
     as_of: '2026-12-07'
     openalex: 6
+    openalex_as_of: '2026-12-07'
   10.1039/d5cp03907j:
     scopus: 4
     as_of: '2026-12-07'
@@ -3434,18 +3457,22 @@ metrics:
     scopus: 2
     as_of: '2026-12-07'
     openalex: 4
+    openalex_as_of: '2026-12-07'
   10.1039/d6sc00259e:
     scopus: 1
     as_of: '2026-12-07'
     openalex: 1
+    openalex_as_of: '2026-12-07'
   10.1039/d6sc00694a:
     scopus: 0
     as_of: '2026-12-07'
     openalex: 0
+    openalex_as_of: '2026-12-07'
   10.1039/d6tc02712a:
     scopus: 0
     as_of: '2026-12-07'
     openalex: 1
+    openalex_as_of: '2026-12-07'
   10.1063/1.2907724:
     scopus: 45
     as_of: '2026-12-07'
@@ -3578,10 +3605,12 @@ metrics:
     scopus: 3
     as_of: '2026-12-07'
     openalex: 4
+    openalex_as_of: '2026-12-07'
   10.1039/d5sc05918f:
     scopus: 2
     as_of: '2026-12-07'
     openalex: 2
+    openalex_as_of: '2026-12-07'
   10.1063/1.5011468:
     scopus: 11
     as_of: '2026-12-07'
@@ -3649,3 +3678,13 @@ metrics:
   10.1101/2022.04.18.487732:
     openalex: 35
     as_of: '2026-12-07'
+  10.1002/jcc.70371:
+    scopus: 2
+    scopus_as_of: '2026-12-07'
+    openalex: 2
+    openalex_as_of: '2026-12-07'
+  10.1039/d5cp04030b:
+    scopus: 2
+    scopus_as_of: '2026-12-07'
+    openalex: 2
+    openalex_as_of: '2026-12-07'

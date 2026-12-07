@@ -245,6 +245,44 @@ entitlement, or an unrecognized institutional network; HTTP 429 indicates a
 quota or request-rate limit. Run it from the university network or VPN when
 checking institutional access. Never put the key in this repository or share it.
 
+## Updating citation counts
+
+`scripts/update_citation_metrics.py` checks linked publications and refreshes
+only counts that are due: every 15 days for publications under 10 years old,
+every 21 days for publications 10–19 years old, and once per calendar month
+for older publications. OpenAlex and Scopus check dates are stored separately.
+If the monthly group and the under-10-year group are due on the same weekday,
+the monthly group is deferred to the next weekday run to spread the API work.
+The command is a dry run unless `--write` is supplied. Every run records its
+start, results/errors and exit status in
+`~/pobmelat/citation-update.log`; logs rotate daily and retain
+30 days. Use `--log-file` to choose another path.
+
+For a one-DOI pilot that calls both APIs but does not write data:
+
+```bash
+python3 scripts/update_citation_metrics.py --force --limit 1
+```
+
+Add `--write` to save the successful result for that DOI. The updater reads the
+Scopus key from the macOS login Keychain item whose service is
+`kt-hugoblox-prototype-scopus-api`; create a **Generic Password** item with
+that service name and the new key as its password. The updater never prompts
+for or writes the key. Run Scopus updates while connected to a network that has
+institutional access, and keep the Mac awake with the login Keychain unlocked.
+
+To run the due checks on weekdays at 13:00 local time, add a crontab entry,
+replacing both paths with the actual repository and Python executable paths:
+
+```cron
+0 13 * * 1-5 cd "/absolute/path/to/repository" && "/absolute/path/to/python3" scripts/update_citation_metrics.py --write --quiet
+```
+
+Cron does not run while the Mac is asleep. On the next weekday run, the updater
+will catch up records whose source-specific check dates are overdue. The job
+updates the local sidecar only; review and publish those changes through the
+normal Git workflow.
+
 ## Local preview and deploy
 
 A `Makefile` is provided for common tasks. You can override any variable on the command line or in a local `.env` file.
