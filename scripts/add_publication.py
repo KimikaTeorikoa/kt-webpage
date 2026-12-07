@@ -27,6 +27,7 @@ import yaml
 
 from add_submitted_publication import load_submissions, write_submissions
 from group_metadata import load_groups
+from journal_metrics import JOURNAL_METRICS_DIR, load_journal_registry
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -243,6 +244,9 @@ def build_entry(
         "tags": build_tags(groups, extra_tags, group_labels),
         "authors": authors,
     }
+    journal_id = resolve_journal_id(message)
+    if journal_id:
+        entry["journal_id"] = journal_id
     if open_access or is_chemrxiv_doi(str(message.get("DOI") or "")):
         entry["open_access"] = True
 
@@ -271,6 +275,54 @@ def normalize_match_text(value: str) -> str:
     normalized = unicodedata.normalize("NFKD", value)
     normalized = "".join(char for char in normalized if not unicodedata.combining(char))
     return re.sub(r"[^a-z0-9]", "", normalized.casefold())
+
+
+def normalize_issn(value: str) -> str:
+    return re.sub(r"[^0-9X]", "", value.upper())
+
+
+def resolve_journal_id(message: dict) -> str | None:
+    """Match Crossref journal metadata to the shared journal-metrics registry."""
+    journals = load_journal_registry()["journals"]
+
+    raw_issns = message.get("ISSN") or []
+    if isinstance(raw_issns, str):
+        raw_issns = [raw_issns]
+    if not isinstance(raw_issns, list):
+        raise ValueError("Crossref ISSN metadata must be a string or list of strings")
+    crossref_issns = {normalize_issn(str(value)) for value in raw_issns}
+    crossref_issns.discard("")
+
+    issn_matches = []
+    for journal_id, journal in journals.items():
+        if not isinstance(journal, dict):
+            raise ValueError(f"{JOURNAL_METRICS_DIR}: journal {journal_id} must be a mapping")
+        journal_issns = journal.get("issns", [])
+        if not isinstance(journal_issns, list):
+            raise ValueError(f"{JOURNAL_METRICS_DIR}: journal {journal_id} issns must be a list")
+        if crossref_issns.intersection(normalize_issn(str(issn)) for issn in journal_issns):
+            issn_matches.append(journal_id)
+    if len(issn_matches) > 1:
+        raise ValueError(f"Crossref ISSNs match multiple journal records: {issn_matches}")
+    if issn_matches:
+        return str(issn_matches[0])
+
+    journal_name = normalize_match_text(extract_journal(message))
+    if not journal_name:
+        return None
+    title_matches = []
+    for journal_id, journal in journals.items():
+        if not isinstance(journal, dict):
+            raise ValueError(f"{JOURNAL_METRICS_DIR}: journal {journal_id} must be a mapping")
+        aliases = journal.get("aliases", [])
+        if not isinstance(aliases, list):
+            raise ValueError(f"{JOURNAL_METRICS_DIR}: journal {journal_id} aliases must be a list")
+        names = [journal.get("title", ""), *aliases]
+        if any(normalize_match_text(str(name)) == journal_name for name in names):
+            title_matches.append(journal_id)
+    if len(title_matches) > 1:
+        raise ValueError(f"Crossref journal title matches multiple journal records: {title_matches}")
+    return str(title_matches[0]) if title_matches else None
 
 
 def reconcile_submitted_publications(title: str, authors: list[str]) -> None:

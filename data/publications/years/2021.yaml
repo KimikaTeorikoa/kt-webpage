@@ -81,6 +81,10 @@ items:
   type: article
   title: 'Chemical reactivity studies by the natural orbital functional second-order Moller-Plesset (NOF-MP2) method: water dehydrogenation by the scandium cation'
   doi: 10.1007/s00214-021-02775-4
+  citation_metrics:
+    as_of: '2026-12-06'
+    openalex: 10
+    scopus: 11
   year: 2021
   journal: Theoretical Chemistry Accounts
   volume: '140'
@@ -248,6 +252,10 @@ items:
   type: article
   title: 'Doping Platinum with Germanium: An Effective Way to Mitigate the CO Poisoning'
   doi: 10.1002/cphc.202100407
+  citation_metrics:
+    as_of: '2026-12-06'
+    openalex: 11
+    scopus: 11
   year: 2021
   journal: Chemphyschem
   volume: '22'
@@ -284,6 +292,10 @@ items:
   type: article
   title: Electronic Structure and Electron Delocalization in Bare and Dressed Boron Pentamer Clusters
   doi: 10.1021/acs.jpca.1c02305
+  citation_metrics:
+    as_of: '2026-12-06'
+    openalex: 0
+    scopus: 0
   year: 2021
   journal: Journal of Physical Chemistry A
   volume: '125'

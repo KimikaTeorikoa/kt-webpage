@@ -316,6 +316,10 @@ items:
   type: article
   title: Enhancing the computational efficiency of the DoNOF program through a new orbital sorting scheme
   doi: 10.1016/bs.aiq.2025.03.001
+  citation_metrics:
+    as_of: '2026-12-06'
+    openalex: 4
+    scopus: 2
   open_access: true
   year: 2025
   journal: Advances in Quantum Chemistry
@@ -807,6 +811,10 @@ items:
   type: article
   title: The Aromaticity of Osmapentalenes Derivatives – An Analysis Based on Electron‐Delocalization Indices
   doi: 10.1002/cphc.202400713
+  citation_metrics:
+    as_of: '2026-12-06'
+    openalex: 2
+    scopus: 2
   open_access: true
   year: 2025
   journal: ChemPhysChem
@@ -860,6 +868,10 @@ items:
   type: article
   title: 'Ultra-Low Atomic Diffusion Barrier on Two-Dimensional Materials: The Case of Pt on Epitaxial Graphene'
   doi: 10.1021/acsnano.5c13305
+  citation_metrics:
+    as_of: '2026-12-06'
+    openalex: 4
+    scopus: 3
   open_access: true
   year: 2025
   journal: ACS Nano

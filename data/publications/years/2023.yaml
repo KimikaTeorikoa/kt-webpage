@@ -378,6 +378,10 @@ items:
   type: article
   title: Few electron systems confined in Gaussian potential wells and connection to Hooke atoms
   doi: 10.1002/qua.27043
+  citation_metrics:
+    as_of: '2026-12-06'
+    openalex: 3
+    scopus: 2
   open_access: true
   year: 2023
   journal: International Journal of Quantum Chemistry
@@ -531,6 +535,10 @@ items:
   type: article
   title: 'Natural orbital functional theory studies of all-metal aromaticity: The Al3 anion'
   doi: 10.1016/bs.aiq.2023.02.006
+  citation_metrics:
+    as_of: '2026-12-06'
+    openalex: 6
+    scopus: 6
   year: 2023
   journal: Adv. Quantum Chem.
   volume: '88'
@@ -745,6 +753,10 @@ items:
   type: article
   title: 'Rigidified Bis(sulfonyl)ethylenes as Effective Michael Acceptors for Asymmetric Catalysis: Application to the Enantioselective Synthesis of Quaternary Hydantoins'
   doi: 10.1021/acs.joc.2c02403
+  citation_metrics:
+    as_of: '2026-12-06'
+    openalex: 15
+    scopus: 14
   open_access: true
   year: 2023
   journal: J. Org. Chem.
@@ -767,6 +779,10 @@ items:
   type: article
   title: Rules governing metal coordination in Aβ–Zn( ii ) complex models from quantum mechanical calculations
   doi: 10.1039/d3cp02070c
+  citation_metrics:
+    as_of: '2026-12-06'
+    openalex: 6
+    scopus: 5
   open_access: true
   year: 2023
   journal: Phys. Chem. Chem. Phys.

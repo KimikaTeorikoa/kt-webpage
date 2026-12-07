@@ -3910,9 +3910,9 @@ a.matcat-topic-card:hover .matcat-topic-card__cta {
 
 .publication-filters {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 12px;
-  width: min(100%, 820px);
+  width: min(100%, 1100px);
   margin-bottom: 20px;
 }
 
@@ -3923,7 +3923,8 @@ a.matcat-topic-card:hover .matcat-topic-card__cta {
   min-width: 0;
 }
 
-.publication-filter__select {
+.publication-filter__select,
+.publication-filter__input {
   width: 100%;
   min-height: 38px;
   padding: 5px 32px 5px 10px;
@@ -4072,6 +4073,42 @@ a.matcat-topic-card:hover .matcat-topic-card__cta {
 
 .publication-entry__citation em {
   font-style: italic;
+}
+
+.publication-entry__metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.8rem;
+  margin: 0.2rem 0 0;
+  color: #64748b;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.publication-entry__metrics-label {
+  color: #475569;
+}
+
+.publication-entry__metrics-date {
+  font-size: 0.82rem;
+}
+
+.publication-entry__journal-metrics {
+  margin-top: 0.2rem;
+  color: #64748b;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.publication-entry__journal-metrics p {
+  margin: 0.15rem 0 0;
+}
+
+.publication-entry__journal-metrics-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.8rem;
 }
 
 .publication-entry__actions {

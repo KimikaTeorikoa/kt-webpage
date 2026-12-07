@@ -328,6 +328,10 @@ items:
   type: article
   title: Boosting synergistic effects between PtGe nanoalloys and 2D materials for PEMFC applications
   doi: 10.1016/j.ijhydene.2024.09.279
+  citation_metrics:
+    as_of: '2026-12-06'
+    openalex: 1
+    scopus: 1
   open_access: true
   year: 2024
   journal: International Journal of Hydrogen Energy
@@ -422,6 +426,10 @@ items:
   type: article
   title: Deposited PtGe Clusters as Active and Durable Catalysts for CO Oxidation**
   doi: 10.1002/cctc.202301137
+  citation_metrics:
+    as_of: '2026-12-06'
+    openalex: 7
+    scopus: 6
   open_access: true
   year: 2024
   journal: ChemCatChem
@@ -449,6 +457,10 @@ items:
   type: article
   title: Doping Efects on Ethane/Ethylene Dehydrogenation Catalyzed by Pt 2 X Nanoclusters
   doi: 10.1002/cphc.202400095
+  citation_metrics:
+    as_of: '2026-12-06'
+    openalex: 3
+    scopus: 3
   open_access: true
   year: 2024
   journal: ChemPhysChem
@@ -1376,6 +1388,10 @@ items:
   type: article
   title: 'Unveiling the quantum secrets of triel metal triangles: a tale of stability, aromaticity, and relativistic effects'
   doi: 10.1039/d4cp00484a
+  citation_metrics:
+    as_of: '2026-12-06'
+    openalex: 2
+    scopus: 2
   open_access: true
   year: 2024
   journal: Phys. Chem. Chem. Phys.

@@ -230,6 +230,21 @@ It asks for the group and line (or all lines). Command-line options remain avail
 
 When you later add the published article with `scripts/add_publication.py`, the script checks for submitted entries with the same normalized title. It shows the submitted and published authors and asks before removing each possible match; the default is to keep the submitted entry for manual review.
 
+## Testing Scopus API access
+
+To check whether Scopus Search API access is available from the current network:
+
+```bash
+python3 scripts/test_scopus_api.py
+```
+
+The script makes a read-only query for a known DOI and prompts for the Elsevier
+API key without echoing or saving it. A successful response includes the DOI's
+Scopus cited-by count. An HTTP 401/403 may indicate an invalid key, missing API
+entitlement, or an unrecognized institutional network; HTTP 429 indicates a
+quota or request-rate limit. Run it from the university network or VPN when
+checking institutional access. Never put the key in this repository or share it.
+
 ## Local preview and deploy
 
 A `Makefile` is provided for common tasks. You can override any variable on the command line or in a local `.env` file.

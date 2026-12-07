@@ -513,6 +513,10 @@ items:
   type: article
   title: A Python-Based Module for Exploring Machine Learning-Inspired Optimization Algorithms Using Quantum Chemistry
   doi: 10.1021/acs.jchemed.5c01470
+  citation_metrics:
+    as_of: '2026-12-06'
+    openalex: 0
+    scopus: 0
   open_access: true
   year: 2026
   journal: Journal of Chemical Education

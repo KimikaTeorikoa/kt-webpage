@@ -126,6 +126,12 @@
 <section class="publication-directory" data-publication-directory>
   {{ if or (gt (len $years) 0) (gt (len $memberIDs) 0) (gt (len $tagSet) 0) }}
     <div class="publication-filters" aria-label="Filter publications">
+      {{ if gt (len $matches) 0 }}
+        <div class="publication-filter">
+          <label class="publication-toolbar__label" for="publication-search-input">Search</label>
+          <input id="publication-search-input" class="publication-filter__input" type="search" data-publication-search-filter placeholder="Title, author or journal">
+        </div>
+      {{ end }}
       {{ if gt (len $years) 0 }}
         <div class="publication-filter">
           <label class="publication-toolbar__label" for="publication-year-select">Year</label>
@@ -159,6 +165,18 @@
             {{ range sort $tagSet }}
               <option value="{{ . | urlize }}">{{ . }}</option>
             {{ end }}
+          </select>
+        </div>
+      {{ end }}
+      {{ if gt (len $matches) 0 }}
+        <div class="publication-filter">
+          <label class="publication-toolbar__label" for="publication-quartile-select">Quartile</label>
+          <select id="publication-quartile-select" class="publication-filter__select" data-publication-quartile-filter>
+            <option value="all">All quartiles</option>
+            <option value="Q1">Q1</option>
+            <option value="Q2">Q2</option>
+            <option value="Q3">Q3</option>
+            <option value="Q4">Q4</option>
           </select>
         </div>
       {{ end }}
@@ -337,6 +355,9 @@
             </div>
           </div>
 
+          {{ partial "publication-citation-metrics.html" $publication }}
+          {{ partial "publication-journal-quartile.html" $publication }}
+
           {{ with .tags }}
             <div class="publication-tags">
               {{ range . }}
@@ -364,12 +385,16 @@
     const yearFilter = root.querySelector('[data-publication-year-filter]');
     const memberFilter = root.querySelector('[data-publication-member-filter]');
     const tagFilter = root.querySelector('[data-publication-tag-filter]');
+    const searchFilter = root.querySelector('[data-publication-search-filter]');
+    const quartileFilter = root.querySelector('[data-publication-quartile-filter]');
     const detailsBlocks = Array.from(root.querySelectorAll('.publication-bibtex-details'));
     const items = Array.from(root.querySelectorAll('[data-publication-item]'));
     const emptyMessage = root.querySelector('[data-publication-empty]');
     let activeYear = 'all';
     let activeMember = 'all';
     let activeTag = 'all';
+    let activeSearch = '';
+    let activeQuartile = 'all';
 
     const applyFilter = () => {
       const visibleItems = [];
@@ -378,9 +403,18 @@
         const tags = (item.getAttribute('data-tags') || '').split(/\s+/).filter(Boolean);
         const year = item.getAttribute('data-publication-year');
         const members = (item.getAttribute('data-publication-members') || '').split(/\s+/).filter(Boolean);
+        const bestQuartile = item.querySelector('[data-publication-best-quartile]')?.getAttribute('data-publication-best-quartile') || '';
+        const searchableText = [
+          item.querySelector('.publication-entry__title')?.textContent,
+          item.querySelector('.publication-entry__authors')?.textContent,
+          item.querySelector('.publication-entry__citation')?.textContent,
+          item.querySelector('.publication-tags')?.textContent,
+        ].join(' ').toLocaleLowerCase();
         const visible = (activeTag === 'all' || tags.includes(activeTag))
           && (activeYear === 'all' || year === activeYear)
-          && (activeMember === 'all' || members.includes(activeMember));
+          && (activeMember === 'all' || members.includes(activeMember))
+          && (!activeSearch || searchableText.includes(activeSearch))
+          && (activeQuartile === 'all' || bestQuartile === activeQuartile);
         item.hidden = !visible;
         if (visible) visibleItems.push(item);
       });
@@ -423,6 +457,16 @@
 
     memberFilter?.addEventListener('change', () => {
       activeMember = memberFilter.value || 'all';
+      applyFilter();
+    });
+
+    searchFilter?.addEventListener('input', () => {
+      activeSearch = (searchFilter.value || '').trim().toLocaleLowerCase();
+      applyFilter();
+    });
+
+    quartileFilter?.addEventListener('change', () => {
+      activeQuartile = quartileFilter.value || 'all';
       applyFilter();
     });
 

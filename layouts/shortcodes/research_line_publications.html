@@ -132,6 +132,9 @@
             </div>
           </div>
 
+          {{ partial "publication-citation-metrics.html" $item }}
+          {{ partial "publication-journal-quartile.html" $item }}
+
           {{/* Use a placeholder image when toc_image is not present. default will pick the placeholder path */}}
           {{/* Only render a TOC image block when a real toc_image is present. This avoids leaving an empty gap for publications without TOC images. */}}
           {{ if .toc_image }}

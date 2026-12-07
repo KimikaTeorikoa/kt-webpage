@@ -205,6 +205,9 @@
             </div>
           </div>
 
+          {{ partial "publication-citation-metrics.html" $publication }}
+          {{ partial "publication-journal-quartile.html" $publication }}
+
           {{ with $publication.tags }}
             <div class="publication-tags">
               {{ range . }}
