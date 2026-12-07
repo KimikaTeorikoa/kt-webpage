@@ -28,11 +28,11 @@ Projects:
   - title:  "Kimika Teorikoa: Development of quantum methods and multiscale simulations for the rational design of materials and biological systems. (2026-2029)"
     status: active
     description: |-
-      **Entity:** Grupos Consolidados. GV
+      **Entity:** Grupos Consolidados (IT2067-26). GV
 
       **Budget:** 595,100 €
 
-      **PI:** Jose M. Mercero
+      **PI:** Xabier Lopez 
 
   - title: "Scientific specialization in GPU computing and the adaptation of scientific computing codes to new computing environments: GPUs and massively parallel computing. (2012-2014)"
     status: completed
@@ -107,3 +107,6 @@ theses_in_progress:
     title: "TBA"
     start_year: 2026
 ---
+
+JMM obtained his degree in Chemistry at the University of the Basque Country (EHU) in 1995, including academic stays at Utrecht University and University of North Carolina at Chapel Hill. He earned his PhD in Theoretical Chemistry at UPV/EHU in 2001 under the supervision of Prof. Jesús M. Ugalde, with research stays at UNC Chapel Hill and University of Oxford. Since then, he has developed his academic career at EHU, combining research in theoretical and computational chemistry with activities in high-performance scientific computing and advanced scientific services. His research focuses on electronic structure methods, chemical bonding, heterogeneous catalysis, and computational chemistry methodologies. To date, he has authored around 80 peer-reviewed publications, contributed to several competitive research projects, and actively participated in graduate and postgraduate teaching and supervision in theoretical chemistry and computational modelling.
+

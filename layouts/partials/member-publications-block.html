@@ -9,44 +9,9 @@
 {{ if isset . "include_submitted" }}
   {{ $includeSubmitted = .include_submitted }}
 {{ end }}
-{{ $authorNames := slice }}
-{{ with $member.Params.publication_names }}
-  {{ $authorNames = . }}
-{{ else }}
-  {{ $authorNames = slice (replaceRE `^(Prof\.|Dr\.)\s+` "" ($member.Title | default "")) }}
-{{ end }}
-
-{{ $normalizedAuthorNames := slice }}
-{{ range $authorNames }}
-  {{ $normalized := . | lower | replaceRE `[áàäâãå]` `a` | replaceRE `[éèëê]` `e` | replaceRE `[íìïî]` `i` | replaceRE `[óòöôõ]` `o` | replaceRE `[úùüû]` `u` | replaceRE `ñ` `n` | replaceRE `ç` `c` | replaceRE `[ýÿ]` `y` | replaceRE `\.` `` | replaceRE `\s+` `` | replaceRE `[-‐‑‒–—]` `` | replaceRE `[^[:alnum:]]` `` }}
-  {{ if and $normalized (not (in $normalizedAuthorNames $normalized)) }}
-    {{ $normalizedAuthorNames = $normalizedAuthorNames | append $normalized }}
-  {{ end }}
-{{ end }}
-
-{{ $items := slice }}
-{{ range $year, $bucket := hugo.Data.publications.years }}
-  {{ with $bucket.items }}
-    {{ range . }}
-      {{ $items = $items | append . }}
-    {{ end }}
-  {{ end }}
-{{ end }}
-
-{{ $matches := slice }}
-{{ range $items }}
-  {{ $publication := . }}
-  {{ $matched := false }}
-  {{ range $publication.authors }}
-    {{ $normalizedPublicationAuthor := . | lower | replaceRE `[áàäâãå]` `a` | replaceRE `[éèëê]` `e` | replaceRE `[íìïî]` `i` | replaceRE `[óòöôõ]` `o` | replaceRE `[úùüû]` `u` | replaceRE `ñ` `n` | replaceRE `ç` `c` | replaceRE `[ýÿ]` `y` | replaceRE `\.` `` | replaceRE `\s+` `` | replaceRE `[-‐‑‒–—]` `` | replaceRE `[^[:alnum:]]` `` }}
-    {{ if and $normalizedPublicationAuthor (in $normalizedAuthorNames $normalizedPublicationAuthor) }}
-      {{ $matched = true }}
-    {{ end }}
-  {{ end }}
-  {{ if $matched }}
-    {{ $matches = $matches | append $publication }}
-  {{ end }}
-{{ end }}
+{{ $publicationData := partial "member-publication-matches.html" $member }}
+{{ $matches := $publicationData.matches }}
+{{ $normalizedAuthorNames := $publicationData.normalized_author_names }}
 
 {{ $allSortedMatches := sort (sort (sort $matches "journal" "asc") "title" "asc") "year" "asc" }}
 {{ $allDisplayMatches := collections.Reverse $allSortedMatches }}
@@ -113,9 +78,13 @@
         {{ $number := sub (add (len $allSortedMatches) (len $sortedSubmissions)) $index }}
         <li class="publication-entry publication-entry--submitted">
           <span class="publication-entry__number">{{ $number }}.</span>
-          <p class="publication-entry__authors">{{ delimit $submission.authors "; " }}</p>
-          <h4 class="publication-entry__title">{{ $submission.title }}</h4>
-          <p class="publication-entry__citation"><strong>Submitted</strong> · {{ $submission.date }}</p>
+          <p class="publication-entry__authors">{{ partial "publication-authors.html" $submission }}</p>
+          <h4 class="publication-entry__title{{ if partial "publication-is-preprint.html" $submission }} publication-entry__title--preprint{{ end }}">
+            {{ with $submission.doi }}<a href="https://doi.org/{{ . }}" target="_blank" rel="noopener">{{ end }}
+            {{ $submission.title }}
+            {{ with $submission.doi }}</a>{{ end }}
+          </h4>
+          {{ partial "submitted-publication-citation.html" $submission }}
         </li>
       {{ end }}
     </ol>
@@ -183,10 +152,10 @@
           <span class="publication-entry__number">{{ $number }}.</span>
 
           {{ with $publication.authors }}
-            <p class="publication-entry__authors">{{ delimit . "; " }}</p>
+            <p class="publication-entry__authors">{{ partial "publication-authors.html" $publication }}</p>
           {{ end }}
 
-          <h3 class="publication-entry__title">
+          <h3 class="publication-entry__title{{ if partial "publication-is-preprint.html" $publication }} publication-entry__title--preprint{{ end }}">
             {{ if $publication.doi }}
               <a href="https://doi.org/{{ $publication.doi }}" target="_blank" rel="noopener">{{ $publication.title }}</a>
             {{ else if $publication.url }}
@@ -210,6 +179,7 @@
               {{ with $publication.publisher }}, {{ . }}{{ end }}
               {{ with $publication.institution }}, {{ . }}{{ end }}
               {{ with $publication.report_number }}, {{ . }}{{ end }}
+              {{ if partial "publication-is-open-access.html" $publication }}<span class="publication-entry__open-access">Open access</span>{{ end }}
             </p>
             <div class="publication-entry__actions publication-entry__actions--inline">
               {{ with $publication.doi }}
@@ -234,6 +204,9 @@
               </details>
             </div>
           </div>
+
+          {{ partial "publication-citation-metrics.html" $publication }}
+          {{ partial "publication-journal-quartile.html" $publication }}
 
           {{ with $publication.tags }}
             <div class="publication-tags">

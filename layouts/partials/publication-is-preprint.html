@@ -1,0 +1,19 @@
+{{- $publication := . -}}
+{{- $doi := lower ($publication.doi | default "") -}}
+{{- $journal := lower ($publication.journal | default "") -}}
+{{- $source := lower ($publication.source | default "") -}}
+{{- $url := lower ($publication.url | default "") -}}
+{{- $status := lower ($publication.status | default "") -}}
+{{- return (or
+  (eq $status "submitted")
+  (hasPrefix $doi "10.26434/")
+  (hasPrefix $doi "10.48550/arxiv.")
+  (hasPrefix $journal "chemrxiv")
+  (hasPrefix $journal "arxiv")
+  (hasPrefix $source "chemrxiv")
+  (hasPrefix $source "arxiv")
+  (hasPrefix $url "https://chemrxiv.org/")
+  (hasPrefix $url "http://chemrxiv.org/")
+  (hasPrefix $url "https://arxiv.org/")
+  (hasPrefix $url "http://arxiv.org/")
+) -}}

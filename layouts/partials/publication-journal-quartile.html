@@ -1,0 +1,87 @@
+{{- $publication := . -}}
+{{- $registry := dict -}}
+{{- range hugo.Data.journal_metrics -}}
+  {{- $registry = merge $registry (.journals | default dict) -}}
+{{- end -}}
+{{- $journalID := $publication.journal_id | default "" -}}
+{{- $journalName := $publication.journal | default "" | lower | replaceRE `[^[:alnum:]]` `` -}}
+{{- $journalFound := false -}}
+{{- if not $journalID -}}
+  {{- range $id, $journal := $registry -}}
+    {{- $names := ($journal.aliases | default (slice)) | append ($journal.title | default "") -}}
+    {{- range $names -}}
+      {{- $candidate := . | lower | replaceRE `[^[:alnum:]]` `` -}}
+      {{- if and $candidate (eq $candidate $journalName) -}}
+        {{- $journalID = $id -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with index $registry $journalID -}}
+  {{- $journalFound = true -}}
+  {{- $yearKey := printf "%v" $publication.year -}}
+  {{- with index .years $yearKey -}}
+    {{- $yearMetrics := . -}}
+    {{- $yearSources := .sources | default dict -}}
+    {{- $sourceOrder := slice "citescore" "sjr" "jcr" -}}
+    {{- $sourceLabels := dict "sjr" "SJR" "jcr" "JCR" "citescore" "Scopus/CiteScore" -}}
+    {{- $availableQuartiles := slice -}}
+    {{- $validQuartiles := slice "Q1" "Q2" "Q3" "Q4" -}}
+    {{- range $sourceID := $sourceOrder -}}
+      {{- with index $yearSources $sourceID -}}
+        {{- range .categories -}}
+          {{- if and (in $validQuartiles .quartile) (not (in $availableQuartiles .quartile)) -}}
+            {{- $availableQuartiles = $availableQuartiles | append .quartile -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- with $yearMetrics.best -}}
+      {{- if and (in $validQuartiles .quartile) (not (in $availableQuartiles .quartile)) -}}
+        {{- $availableQuartiles = $availableQuartiles | append .quartile -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $bestQuartile := "" -}}
+    {{- range $quartile := $validQuartiles -}}
+      {{- if and (not $bestQuartile) (in $availableQuartiles $quartile) -}}
+        {{- $bestQuartile = $quartile -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if or .best .sources }}
+      <div class="publication-entry__journal-metrics" data-publication-best-quartile="{{ $bestQuartile }}">
+        {{ with .best }}
+          <p class="publication-entry__journal-metrics-best">
+            <strong>Journal quartile ({{ $publication.year }}):</strong>
+            {{ .quartile }} ({{ index $sourceLabels .source | default .source }})
+          </p>
+        {{ end }}
+        {{ with $yearSources }}
+          <p class="publication-entry__journal-metrics-sources">
+            {{ range $sourceID := $sourceOrder }}
+              {{- with index $yearSources $sourceID -}}
+                {{- $sourceData := . -}}
+              {{ $categories := $sourceData.categories | default (slice) }}
+              {{ if gt (len $categories) 0 }}
+                {{ $bestCategories := sort $categories "quartile" "asc" }}
+                {{ with index $bestCategories 0 }}
+                  <span><strong>{{ index $sourceLabels $sourceID | default $sourceID }} ({{ $publication.year }}):</strong> {{ .quartile }}</span>
+                {{ end }}
+              {{ else if eq $sourceData.status "N/A" }}
+                <span><strong>{{ index $sourceLabels $sourceID | default $sourceID }} ({{ $publication.year }}):</strong> N/A</span>
+              {{ end }}
+              {{- end -}}
+            {{ end }}
+          </p>
+        {{ end }}
+      </div>
+    {{ end }}
+  {{ end }}
+{{- end -}}
+{{- if and (not $journalFound) (lt (int $publication.year) 2000) -}}
+  <div class="publication-entry__journal-metrics">
+    <p class="publication-entry__journal-metrics-sources">
+      <span><strong>Scopus/CiteScore ({{ $publication.year }}):</strong> N/A</span>
+      <span><strong>SJR ({{ $publication.year }}):</strong> N/A</span>
+    </p>
+  </div>
+{{- end -}}

@@ -1,0 +1,24 @@
+{{- $publication := . -}}
+{{- $memberAliases := partialCached "publication-member-author-aliases.html" "" -}}
+{{- range $index, $author := $publication.authors -}}
+  {{- if gt $index 0 }}; {{ end -}}
+  {{- $normalizedAuthor := $author | lower | replaceRE `[áàäâãå]` `a` | replaceRE `[éèëê]` `e` | replaceRE `[íìïî]` `i` | replaceRE `[óòöôõ]` `o` | replaceRE `[úùüû]` `u` | replaceRE `ñ` `n` | replaceRE `ç` `c` | replaceRE `[ýÿ]` `y` | replaceRE `\.` `` | replaceRE `\s+` `` | replaceRE `[-‐‑‒–—]` `` | replaceRE `[^[:alnum:]]` `` -}}
+  {{- $isGroupMember := false -}}
+  {{- range (hugo.Data.publication_member_authors | default (slice)) -}}
+    {{- $knownMember := . -}}
+    {{- $knownNames := $knownMember.aliases | default (slice) -}}
+    {{- with $knownMember.name -}}
+      {{- $knownNames = $knownNames | append . -}}
+    {{- end -}}
+    {{- range $knownNames -}}
+      {{- $normalizedKnownName := . | lower | replaceRE `[áàäâãå]` `a` | replaceRE `[éèëê]` `e` | replaceRE `[íìïî]` `i` | replaceRE `[óòöôõ]` `o` | replaceRE `[úùüû]` `u` | replaceRE `ñ` `n` | replaceRE `ç` `c` | replaceRE `[ýÿ]` `y` | replaceRE `\.` `` | replaceRE `\s+` `` | replaceRE `[-‐‑‒–—]` `` | replaceRE `[^[:alnum:]]` `` -}}
+      {{- if and $normalizedKnownName (eq $normalizedAuthor $normalizedKnownName) -}}
+        {{- $isGroupMember = true -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if index $memberAliases $normalizedAuthor -}}
+    {{- $isGroupMember = true -}}
+  {{- end -}}
+  {{- if $isGroupMember -}}<strong>{{ $author }}</strong>{{- else -}}{{ $author }}{{- end -}}
+{{- end -}}

@@ -15,6 +15,7 @@ before removing any possible match.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 import unicodedata
@@ -26,12 +27,14 @@ import yaml
 
 from add_submitted_publication import load_submissions, write_submissions
 from group_metadata import load_groups
+from journal_metrics import JOURNAL_METRICS_DIR, load_journal_registry
 
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data" / "publications" / "years"
 SUBMITTED_FILE = ROOT / "data" / "publications" / "submitted.yaml"
 CROSSREF_API = "https://api.crossref.org/works/"
+OPENALEX_API = "https://api.openalex.org/works"
 USER_AGENT = "kt-hugoblox-prototype/1.0 (publication import helper)"
 
 
@@ -44,6 +47,10 @@ def normalize_doi(raw: str) -> str:
     value = re.sub(r"^https?://(dx\.)?doi\.org/", "", value, flags=re.IGNORECASE)
     value = re.sub(r"^doi:\s*", "", value, flags=re.IGNORECASE)
     return value.strip()
+
+
+def is_chemrxiv_doi(doi: str) -> bool:
+    return normalize_doi(doi).lower().startswith("10.26434/")
 
 
 def looks_like_doi(value: str) -> bool:
@@ -87,6 +94,41 @@ def fetch_crossref_record(doi: str) -> dict:
     if not isinstance(data, dict) or "message" not in data:
         raise RuntimeError("Unexpected Crossref response")
     return data["message"]
+
+
+def fetch_openalex_open_access(doi: str) -> bool | None:
+    query = urllib.parse.urlencode(
+        {
+            "filter": f"doi:https://doi.org/{doi}",
+            "select": "doi,open_access",
+            "per-page": 1,
+        }
+    )
+    request = urllib.request.Request(
+        f"{OPENALEX_API}?{query}",
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "application/json",
+        },
+    )
+    with urllib.request.urlopen(request, timeout=20) as response:
+        payload = response.read()
+    data = json.loads(payload)
+    if not isinstance(data, dict) or not isinstance(data.get("results"), list):
+        raise RuntimeError("Unexpected OpenAlex response")
+    if not data["results"]:
+        return None
+
+    record = data["results"][0]
+    if not isinstance(record, dict):
+        raise RuntimeError("Unexpected OpenAlex work record")
+    if normalize_doi(str(record.get("doi") or "")).lower() != doi.lower():
+        return None
+
+    open_access = record.get("open_access")
+    if not isinstance(open_access, dict) or not isinstance(open_access.get("is_oa"), bool):
+        return None
+    return open_access["is_oa"]
 
 
 def extract_year(message: dict) -> int:
@@ -180,7 +222,11 @@ def build_tags(groups: list[str], extra_tags: list[str], group_labels: dict[str,
 
 
 def build_entry(
-    message: dict, groups: list[str], extra_tags: list[str], group_labels: dict[str, str]
+    message: dict,
+    groups: list[str],
+    extra_tags: list[str],
+    group_labels: dict[str, str],
+    open_access: bool,
 ) -> dict:
     year = extract_year(message)
     title = extract_title(message)
@@ -198,6 +244,11 @@ def build_entry(
         "tags": build_tags(groups, extra_tags, group_labels),
         "authors": authors,
     }
+    journal_id = resolve_journal_id(message)
+    if journal_id:
+        entry["journal_id"] = journal_id
+    if open_access or is_chemrxiv_doi(str(message.get("DOI") or "")):
+        entry["open_access"] = True
 
     volume = extract_volume(message)
     if volume:
@@ -224,6 +275,54 @@ def normalize_match_text(value: str) -> str:
     normalized = unicodedata.normalize("NFKD", value)
     normalized = "".join(char for char in normalized if not unicodedata.combining(char))
     return re.sub(r"[^a-z0-9]", "", normalized.casefold())
+
+
+def normalize_issn(value: str) -> str:
+    return re.sub(r"[^0-9X]", "", value.upper())
+
+
+def resolve_journal_id(message: dict) -> str | None:
+    """Match Crossref journal metadata to the shared journal-metrics registry."""
+    journals = load_journal_registry()["journals"]
+
+    raw_issns = message.get("ISSN") or []
+    if isinstance(raw_issns, str):
+        raw_issns = [raw_issns]
+    if not isinstance(raw_issns, list):
+        raise ValueError("Crossref ISSN metadata must be a string or list of strings")
+    crossref_issns = {normalize_issn(str(value)) for value in raw_issns}
+    crossref_issns.discard("")
+
+    issn_matches = []
+    for journal_id, journal in journals.items():
+        if not isinstance(journal, dict):
+            raise ValueError(f"{JOURNAL_METRICS_DIR}: journal {journal_id} must be a mapping")
+        journal_issns = journal.get("issns", [])
+        if not isinstance(journal_issns, list):
+            raise ValueError(f"{JOURNAL_METRICS_DIR}: journal {journal_id} issns must be a list")
+        if crossref_issns.intersection(normalize_issn(str(issn)) for issn in journal_issns):
+            issn_matches.append(journal_id)
+    if len(issn_matches) > 1:
+        raise ValueError(f"Crossref ISSNs match multiple journal records: {issn_matches}")
+    if issn_matches:
+        return str(issn_matches[0])
+
+    journal_name = normalize_match_text(extract_journal(message))
+    if not journal_name:
+        return None
+    title_matches = []
+    for journal_id, journal in journals.items():
+        if not isinstance(journal, dict):
+            raise ValueError(f"{JOURNAL_METRICS_DIR}: journal {journal_id} must be a mapping")
+        aliases = journal.get("aliases", [])
+        if not isinstance(aliases, list):
+            raise ValueError(f"{JOURNAL_METRICS_DIR}: journal {journal_id} aliases must be a list")
+        names = [journal.get("title", ""), *aliases]
+        if any(normalize_match_text(str(name)) == journal_name for name in names):
+            title_matches.append(journal_id)
+    if len(title_matches) > 1:
+        raise ValueError(f"Crossref journal title matches multiple journal records: {title_matches}")
+    return str(title_matches[0]) if title_matches else None
 
 
 def reconcile_submitted_publications(title: str, authors: list[str]) -> None:
@@ -341,11 +440,26 @@ def main(argv: list[str] | None = None) -> int:
     extra_tags = []
     if confirm("Add extra tag IT2067?", default=True):
         extra_tags.append("IT2067")
+    if is_chemrxiv_doi(doi):
+        open_access = True
+        print("ChemRxiv preprints are free to access; marking open access automatically.")
+    else:
+        try:
+            open_access = fetch_openalex_open_access(doi)
+        except (OSError, json.JSONDecodeError, RuntimeError) as exc:
+            print(f"Could not check open-access status in OpenAlex: {exc}", file=sys.stderr)
+            open_access = None
+        if open_access is None:
+            print("OpenAlex did not return an open-access status; please enter it manually.")
+            open_access = confirm("Is this publication open access?", default=False)
+        else:
+            print(f"OpenAlex reports open access: {'yes' if open_access else 'no'}")
 
     print(f"\nGroups: {', '.join(groups)}")
     print(f"Tags:   {', '.join(build_tags(groups, extra_tags, group_labels))}")
+    print(f"Open access: {'yes' if open_access else 'no'}")
 
-    entry = build_entry(message, groups, extra_tags, group_labels)
+    entry = build_entry(message, groups, extra_tags, group_labels, open_access)
 
     year_path = DATA_DIR / f"{year}.yaml"
     data = load_year_file(year_path)

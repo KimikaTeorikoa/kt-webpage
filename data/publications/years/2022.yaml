@@ -125,6 +125,10 @@ items:
   type: article
   title: 'Building machine learning assisted phase diagrams: Three chemically relevant examples'
   doi: 10.1063/5.0088784
+  citation_metrics:
+    as_of: '2026-12-06'
+    openalex: 3
+    scopus: 3
   year: 2022
   journal: Aip Advances
   volume: '12'
@@ -217,6 +221,10 @@ items:
   type: article
   title: Does the composition in PtGe clusters play any role in fighting CO poisoning?
   doi: 10.1063/5.0089179
+  citation_metrics:
+    as_of: '2026-12-06'
+    openalex: 9
+    scopus: 8
   year: 2022
   journal: Journal of Chemical Physics
   volume: '156'
@@ -292,6 +300,10 @@ items:
   type: article
   title: 'Experiment and Theory Clarify: Sc+ Receives One Oxygen Atom from SO2 to Form ScO+, which Proves to be a Catalyst for the Hidden Oxygen-Exchange with SO2'
   doi: 10.1002/cphc.202100773
+  citation_metrics:
+    as_of: '2026-12-06'
+    openalex: 2
+    scopus: 2
   year: 2022
   journal: Chemphyschem
   volume: '23'
@@ -1085,6 +1097,7 @@ items:
   journal: Nature Chemical Biology
   groups:
   - biokt
+  - protkt
   tags:
   - Bio-KT
   authors:
@@ -1108,6 +1121,7 @@ items:
   journal: Nature Catalysis
   groups:
   - biokt
+  - protkt
   tags:
   - Bio-KT
   authors:
@@ -1136,6 +1150,7 @@ items:
   journal: ''
   groups:
   - biokt
+  - protkt
   tags:
   - Bio-KT
   authors:

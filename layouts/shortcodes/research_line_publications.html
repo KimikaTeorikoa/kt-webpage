@@ -88,10 +88,10 @@
 
         <article class="research-publication-entry">
           {{ with .authors }}
-            <p class="publication-entry__authors">{{ delimit . "; " }}</p>
+            <p class="publication-entry__authors">{{ partial "publication-authors.html" $item }}</p>
           {{ end }}
 
-          <h3 class="publication-entry__title">
+          <h3 class="publication-entry__title{{ if partial "publication-is-preprint.html" $item }} publication-entry__title--preprint{{ end }}">
             {{ with .doi }}
               <a href="https://doi.org/{{ . }}" target="_blank" rel="noopener">{{ $item.title }}</a>
             {{ else }}
@@ -106,6 +106,7 @@
               {{ with .volume }}, {{ . }}{{ end }}
               {{ with .issue }}({{ . }}){{ end }}
               {{ with .pages }}, {{ . }}{{ end }}
+              {{ if partial "publication-is-open-access.html" $item }}<span class="publication-entry__open-access">Open access</span>{{ end }}
             </p>
             <div class="publication-entry__actions publication-entry__actions--inline">
               {{ with .doi }}
@@ -130,6 +131,9 @@
               </details>
             </div>
           </div>
+
+          {{ partial "publication-citation-metrics.html" $item }}
+          {{ partial "publication-journal-quartile.html" $item }}
 
           {{/* Use a placeholder image when toc_image is not present. default will pick the placeholder path */}}
           {{/* Only render a TOC image block when a real toc_image is present. This avoids leaving an empty gap for publications without TOC images. */}}

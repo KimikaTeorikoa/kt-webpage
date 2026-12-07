@@ -81,6 +81,17 @@ Keep each kind of information in one place:
   `data/` sources. Do not create backups or templates under `content/`, because
   Hugo publishes every content file.
 
+Add a published article from its DOI with:
+
+```bash
+python3 scripts/add_publication.py
+```
+
+The helper checks the DOI in OpenAlex and uses its open-access status. If
+OpenAlex cannot provide a status, it asks you to enter one manually. Authors
+matching group members are shown in bold; recognized author-name variants are
+listed in `data/publication_member_authors.yaml`.
+
 When adding a group, use its `_index.md` as the only source for its key, label,
 logo, leaders, research lines and contact data. Navigation and scripts derive
 the public label from that definition.
@@ -98,9 +109,10 @@ python3 scripts/add_group.py --slug new-kt --label New-KT --title "New-KT Group"
 ```
 
 It creates the group landing page, members, publications, research and contact
-pages, plus its local navigation. Add the requested logo beneath `static/` and
-run `make validate`. The global menus and home constellation pick up the new
-group automatically.
+pages, plus its local navigation. The landing page and its subsections are
+configured to use that menu. Add the requested logo beneath `static/` and run
+`make validate`. The global menus and home constellation pick up the new group
+automatically.
 
 ## Generating research pages
 
@@ -180,7 +192,9 @@ Use the interactive helper to add a publication that has been submitted but does
 python3 scripts/add_submitted_publication.py
 ```
 
-Enter the title, authors separated by semicolons, submission date (the default is today), and optional research-group tags. The script compares author names with profile `publication_names`, assigns exact matches automatically, and asks whether to associate unmatched authors with a team member. The saved profile IDs determine which profiles display the entry; group tags also make the submission appear on that group's publications page, but not in the site-wide publications directory. Review the preview and confirm before writing.
+Enter an optional DOI first. The helper looks it up through Crossref and DataCite, then offers the retrieved title and author list as editable defaults. It also suggests the archive/source and year when available; review these fields, select research-group tags, and confirm the entry. DOI resolver URLs and `doi:` prefixes are accepted. A supplied DOI links the title and is included with a BibTeX entry; citations show the source and year (for example, `ChemRxiv, 2026`) instead of the submission date when that metadata is available.
+
+The script compares author names with profile `publication_names`, assigns exact matches automatically, and asks whether to associate unmatched authors with a team member. The saved profile IDs determine which profiles display the entry; group tags also make the submission appear on that group's publications page, but not in the site-wide publications directory. Review the preview and confirm before writing.
 
 To provide a non-default date:
 
@@ -215,6 +229,63 @@ generate_research_pages
 It asks for the group and line (or all lines). Command-line options remain available, for example `generate_research_pages --group matcat --slug polymers --force`.
 
 When you later add the published article with `scripts/add_publication.py`, the script checks for submitted entries with the same normalized title. It shows the submitted and published authors and asks before removing each possible match; the default is to keep the submitted entry for manual review.
+
+## Testing Scopus API access
+
+To check whether Scopus Search API access is available from the current network:
+
+```bash
+python3 scripts/test_scopus_api.py
+```
+
+The script makes a read-only query for a known DOI and prompts for the Elsevier
+API key without echoing or saving it. A successful response includes the DOI's
+Scopus cited-by count. An HTTP 401/403 may indicate an invalid key, missing API
+entitlement, or an unrecognized institutional network; HTTP 429 indicates a
+quota or request-rate limit. Run it from the university network or VPN when
+checking institutional access. Never put the key in this repository or share it.
+
+## Updating citation counts
+
+`scripts/update_citation_metrics.py` checks linked publications and refreshes
+only counts that are due: every 15 days for publications under 10 years old,
+every 21 days for publications 10–19 years old, and once per calendar month
+for older publications. OpenAlex and Scopus check dates are stored separately.
+If the monthly group and the under-10-year group are due on the same weekday,
+the monthly group is deferred to the next weekday run to spread the API work.
+The command is a dry run unless `--write` is supplied. Every run records its
+start, results/errors and exit status in
+`~/pobmelat/citation-update.log`; logs rotate daily and retain
+30 days. Use `--log-file` to choose another path.
+
+For a one-DOI pilot that calls both APIs but does not write data:
+
+```bash
+python3 scripts/update_citation_metrics.py --force --limit 1
+```
+
+Add `--write` to save the successful result for that DOI. The updater reads the
+Scopus key from the macOS login Keychain item whose service is
+`kt-hugoblox-prototype-scopus-api`; create a **Generic Password** item with
+that service name and the new key as its password. Alternatively,
+`--scopus-key-file /absolute/path/to/key` reads a private, user-owned file
+outside the repository (permissions `600`). This file contains the key in
+plaintext and is less secure than the Keychain; protect it from backups and
+other exposure. The updater never prompts for or writes the key. Run Scopus
+updates while connected to a network that has institutional access, and keep
+the Mac awake; Keychain access also requires the login Keychain to be unlocked.
+
+To run the due checks on weekdays at 13:00 local time, add a crontab entry,
+replacing both paths with the actual repository and Python executable paths:
+
+```cron
+0 13 * * 1-5 cd "/absolute/path/to/repository" && "/absolute/path/to/python3" scripts/update_citation_metrics.py --write --quiet --scopus-key-file "/absolute/path/to/key"
+```
+
+Cron does not run while the Mac is asleep. On the next weekday run, the updater
+will catch up records whose source-specific check dates are overdue. The job
+updates the local sidecar only; review and publish those changes through the
+normal Git workflow.
 
 ## Local preview and deploy
 
@@ -308,6 +379,9 @@ path. The script then asks if the article has additional photos (default: no);
 if yes, enter the number of photos and each image path. If any photos were
 provided, choose whether to add them to the photo gallery (default: no).
 Finish by entering the Markdown text, ending with a single `.` on its own line.
+After creating the item, the script can optionally run Git checks and
+`make validate`; if they pass, it offers to commit only the files created by
+that run. The default is not to run the checks or create a commit.
 The script creates a dated post under `content/news/` and copies any media into
 `static/images/news/`. If you opt in, it also copies the provided photos to
 `static/images/gallery/` and creates a gallery event. News posts are shown
@@ -334,6 +408,9 @@ Upcoming seminars accumulate under `next.entries` in `data/seminars.yaml`
 runs it moves the seminars whose date has passed to the past-seminar archive;
 `python3 scripts/add_seminar.py --archive-only` does only that. Use
 `--dry-run` to preview a change.
+After updating the seminar data, the script can optionally run Git checks and
+`make validate`; if they pass, it offers to commit the seminar data file. The
+default is not to run the checks or create a commit.
 
 The site also classifies seminars by date at build time: a seminar is "next"
 until its day is over, then it appears as the latest/past seminar. Because the

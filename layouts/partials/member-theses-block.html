@@ -50,7 +50,13 @@
         {{ $profileTokens := findRE `[[:alnum:]]+` . }}
         {{ $nameMatches := eq (replaceRE `[^[:alnum:]]` `` .) (replaceRE `[^[:alnum:]]` `` $normalizedSupervisor) }}
         {{ if and (not $nameMatches) (gt (len $profileTokens) 1) (gt (len $supervisorTokens) 1) }}
-          {{ if eq (substr (index $profileTokens 0) 0 1) (substr (index $supervisorTokens 0) 0 1) }}
+          {{ $middleInitialsMatch := true }}
+          {{ if and (gt (len $profileTokens) 2) (gt (len $supervisorTokens) 2) }}
+            {{ if ne (substr (index $profileTokens 1) 0 1) (substr (index $supervisorTokens 1) 0 1) }}
+              {{ $middleInitialsMatch = false }}
+            {{ end }}
+          {{ end }}
+          {{ if and $middleInitialsMatch (eq (substr (index $profileTokens 0) 0 1) (substr (index $supervisorTokens 0) 0 1)) }}
             {{ range after 1 $profileTokens }}
               {{ if and (ge (len .) 4) (in (after 1 $supervisorTokens) .) }}
                 {{ $nameMatches = true }}
