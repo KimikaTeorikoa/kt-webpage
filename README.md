@@ -289,11 +289,13 @@ normal Git workflow.
 
 ## Local preview and deploy
 
-A `Makefile` is provided for common tasks. You can override any variable on the command line or in a local `.env` file.
+A `Makefile` is provided for common tasks. Configure the variables in a local
+`.env` file or supply them on the make command line. Command-line values take
+precedence over `.env`.
 
 ### Variables
 
-| Variable | Default | Purpose |
+| Variable | Example | Purpose |
 |----------|---------|---------|
 | `PROD_BASEURL` | `https://www.ehu.eus/chemistry/theory/` | Base URL used for the production build. |
 | `SFTP_USER` | `scwtcg` | SFTP username. |
@@ -327,16 +329,19 @@ make validate
 make deploy
 ```
 
-### Recommended `.env` file
+### Local `.env` file
 
 Create a `.env` file in the repository root (it is already ignored by git):
 
 ```bash
-PROD_BASEURL="https://www.ehu.eus/chemistry/theory/"
-SFTP_USER="scwtcg"
-SFTP_HOST="alweb.ehu.eus"
-REMOTE_PATH="/users/scwtcg/public_html"
+PROD_BASEURL=https://www.ehu.eus/chemistry/theory/
+SFTP_USER=scwtcg
+SFTP_HOST=alweb.ehu.eus
+REMOTE_PATH=/users/scwtcg/public_html
 ```
+
+`make build` requires `PROD_BASEURL`; deployment also requires `SFTP_USER`,
+`SFTP_HOST`, and `REMOTE_PATH`. `make serve` does not require these settings.
 
 The production path is being prepared for the migration from the `new/`
 prototype directory to the public site root. Do not run `make deploy` until
