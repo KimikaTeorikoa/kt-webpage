@@ -18,6 +18,10 @@ publication_names:
   - "D. Reta"
   - "D.Reta"
 orcid: "https://orcid.org/0000-0003-0000-9892"
+researcher_id: "https://www.webofscience.com/wos/author/record/H-6853-2015"
+google_scholar: "https://scholar.google.es/citations?user=kSuxqGUAAAAJ&hl=en"
+research_gate: "https://www.researchgate.net/profile/Daniel-Reta"
+scopus: "https://www.scopus.com/authid/detail.uri?authorId=55329490600"
 ikerbasque: "https://www.ikerbasque.net/es/daniel-reta"
 header:
   variant: "subgroup"

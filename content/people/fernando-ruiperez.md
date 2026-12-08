@@ -22,6 +22,8 @@ publication_names:
   - "F. Ruipérez"
 orcid: "https://orcid.org/0000-0002-5585-245X"
 researcher_id: "https://www.webofscience.com/wos/author/record/H-9744-2013"
+google_scholar: "https://scholar.google.com/citations?user=Dv_JaCUAAAAJ"
+scopus: "https://www.scopus.com/authid/detail.uri?authorId=8290097400"
 header:
   variant: "subgroup"
   menu: "polkt"

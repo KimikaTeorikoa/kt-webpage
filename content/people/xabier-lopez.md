@@ -23,6 +23,7 @@ publication_names:
   - "X.Lopez"
 orcid: "http://orcid.org/0000-0002-2711-3588"
 researcher_id: "http://www.researcherid.com/rid/G-5690-2015"
+scopus: "https://www.scopus.com/authid/detail.uri?authorId=55819416800"
 header:
   variant: "subgroup"
   menu: "biokt"

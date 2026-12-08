@@ -16,6 +16,8 @@ publication_names:
   - "I. Mitxelena"
   - "I.Mitxelena"
 orcid: "https://orcid.org/0000-0003-1064-5139"
+google_scholar: "https://scholar.google.com/citations?user=dkiLSt8AAAAJ"
+scopus: "https://www.scopus.com/authid/detail.uri?authorId=57189511316"
 header:
   variant: "subgroup"
   menu: "noft"

@@ -25,6 +25,7 @@ publication_names:
   - "D.deSancho"
 orcid: "https://orcid.org/0000-0002-8985-2685"
 researcher_id: "https://www.webofscience.com/wos/author/record/C-4995-2009"
+scopus: "https://www.scopus.com/authid/detail.uri?authorId=9733759000"
 header:
   variant: "subgroup"
   menu: "biokt"

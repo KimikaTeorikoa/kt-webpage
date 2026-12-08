@@ -23,6 +23,9 @@ publication_names:
   - "J.M. Matxain"
 orcid: "https://orcid.org/0000-0002-6342-0649"
 researcher_id: "https://www.webofscience.com/wos/author/record/J-8184-2014"
+google_scholar: "https://scholar.google.com/citations?user=vS_5DQkAAAAJ"
+research_gate: "https://www.researchgate.net/profile/Jon-Matxain"
+scopus: "https://www.scopus.com/authid/detail.uri?authorId=6602150366"
 header:
   variant: "subgroup"
   menu: "polkt"

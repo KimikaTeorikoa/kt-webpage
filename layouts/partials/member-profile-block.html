@@ -87,7 +87,7 @@
         </div>
       {{ end }}
 
-      {{ if or $member.Params.orcid $member.Params.researcher_id $member.Params.google_scholar $member.Params.research_gate $member.Params.scopus $member.Params.twitter $member.Params.bluesky $member.Params.linkedin }}
+      {{ if or $member.Params.orcid $member.Params.researcher_id $member.Params.google_scholar $member.Params.research_gate $member.Params.scopus $member.Params.ikerbasque $member.Params.twitter $member.Params.bluesky $member.Params.linkedin }}
         <div class="member-profile__links">
           {{ with $member.Params.orcid }}
             <a href="{{ . }}" aria-label="ORCID" title="ORCID">
@@ -97,6 +97,11 @@
           {{ with $member.Params.researcher_id }}
             <a href="{{ . }}" aria-label="Web of Science" title="Web of Science">
               <img src="{{ "icons/wos.png" | absURL }}" alt="Web of Science">
+            </a>
+          {{ end }}
+          {{ with $member.Params.ikerbasque }}
+            <a href="{{ . }}" aria-label="Ikerbasque" title="Ikerbasque">
+              <img src="{{ "icons/ikerbasque.png" | absURL }}" alt="Ikerbasque">
             </a>
           {{ end }}
           {{ with $member.Params.google_scholar }}

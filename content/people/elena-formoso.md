@@ -20,6 +20,8 @@ publication_names:
   - "E.Formoso"
 orcid: "https://orcid.org/0000-0002-7106-3717"
 researcher_id: "http://www.researcherid.com/rid/E-6834-2010"
+google_scholar: "https://scholar.google.com/citations?user=InpkcbwAAAAJ"
+scopus: "https://www.scopus.com/authid/detail.uri?authorId=14015572700"
 header:
   variant: "subgroup"
   menu: "isom"
