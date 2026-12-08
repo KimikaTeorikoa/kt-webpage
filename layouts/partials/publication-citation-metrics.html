@@ -1,10 +1,10 @@
 {{- $publication := . -}}
-{{- $doi := .doi | default "" | htmlUnescape | lower -}}
+{{- $doi := $publication.doi | default "" | htmlUnescape | lower -}}
 {{- $linkRegistry := hugo.Data.publications.citation_links.links | default dict -}}
 {{- $links := index $linkRegistry $doi | default dict -}}
 {{- $metricRegistry := hugo.Data.publications.citation_metrics.metrics | default dict -}}
 {{- $fallbackMetrics := index $metricRegistry $doi | default dict -}}
-{{- $localMetrics := .citation_metrics | default dict -}}
+{{- $localMetrics := $publication.citation_metrics | default dict -}}
 {{- $metrics := dict -}}
 {{- range $key := slice "openalex" "scopus" "openalex_as_of" "scopus_as_of" "as_of" -}}
   {{- if isset $localMetrics $key -}}
@@ -20,9 +20,9 @@
   <p class="publication-entry__metrics">
     <strong class="publication-entry__metrics-label">Times cited</strong>
     {{ if isset $metrics "openalex" }}
-      <span>OpenAlex:
+      <span class="publication-entry__metrics-source"><img class="publication-entry__metrics-icon publication-entry__metrics-icon--openalex" src="{{ "icons/openalex-lockup.png" | relURL }}" alt="OpenAlex" title="OpenAlex">
         {{ with index $links "openalex" }}
-          <strong><a href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="Open OpenAlex record">{{ index $metrics "openalex" }}</a></strong>
+          <strong><a href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="OpenAlex: {{ index $metrics "openalex" }} citations">{{ index $metrics "openalex" }}</a></strong>
         {{ else }}
           <strong>{{ index $metrics "openalex" }}</strong>
         {{ end }}
@@ -30,9 +30,9 @@
       {{ with $openalexAsOf }}<span class="publication-entry__metrics-date">as of {{ . }}</span>{{ end }}
     {{ end }}
     {{ if isset $metrics "scopus" }}
-      <span>Scopus:
+      <span class="publication-entry__metrics-source"><img class="publication-entry__metrics-icon" src="{{ "icons/scopus.webp" | relURL }}" alt="Scopus" title="Scopus">
         {{ with index $links "scopus" }}
-          <strong><a href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="Open Scopus record">{{ index $metrics "scopus" }}</a></strong>
+          <strong><a href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="Scopus: {{ index $metrics "scopus" }} citations">{{ index $metrics "scopus" }}</a></strong>
         {{ else }}
           <strong>{{ index $metrics "scopus" }}</strong>
         {{ end }}

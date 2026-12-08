@@ -4090,6 +4090,23 @@ a.matcat-topic-card:hover .matcat-topic-card__cta {
   color: #475569;
 }
 
+.publication-entry__metrics-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.publication-entry__metrics-icon {
+  width: 1.2rem;
+  height: 1.2rem;
+  object-fit: contain;
+}
+
+.publication-entry__metrics-icon--openalex {
+  width: auto;
+  height: 0.9rem;
+}
+
 .publication-entry__metrics-date {
   font-size: 0.82rem;
 }
