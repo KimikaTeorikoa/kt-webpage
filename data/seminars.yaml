@@ -2,16 +2,22 @@
 
 next:
   entries:
-    - iso: "2026-12-04"
-      date: "December 4th, 10:00"
-      place: "Kimika Fakultatea, Aula 2"
+    - iso: "2026-12-18"
+      date: "December 18th, 10:00"
+      place: "Olarra (DIPC)"
       talks:
-        - title: "A Radical Understanding of Nitroaromatics’ Chemistry - Mechanism and Implications"
-          speaker: "Daniel Reta"
+        - title: "Stable Pt Single Atoms Embedded in Ge(001) Enable Efficient Hydrogen Evolution"
+          speaker: "Idoia Camara"
 
 items:
   - year: 2026
     entries:
+      - date: "December 4th, 10:00"
+        place: "Kimika Fakultatea, Aula 2"
+        talks:
+          - title: "A Radical Understanding of Nitroaromatics’ Chemistry - Mechanism and Implications"
+            speaker: "Daniel Reta"
+
       - date: "November 20th, 10:00"
         place: "DIPC (Olarra)"
         talks:
