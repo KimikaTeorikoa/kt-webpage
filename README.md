@@ -390,8 +390,8 @@ that run. The default is not to run the checks or create a commit.
 The script creates a dated post under `content/news/` and copies any media into
 `static/images/news/`. If you opt in, it also copies the provided photos to
 `static/images/gallery/` and creates a gallery event. News posts are shown
-newest first on `/news/`; the home-page ticker also includes the next seminar,
-the latest past seminar, and recent news. The local `make serve` target
+newest first on `/news/`; the home-page ticker also includes upcoming seminars
+and recent news. The local `make serve` target
 includes future-dated news so scheduled items can be previewed; normal
 production builds still publish them
 on their date. For a banner, edit its `banner_scale` front-matter value to
@@ -417,10 +417,19 @@ After updating the seminar data, the script can optionally run Git checks and
 `make validate`; if they pass, it offers to commit the seminar data file. The
 default is not to run the checks or create a commit.
 
+After saving, the script also offers to validate and publish only the home and
+seminars pages via SCP. This replaces both remote pages with the current local
+versions, including any other local changes reflected on them. It requires the
+build and SFTP settings in `.env` and SSH access to the server. Publication is
+optional and is never performed during a dry run. To publish existing seminar
+data without adding another entry, run `python3 scripts/add_seminar.py
+--publish-only`; the script still asks for confirmation.
+
 The site also classifies seminars by date at build time: a seminar is "next"
 until its day is over, then it appears as the latest/past seminar. Because the
 site is static, that switch happens on the next `make build`/deploy, so deploy
-again (or schedule a daily deploy) after a seminar date passes. Do not run
+again (or schedule a daily deploy) after a seminar date passes. Past seminars
+remain in the seminar archive but no longer appear in the home-page ticker. Do not run
 `scripts/import_seminars.py`: it was a one-time import and is disabled to
 protect the seminar data.
 

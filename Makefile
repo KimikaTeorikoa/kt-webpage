@@ -9,7 +9,7 @@
 # Load local build and deploy settings when present; never commit .env.
 -include .env
 
-.PHONY: serve build validate-data validate check-public-links deploy deploy-full clean
+.PHONY: serve build validate-data validate check-public-links deploy deploy-full deploy-seminars clean
 
 serve:
 	hugo server -D -F --bind 127.0.0.1 --port 1313 --baseURL http://127.0.0.1:1313/
@@ -30,6 +30,14 @@ check-public-links:
 		echo "Refusing to deploy: generated HTML contains localhost links. Run 'make build' first." >&2; \
 		exit 1; \
 	fi
+
+deploy-seminars:
+	@test -n "$(SFTP_USER)" || (echo "Set SFTP_USER" >&2 && exit 1)
+	@test -n "$(SFTP_HOST)" || (echo "Set SFTP_HOST" >&2 && exit 1)
+	@test -n "$(REMOTE_PATH)" || (echo "Set REMOTE_PATH" >&2 && exit 1)
+	$(MAKE) validate
+	scp public/index.html "$(SFTP_USER)@$(SFTP_HOST):$(REMOTE_PATH)/index.html"
+	scp public/kt-seminars/index.html "$(SFTP_USER)@$(SFTP_HOST):$(REMOTE_PATH)/kt-seminars/index.html"
 
 # Incremental deploy using lftp mirror --only-newer.
 # Only uploads files that are newer than the remote copy.

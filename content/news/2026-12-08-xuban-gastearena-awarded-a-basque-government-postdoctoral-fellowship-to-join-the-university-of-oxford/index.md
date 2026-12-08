@@ -7,7 +7,7 @@ summary: Xuban Gastearena, who successfully defended his PhD thesis on October 1
   his research at the University of Oxford.
 gallery_images: []
 banner: /images/news/2026-12-08-xuban-gastearena-awarded-a-basque-government-postdoctoral-fellowship-to-join-the-university-of-oxford/banner.png
-banner_scale: 100
+banner_scale: 30
 ---
 
 Xuban Gastearena, who successfully defended his PhD thesis on October 16, has been awarded a postdoctoral fellowship from the Basque Government to continue his research at the University of Oxford.

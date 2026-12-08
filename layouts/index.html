@@ -9,7 +9,6 @@
       {{ if .Params.home_plain }}
         <article class="home-content">
           {{ $seminarData := partial "seminar-data.html" . }}
-          {{ $latestYear := index $seminarData.years 0 }}
           {{ $slides := slice }}
           {{ $nextSlide := dict "kind" "Next seminar" "title" "The next seminar will be announced soon." "url" ("kt-seminars/" | relURL) "more" "All seminars" }}
           {{ $nextHasDate := false }}
@@ -38,10 +37,6 @@
           {{ end }}
           {{ range $selectedNews }}
             {{ $slides = $slides | append (dict "kind" "News" "date" (.Date.Format "2 January 2006") "title" .Title "summary" .Params.summary "url" .RelPermalink "banner" .Params.banner "moreUrl" ("news/" | relURL) "more" "All news") }}
-          {{ end }}
-          {{ with index $latestYear.entries 0 }}
-            {{ $lastTalk := index .talks 0 }}
-            {{ $slides = $slides | append (dict "kind" "Latest seminar" "date" (printf "%s · %v" .date $latestYear.year) "title" $lastTalk.title "speaker" $lastTalk.speaker "url" ("kt-seminars/" | relURL) "more" "All seminars") }}
           {{ end }}
           {{ if not $nextHasDate }}
             {{ $slides = $slides | append $nextSlide }}

@@ -14,12 +14,13 @@ import calendar
 import datetime as dt
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 import yaml
 
-from git_review import ensure_generated_paths_clean, review_and_commit
+from git_review import ask_yes_no, ensure_generated_paths_clean, review_and_commit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -226,6 +227,24 @@ def build_updated_text(
     return updated
 
 
+def publish_seminars() -> bool:
+    print("Publishing replaces the home and seminars pages with their current local versions.")
+    if not ask_yes_no("Build and publish these two pages via SCP"):
+        print("Publication skipped.")
+        return True
+    try:
+        subprocess.run(["make", "deploy-seminars"], cwd=ROOT, check=True)
+    except (OSError, subprocess.CalledProcessError) as error:
+        print(
+            f"Publication failed: {error}. One page may already have been copied; "
+            "check the website before retrying.",
+            file=sys.stderr,
+        )
+        return False
+    print("Home and seminars pages published.")
+    return True
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true", help="show the changes without writing the file")
@@ -235,7 +254,17 @@ def main(argv: list[str] | None = None) -> int:
         help="only move seminars whose date has passed to the archive; do not add a new one",
     )
     parser.add_argument("--today", help="override today's date (YYYY-MM-DD), for testing")
+    parser.add_argument(
+        "--publish-only",
+        action="store_true",
+        help="publish the current home and seminar pages without changing seminar data",
+    )
     args = parser.parse_args(argv)
+
+    if args.publish_only:
+        if args.dry_run or args.archive_only or args.today:
+            parser.error("--publish-only cannot be combined with --dry-run, --archive-only, or --today")
+        return 0 if publish_seminars() else 1
 
     today = dt.date.fromisoformat(args.today) if args.today else dt.date.today()
     text = DATA_PATH.read_text(encoding="utf-8")
@@ -284,6 +313,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Updated {DATA_PATH.relative_to(ROOT)}")
         commit_message = f"Add seminar: {new_label}" if new_label else "Archive past seminars"
         if not review_and_commit([DATA_PATH], commit_message):
+            return 1
+        if not publish_seminars():
             return 1
     return 0
 
