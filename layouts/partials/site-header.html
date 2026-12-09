@@ -11,7 +11,7 @@
 }}
 {{ $header := .Params.header | default $defaultHeader }}
 {{ $menuKey := $header.menu | default "general" }}
-{{ $menu := index site.Data.navigation $menuKey }}
+{{ $menu := index hugo.Data.navigation $menuKey }}
 {{ $current := .RelPermalink }}
 {{ $brandNote := $header.brand_note | default site.Params.site_tagline }}
 {{ $homeURL := "" | absURL }}
