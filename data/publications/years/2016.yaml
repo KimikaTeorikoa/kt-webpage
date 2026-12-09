@@ -1003,3 +1003,4 @@ items:
   - NOFT-KT
   journal: ChemViews
   doi: 10.1002/chemv.201600022
+  citation_updates_excluded: true

@@ -4,11 +4,15 @@ from __future__ import annotations
 
 import argparse
 import calendar
+import fcntl
 import logging
 import os
+import re
 import stat
 import subprocess
 import sys
+import tempfile
+import time
 from datetime import date, timedelta
 from logging.handlers import TimedRotatingFileHandler
 from pathlib import Path
@@ -25,12 +29,15 @@ from enrich_publication_links import (
     resolve_openalex_records,
 )
 from scopus_api import fetch_citation_count
+from wos_api import WosFatalError, fetch_wos_citations
 
 
 KEYCHAIN_SERVICE = "kt-hugoblox-prototype-scopus-api"
 KEYCHAIN_COMMAND = "/usr/bin/security"
-DEFAULT_LOG_FILE = Path.home() / "pobmelat" / "citation-update.log"
+DEFAULT_LOG_FILE = Path.home() / "LANA" / "Web" / "LOGs" / "citation-update.log"
+LOCK_FILE = Path.home() / "LANA" / "Web" / "LOGs" / ".citation-update.lock"
 SOURCES = ("openalex", "scopus")
+WOS_KEYCHAIN_SERVICE = "kt-hugoblox-prototype-wos-api"
 LOGGER = logging.getLogger("citation_updater")
 
 
@@ -98,12 +105,18 @@ def is_due(
     year: int,
     today: date,
     force: bool,
+    wos_thursday_schedule: bool = False,
 ) -> bool:
     if force or record.get(source) is None:
         return True
     checked = last_checked(record, doi, source)
     if checked is None:
         return True
+    if source == "wos":
+        if wos_thursday_schedule:
+            latest_thursday = today - timedelta(days=(today.weekday() - 3) % 7)
+            return checked < latest_thursday
+        return today >= checked + timedelta(days=7)
     days = interval_days(year, today)
     next_check = checked + timedelta(days=days) if days is not None else next_month(checked)
     return today >= next_check
@@ -138,10 +151,10 @@ def defer_monthly_during_recent_run(
     return len(monthly_dois)
 
 
-def get_keychain_api_key() -> str:
+def get_keychain_api_key(service: str = KEYCHAIN_SERVICE) -> str:
     try:
         result = subprocess.run(
-            [KEYCHAIN_COMMAND, "find-generic-password", "-s", KEYCHAIN_SERVICE, "-w"],
+            [KEYCHAIN_COMMAND, "find-generic-password", "-s", service, "-w"],
             check=True,
             capture_output=True,
             text=True,
@@ -151,7 +164,7 @@ def get_keychain_api_key() -> str:
         raise RuntimeError("The macOS `security` command is unavailable.") from error
     except subprocess.CalledProcessError as error:
         details = (error.stderr or "").strip()
-        message = f"Could not read macOS Keychain service {KEYCHAIN_SERVICE!r}."
+        message = f"Could not read macOS Keychain service {service!r}."
         if details:
             message += f" {details}"
         raise RuntimeError(message) from error
@@ -160,23 +173,23 @@ def get_keychain_api_key() -> str:
 
     api_key = result.stdout.strip()
     if not api_key:
-        raise RuntimeError(f"The Keychain item {KEYCHAIN_SERVICE!r} contains an empty key.")
+        raise RuntimeError(f"The Keychain item {service!r} contains an empty key.")
     return api_key
 
 
-def get_file_api_key(path: Path) -> str:
+def get_file_api_key(path: Path, source: str = "Scopus") -> str:
     path = path.expanduser()
     try:
         info = path.stat()
         if not stat.S_ISREG(info.st_mode):
-            raise RuntimeError(f"Scopus key file is not a regular file: {path}")
+            raise RuntimeError(f"{source} key file is not a regular file: {path}")
         if info.st_uid != os.getuid() or info.st_mode & 0o077:
-            raise RuntimeError(f"Scopus key file must be owned by this user and private: {path}")
+            raise RuntimeError(f"{source} key file must be owned by this user and private: {path}")
         api_key = path.read_text(encoding="utf-8").strip()
     except (OSError, UnicodeError) as error:
-        raise RuntimeError(f"Could not read Scopus key file {path}: {error}") from error
+        raise RuntimeError(f"Could not read {source} key file {path}: {error}") from error
     if not api_key:
-        raise RuntimeError(f"Scopus key file is empty: {path}")
+        raise RuntimeError(f"{source} key file is empty: {path}")
     return api_key
 
 
@@ -218,16 +231,44 @@ def collect_publication_data(
     return years, inline_metrics, errors
 
 
+def is_wos_preprint(item: dict[str, Any]) -> bool:
+    doi = normalize_doi(str(item.get("doi") or ""))
+    source = str(item.get("journal") or "").casefold()
+    return (
+        any(name in source for name in ("arxiv", "biorxiv", "medrxiv", "chemrxiv"))
+        or doi.startswith(("10.26434/", "10.48550/arxiv."))
+        or bool(re.match(r"^10\.1101/(?:\d{4}\.\d{2}\.\d{2}\.\d+|\d{5,})(?:v\d+)?$", doi))
+    )
+
+
+def save_metrics(metrics: dict[str, dict[str, Any]]) -> None:
+    serialized = yaml.safe_dump(
+        {"metrics": metrics}, sort_keys=False, allow_unicode=True, width=1000
+    )
+    mode = stat.S_IMODE(METRICS_FILE.stat().st_mode) if METRICS_FILE.exists() else 0o644
+    with tempfile.NamedTemporaryFile(
+        mode="w", encoding="utf-8", dir=METRICS_FILE.parent, delete=False
+    ) as file:
+        temporary = Path(file.name)
+        try:
+            file.write(serialized)
+            file.flush()
+            os.fchmod(file.fileno(), mode)
+            os.replace(temporary, METRICS_FILE)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
-            "Refresh due OpenAlex and Scopus citation counts. "
+            "Refresh due OpenAlex, Scopus, or Web of Science citation counts. "
             "No sidecar is written unless --write is supplied."
         )
     )
     parser.add_argument(
         "--source",
-        choices=("both", *SOURCES),
+        choices=("both", *SOURCES, "wos"),
         default="both",
         help="Citation source(s) to refresh (default: both).",
     )
@@ -239,7 +280,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--force",
         action="store_true",
-        help="Refresh selected linked DOI regardless of their last-check date.",
+        help="Refresh selected DOI regardless of their last-check date.",
     )
     parser.add_argument(
         "--write",
@@ -252,6 +293,16 @@ def parse_args() -> argparse.Namespace:
         help="Read the Scopus API key from a private file instead of the macOS Keychain.",
     )
     parser.add_argument(
+        "--wos-key-file",
+        type=Path,
+        help="Read the Web of Science Starter API key from a private file instead of the macOS Keychain.",
+    )
+    parser.add_argument(
+        "--wos-thursday-schedule",
+        action="store_true",
+        help="Refresh WoS counts not checked since the latest Thursday.",
+    )
+    parser.add_argument(
         "--log-file",
         type=Path,
         default=DEFAULT_LOG_FILE,
@@ -262,7 +313,10 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Write logs to the log file only; useful for cron.",
     )
-    return parser.parse_args()
+    args = parser.parse_args()
+    if args.wos_thursday_schedule and args.source != "wos":
+        parser.error("--wos-thursday-schedule requires --source wos")
+    return args
 
 
 def run_update(args: argparse.Namespace) -> int:
@@ -275,17 +329,31 @@ def run_update(args: argparse.Namespace) -> int:
     links = load_links()
     metrics = load_citation_metrics()
     years, inline_metrics, errors = collect_publication_data(publications)
+    excluded_dois = {
+        normalize_doi(str(item["doi"]))
+        for item in publications
+        if item.get("doi") and item.get("citation_updates_excluded") is True
+    }
+    wos_preprints = {
+        normalize_doi(str(item["doi"]))
+        for item in publications
+        if item.get("doi") and is_wos_preprint(item)
+    }
     for error in errors:
         LOGGER.error(error)
 
     selected_sources = SOURCES if args.source == "both" else (args.source,)
     due_by_source: dict[str, list[str]] = {source: [] for source in selected_sources}
     for doi, year in years.items():
+        if doi in excluded_dois:
+            continue
         linked_sources = links.get(doi, {})
         combined_metrics = dict(inline_metrics.get(doi, {}))
         combined_metrics.update(metrics.get(doi, {}))
         for source in selected_sources:
-            if source not in linked_sources:
+            if source == "wos" and doi in wos_preprints:
+                continue
+            if source != "wos" and source not in linked_sources:
                 continue
             try:
                 due = is_due(
@@ -295,6 +363,7 @@ def run_update(args: argparse.Namespace) -> int:
                     year,
                     today,
                     args.force,
+                    wos_thursday_schedule=args.wos_thursday_schedule,
                 )
             except ValueError as error:
                 errors.append(str(error))
@@ -303,12 +372,9 @@ def run_update(args: argparse.Namespace) -> int:
             if due:
                 due_by_source[source].append(doi)
 
-    deferred_monthly_count = defer_monthly_during_recent_run(
-        due_by_source,
-        years,
-        today,
-        args.force,
-    )
+    scheduled_sources = {source: dois for source, dois in due_by_source.items() if source != "wos"}
+    deferred_monthly_count = defer_monthly_during_recent_run(scheduled_sources, years, today, args.force)
+    due_by_source.update(scheduled_sources)
     if deferred_monthly_count:
         LOGGER.info(
             "Deferred %d monthly DOI because recent-article counts are due; "
@@ -329,7 +395,7 @@ def run_update(args: argparse.Namespace) -> int:
         ", ".join(f"{source}={len(source_dois)}" for source, source_dois in due_by_source.items()),
     )
     if not any(due_by_source.values()):
-        LOGGER.info("No linked citation counts are due.")
+        LOGGER.info("No citation counts are due.")
         return 1 if errors else 0
 
     updates: dict[str, dict[str, Any]] = {}
@@ -363,22 +429,66 @@ def run_update(args: argparse.Namespace) -> int:
                     errors.append(message)
                     LOGGER.error("%s", message)
 
+    wos_dois = due_by_source.get("wos", [])
+    wos_urls: dict[str, str] = {}
+    wos_previous: dict[str, Any] = {}
+    if wos_dois:
+        try:
+            wos_key = (
+                get_file_api_key(args.wos_key_file, "Web of Science")
+                if args.wos_key_file is not None
+                else get_keychain_api_key(WOS_KEYCHAIN_SERVICE)
+            )
+        except RuntimeError as error:
+            errors.append(str(error))
+            LOGGER.error("%s", error)
+        else:
+            for index, doi in enumerate(wos_dois):
+                if index:
+                    time.sleep(1.05)
+                try:
+                    wos_uid = metrics.get(doi, {}).get("wos_uid")
+                    if wos_uid is not None and not isinstance(wos_uid, str):
+                        raise RuntimeError("The configured Web of Science identifier must be a string.")
+                    if wos_uid is None:
+                        count, url = fetch_wos_citations(doi, wos_key)
+                    else:
+                        count, url = fetch_wos_citations(doi, wos_key, wos_uid)
+                    updates.setdefault(doi, {})["wos"] = count
+                    wos_urls[doi] = url
+                    wos_previous[doi] = metrics.get(doi, {}).get(
+                        "wos", inline_metrics.get(doi, {}).get("wos")
+                    )
+                    if args.write:
+                        entry = metrics.setdefault(doi, {})
+                        entry.update({"wos": count, "wos_as_of": as_of, "wos_url": url})
+                        if len(wos_urls) % 25 == 0:
+                            save_metrics(metrics)
+                            LOGGER.info("Saved %d Web of Science results so far.", len(wos_urls))
+                except WosFatalError as error:
+                    errors.append(f"{doi}: {error}")
+                    LOGGER.error("%s: %s Stopping WoS requests.", doi, error)
+                    break
+                except RuntimeError as error:
+                    errors.append(f"{doi}: {error}")
+                    LOGGER.error("%s: %s", doi, error)
+
     for doi, sources in updates.items():
         for source, count in sources.items():
-            previous = metrics.get(doi, {}).get(source, inline_metrics.get(doi, {}).get(source))
+            previous = (
+                wos_previous[doi]
+                if source == "wos"
+                else metrics.get(doi, {}).get(source, inline_metrics.get(doi, {}).get(source))
+            )
             LOGGER.info("%s: %s %r -> %s", source, doi, previous, count)
             entry = metrics.setdefault(doi, {})
             entry[source] = count
             entry[f"{source}_as_of"] = as_of
+            if source == "wos":
+                entry["wos_url"] = wos_urls[doi]
 
     if args.write and updates:
-        serialized = yaml.safe_dump(
-            {"metrics": metrics},
-            sort_keys=False,
-            allow_unicode=True,
-            width=1000,
-        )
-        METRICS_FILE.write_text(serialized, encoding="utf-8")
+        save_metrics(metrics)
         LOGGER.info("Wrote %d citation counts.", sum(len(sources) for sources in updates.values()))
     elif updates:
         LOGGER.info("Dry run: no files changed; pass --write to save successful results.")
@@ -409,7 +519,17 @@ def main() -> int:
     )
     status = 1
     try:
-        status = run_update(args)
+        LOCK_FILE.parent.mkdir(parents=True, exist_ok=True)
+        with LOCK_FILE.open("a") as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                LOGGER.error("Another citation update is running; retry later.")
+                return status
+            status = run_update(args)
+        return status
+    except OSError as error:
+        LOGGER.error("Citation update failed: %s", error)
         return status
     finally:
         LOGGER.info("Run finished (exit status %d).", status)

@@ -6,7 +6,7 @@
 {{- $fallbackMetrics := index $metricRegistry $doi | default dict -}}
 {{- $localMetrics := $publication.citation_metrics | default dict -}}
 {{- $metrics := dict -}}
-{{- range $key := slice "openalex" "scopus" "openalex_as_of" "scopus_as_of" "as_of" -}}
+{{- range $key := slice "openalex" "scopus" "wos" "wos_url" "openalex_as_of" "scopus_as_of" "wos_as_of" "as_of" -}}
   {{- if isset $localMetrics $key -}}
     {{- $metrics = merge $metrics (dict $key (index $localMetrics $key)) -}}
   {{- end -}}
@@ -16,7 +16,7 @@
 {{- end -}}
 {{- $openalexAsOf := index $metrics "openalex_as_of" | default (index $metrics "as_of") -}}
 {{- $scopusAsOf := index $metrics "scopus_as_of" | default (index $metrics "as_of") -}}
-{{- if and $metrics (or (isset $metrics "openalex") (isset $metrics "scopus")) }}
+{{- if and $metrics (or (isset $metrics "openalex") (isset $metrics "scopus") (isset $metrics "wos")) }}
   <p class="publication-entry__metrics">
     <strong class="publication-entry__metrics-label">Times cited</strong>
     {{ if isset $metrics "openalex" }}
@@ -38,6 +38,16 @@
         {{ end }}
       </span>
       {{ with $scopusAsOf }}<span class="publication-entry__metrics-date">as of {{ . }}</span>{{ end }}
+    {{ end }}
+    {{ if isset $metrics "wos" }}
+      <span class="publication-entry__metrics-source"><img class="publication-entry__metrics-icon" src="{{ "icons/wos.png" | relURL }}" alt="Web of Science" title="Web of Science">
+        {{ with index $metrics "wos_url" }}
+          <strong><a href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="Web of Science: {{ index $metrics "wos" }} citations">{{ index $metrics "wos" }}</a></strong>
+        {{ else }}
+          <strong>{{ index $metrics "wos" }}</strong>
+        {{ end }}
+      </span>
+      {{ with index $metrics "wos_as_of" }}<span class="publication-entry__metrics-date">as of {{ . }}</span>{{ end }}
     {{ end }}
   </p>
 {{- end }}
