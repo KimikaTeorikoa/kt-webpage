@@ -22,7 +22,7 @@
                 <div class="news-card__body">
                   <time class="news-card__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
                   <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-                  {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
+                  {{ with .RawSummary }}<p>{{ . }}</p>{{ end }}
                   <a class="news-card__link" href="{{ .RelPermalink }}">Read news <span aria-hidden="true">→</span></a>
                 </div>
               </article>

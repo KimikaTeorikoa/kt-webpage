@@ -32,6 +32,9 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!availableViews.has(view)) return;
         event.preventDefault();
         showProfileView(view, true);
+        if (link.hasAttribute("data-profile-scroll")) {
+          profileViews.querySelector(`[data-profile-view-panel="${view}"]`)?.scrollIntoView({ block: "start" });
+        }
       });
     });
 

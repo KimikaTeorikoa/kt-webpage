@@ -70,6 +70,7 @@
         "type" "article"
         "limit" 5
       ) }}
+      {{ partial "member-publication-range-nav.html" (dict "ranges" $publicationRanges) }}
     </div>
 
     <div data-profile-view-panel="all-publications" hidden>
@@ -90,6 +91,7 @@
           "maximum_year" .end
           "include_submitted" false
         ) }}
+        {{ partial "member-publication-range-nav.html" (dict "ranges" $publicationRanges "current" .) }}
       </div>
     {{ end }}
 

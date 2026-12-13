@@ -36,7 +36,7 @@
             {{ $selectedNews = $selectedNews | append (first (sub 5 (len $recentNews)) $olderNews) }}
           {{ end }}
           {{ range $selectedNews }}
-            {{ $slides = $slides | append (dict "kind" "News" "date" (.Date.Format "2 January 2006") "title" .Title "summary" .Params.summary "url" .RelPermalink "banner" .Params.banner "moreUrl" ("news/" | relURL) "more" "All news") }}
+            {{ $slides = $slides | append (dict "kind" "News" "date" (.Date.Format "2 January 2006") "title" .Title "summary" .RawSummary "url" .RelPermalink "banner" .Params.banner "moreUrl" ("news/" | relURL) "more" "All news") }}
           {{ end }}
           {{ if not $nextHasDate }}
             {{ $slides = $slides | append $nextSlide }}

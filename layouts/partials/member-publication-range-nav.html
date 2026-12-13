@@ -1,0 +1,28 @@
+{{ $ranges := collections.Reverse .ranges }}
+{{ $current := .current }}
+{{ $previous := $ranges }}
+{{ $later := slice }}
+{{ with $current }}
+  {{ $previous = where $ranges "start" "lt" .start }}
+  {{ $later = where $ranges "start" "gt" .start }}
+{{ end }}
+{{ if or $previous $later }}
+  <nav class="member-publication-range-nav" aria-label="Publication periods">
+    {{ with $previous }}
+      <div>
+        <span>{{ if $current }}Previous:{{ else }}Publication periods:{{ end }}</span>
+        {{ range . }}
+          <a href="#{{ .id }}" data-profile-view-link="{{ .id }}" data-profile-scroll>{{ .label }}</a>
+        {{ end }}
+      </div>
+    {{ end }}
+    {{ with $later }}
+      <div>
+        <span>Later:</span>
+        {{ range . }}
+          <a href="#{{ .id }}" data-profile-view-link="{{ .id }}" data-profile-scroll>{{ .label }}</a>
+        {{ end }}
+      </div>
+    {{ end }}
+  </nav>
+{{ end }}
