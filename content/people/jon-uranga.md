@@ -40,4 +40,4 @@ header:
 
 At [Prot-KT](https://www.ehu.eus/chemistry/theory/protkt/), I study which groups gain or lose protons when a protein binds a substrate and how proton transfer can couple distant active sites. I combine constant-pH molecular dynamics, alchemical free-energy calculations and QM/MM simulations to investigate these questions.
 
-I also develop [computational chemistry software on GitHub](https://github.com/juranga004).
+I develop [computational chemistry software on GitHub](https://github.com/juranga004). You can find my publications on [ResearchGate](https://www.researchgate.net/profile/Jon-Uranga).
