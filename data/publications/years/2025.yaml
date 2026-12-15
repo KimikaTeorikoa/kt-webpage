@@ -316,6 +316,7 @@ items:
   type: article
   title: Enhancing the computational efficiency of the DoNOF program through a new orbital sorting scheme
   doi: 10.1016/bs.aiq.2025.03.001
+  citation_updates_excluded: true
   citation_metrics:
     as_of: '2026-12-06'
     openalex: 4

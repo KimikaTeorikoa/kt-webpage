@@ -318,28 +318,52 @@ normal Git workflow.
 
 ### Web of Science citations
 
-The updater supports the Web of Science Starter API with a plan that includes
-times cited. It checks exact DOI matches and reports missing or ambiguous
-results rather than treating them as zero. WoS counts are due after seven
-days; the default `--source both` continues to mean OpenAlex and Scopus.
-Preprints are excluded from WoS updates. A `wos_uid` in the metrics sidecar
-pins a manually verified record, and `citation_updates_excluded: true` on a
-publication excludes it from automatic citation updates.
+The updater supports the **Web of Science Starter API** with a plan that returns
+times cited. The Free Trial plan does not include them. It searches each DOI in
+the Core Collection and stores an exact match's count, date and record link;
+ambiguous or missing results are reported, not treated as zero. Each WoS count
+is due after seven days regardless of publication age. Existing OpenAlex and
+Scopus schedules and the default `--source both` remain unchanged.
+For a manually verified match, `wos_uid` in the metrics sidecar pins the WoS
+record for subsequent refreshes, including records without a DOI.
+Set `citation_updates_excluded: true` on a publication to exclude its DOI
+from automatic citation updates from all sources; existing counts are retained.
+WoS updates also skip preprints from arXiv, bioRxiv, medRxiv and ChemRxiv.
 
-Store a key privately with `python3 scripts/store_wos_key.py`, or use the macOS
-Keychain service `kt-hugoblox-prototype-wos-api`. The key file is plaintext;
-protect it from backups, cloud synchronization, and unauthorized access.
-Never share or commit it.
+Store the key locally without displaying it:
 
-For a one-record test without writing:
+```bash
+python3 scripts/store_wos_key.py
+```
+
+The script writes `~/LANA/Web/wos-api.key` with permissions `600`, refuses to
+overwrite an existing key and does not put it in Git. It is plaintext: protect
+it from backups, cloud synchronization and unauthorized access. Alternatively, create a macOS
+Keychain Generic Password with service `kt-hugoblox-prototype-wos-api`.
+Never share the key or commit it to the repository.
+
+Test one DOI without writing:
 
 ```bash
 python3 scripts/update_citation_metrics.py --source wos --force --limit 1 --wos-key-file "$HOME/LANA/Web/wos-api.key"
 ```
 
-For Thursday-based refreshes with daily retries, use `--source wos
---wos-thursday-schedule` in a daily cron job. Runs are locked to avoid
-overlapping writes. Errors are logged, and successful results are retained.
+After confirming access and results, add `--write` to store successful
+counts. To refresh WoS on Thursdays and retry overdue records on following
+days, add the following to the existing crontab, using the actual absolute
+paths and leaving other jobs intact:
+
+```cron
+30 9 * * * cd "/absolute/path/to/repository" && "/absolute/path/to/python3" scripts/update_citation_metrics.py --source wos --wos-thursday-schedule --write --quiet --wos-key-file "/absolute/path/to/wos-api.key"
+```
+
+The script stops on authentication, quota, server, network or missing-entitlement
+errors and retains successful results. Runs are locked to avoid overlapping
+sidecar writes. A 404 or unmatched DOI is reported and retried on the next
+scheduled run, including daily retries for records without a match. The daily
+cron check refreshes each successful record once per Thursday-to-Wednesday
+cycle. It requires the Mac to be awake at the scheduled time on at least one of those days;
+it does not publish or commit changes automatically.
 
 ## Local preview and deploy
 

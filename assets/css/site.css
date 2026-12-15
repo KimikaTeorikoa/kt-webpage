@@ -5007,6 +5007,28 @@ a.matcat-topic-card:hover .matcat-topic-card__cta {
   display: none !important;
 }
 
+.member-publication-range-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 24px;
+}
+
+.member-publication-range-nav > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: baseline;
+}
+
+.member-publication-range-nav span {
+  font-weight: 700;
+}
+
+.member-publication-range-nav a {
+  color: var(--accent);
+}
+
 .member-teaching,
 .member-projects {
   margin-top: 36px;

@@ -69,21 +69,6 @@ items:
   - A. Irigoras
   - J. M. Ugalde
   teachpress_id: '234'
-- id: 10-1001-archinte-164-1-77
-  type: article
-  title: High impact of antiphospholipid syndrome on irreversible organ damage and survival of patients with systemic lupus erythematosus
-  doi: 10.1001/archinte.164.1.77
-  year: 2004
-  journal: Archives of Internal Medicine
-  volume: '164'
-  issue: '1'
-  pages: 77-82
-  authors:
-  - G. Ruiz-Irastorza
-  - M. V. Egurbide
-  - J. Ugalde
-  - C. Aguirre
-  teachpress_id: '735'
 - id: 10-1021-ja031815l
   type: article
   title: 'Hybrid QM/MM study of thio effects in transphosphorylation reactions: The role of solvation'

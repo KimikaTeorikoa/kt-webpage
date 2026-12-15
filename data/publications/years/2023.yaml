@@ -362,6 +362,7 @@ items:
   type: article
   title: Entropy-enthalpy interplay in aluminum bound neurofilaments
   doi: 10.1016/j.bpj.2022.11.1221
+  citation_updates_excluded: true
   open_access: true
   year: 2023
   journal: Biophysical Journal
@@ -892,6 +893,7 @@ items:
   type: article
   title: Structural basis of domain destabilization by dilated-cardiomyopathy-causing missense mutations in titin
   doi: 10.1016/j.bpj.2022.11.1077
+  citation_updates_excluded: true
   open_access: true
   year: 2023
   journal: Biophysical Journal
