@@ -27,6 +27,9 @@
 {{- range $items -}}
   {{- $publication := . -}}
   {{- $matched := false -}}
+  {{- if and $member.Params.id (in ($publication.profile_ids | default (slice)) $member.Params.id) -}}
+    {{- $matched = true -}}
+  {{- end -}}
   {{- range $publication.authors -}}
     {{- $normalizedPublicationAuthor := . | lower | replaceRE `[áàäâãå]` `a` | replaceRE `[éèëê]` `e` | replaceRE `[íìïî]` `i` | replaceRE `[óòöôõ]` `o` | replaceRE `[úùüû]` `u` | replaceRE `ñ` `n` | replaceRE `ç` `c` | replaceRE `[ýÿ]` `y` | replaceRE `\.` `` | replaceRE `\s+` `` | replaceRE `[-‐‑‒–—]` `` | replaceRE `[^[:alnum:]]` `` -}}
     {{- if and $normalizedPublicationAuthor (in $normalizedAuthorNames $normalizedPublicationAuthor) -}}

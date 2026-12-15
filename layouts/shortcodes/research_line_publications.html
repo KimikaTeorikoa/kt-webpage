@@ -82,6 +82,10 @@
         {{ with .doi }}
           {{ $bibtexLines = $bibtexLines | append (printf "  doi = {%s}," .) }}
           {{ $bibtexLines = $bibtexLines | append (printf "  url = {%s}," (printf "https://doi.org/%s" .)) }}
+        {{ else }}
+          {{ with $item.url }}
+            {{ $bibtexLines = $bibtexLines | append (printf "  url = {%s}," .) }}
+          {{ end }}
         {{ end }}
         {{ $bibtexLines = $bibtexLines | append "}" }}
         {{ $bibtex := delimit $bibtexLines "\n" }}
@@ -92,8 +96,10 @@
           {{ end }}
 
           <h3 class="publication-entry__title{{ if partial "publication-is-preprint.html" $item }} publication-entry__title--preprint{{ end }}">
-            {{ with .doi }}
-              <a href="https://doi.org/{{ . }}" target="_blank" rel="noopener">{{ $item.title }}</a>
+            {{ if .doi }}
+              <a href="https://doi.org/{{ .doi }}" target="_blank" rel="noopener">{{ $item.title }}</a>
+            {{ else if .url }}
+              <a href="{{ .url }}" target="_blank" rel="noopener">{{ $item.title }}</a>
             {{ else }}
               {{ $item.title }}
             {{ end }}
@@ -101,12 +107,13 @@
 
           <div class="publication-entry__citation-row">
             <p class="publication-entry__citation">
-              {{ with .journal }}<em>{{ . }}</em>{{ end }},
-              <strong>{{ .year }}</strong>
-              {{ with .volume }}, {{ . }}{{ end }}
-              {{ with .issue }}({{ . }}){{ end }}
-              {{ with .pages }}, {{ . }}{{ end }}
+              {{ with .journal }}<em>{{ . }}</em>{{ end -}}
+              {{- with .year }}, <strong>{{ . }}</strong>{{ end }}
+              {{- with .volume }}, {{ . }}{{ end }}
+              {{- with .issue }}({{ . }}){{ end }}
+              {{- with .pages }}, {{ . }}{{ end }}
               {{ if partial "publication-is-open-access.html" $item }}<span class="publication-entry__open-access">Open access</span>{{ end }}
+              {{ partial "publication-repository-link.html" $item }}
             </p>
             <div class="publication-entry__actions publication-entry__actions--inline">
               {{ with .doi }}
@@ -134,6 +141,12 @@
 
           {{ partial "publication-citation-metrics.html" $item }}
           {{ partial "publication-journal-quartile.html" $item }}
+
+          {{ with .tags }}
+            <div class="publication-tags">
+              {{ range . }}<span class="publication-tag">{{ . }}</span>{{ end }}
+            </div>
+          {{ end }}
 
           {{/* Use a placeholder image when toc_image is not present. default will pick the placeholder path */}}
           {{/* Only render a TOC image block when a real toc_image is present. This avoids leaving an empty gap for publications without TOC images. */}}

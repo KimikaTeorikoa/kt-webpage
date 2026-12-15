@@ -171,15 +171,16 @@
                 <em>{{ $publication.booktitle }}</em>
               {{ else if $publication.journal }}
                 <em>{{ $publication.journal }}</em>
-              {{ end }}
-              {{ with $publication.year }}, <strong>{{ . }}</strong>{{ end }}
-              {{ with $publication.volume }}, {{ . }}{{ end }}
-              {{ with $publication.issue }}({{ . }}){{ end }}
-              {{ with $publication.pages }}, {{ . }}{{ end }}
-              {{ with $publication.publisher }}, {{ . }}{{ end }}
-              {{ with $publication.institution }}, {{ . }}{{ end }}
-              {{ with $publication.report_number }}, {{ . }}{{ end }}
+              {{- end -}}
+              {{- with $publication.year }}, <strong>{{ . }}</strong>{{ end }}
+              {{- with $publication.volume }}, {{ . }}{{ end }}
+              {{- with $publication.issue }}({{ . }}){{ end }}
+              {{- with $publication.pages }}, {{ . }}{{ end }}
+              {{- with $publication.publisher }}, {{ . }}{{ end }}
+              {{- with $publication.institution }}, {{ . }}{{ end }}
+              {{- with $publication.report_number }}, {{ . }}{{ end }}
               {{ if partial "publication-is-open-access.html" $publication }}<span class="publication-entry__open-access">Open access</span>{{ end }}
+              {{ partial "publication-repository-link.html" $publication }}
             </p>
             <div class="publication-entry__actions publication-entry__actions--inline">
               {{ with $publication.doi }}

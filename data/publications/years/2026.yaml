@@ -882,7 +882,7 @@ items:
   open_access: true
   journal: ChemRxiv
 - id: salazar-2026-electronic-structure-occupation-numbers
-  type: misc
+  type: article
   title: Electronic Structure Calculations from Occupation Numbers on Quantum Computers
   year: 2026
   authors:
@@ -893,9 +893,13 @@ items:
   - noft
   tags:
   - NOFT-KT
-  journal: arXiv:2607.15425 [physics.chem-ph]
-  url: https://arxiv.org/abs/2607.15425
+  - IT2067
+  journal: Rev. Cubana Fis.
   open_access: true
+  url: https://www.revistacubanadefisica.org/index.php/rcf/article/view/162
+  repository_url: https://arxiv.org/abs/2607.15425
+  volume: '43'
+  pages: '95'
 - id: mastrobuono-cordeiro-2026-influence-of-6-trifluoromethyluracil
   type: article
   title: 'Influence of 6‐Trifluoromethyluracil Versus Chloride Counterions in the Properties of Bis‐(1,10‐Phenanthroline)chloridecopper(II) Motif: Spectroscopic and In Vitro Biological Activity Assays'
@@ -1053,3 +1057,27 @@ items:
   volume: '17'
   issue: '42'
   pages: 20446-20453
+- id: silva-brea-2026-metal-dependent-thermodynamics-of
+  type: article
+  title: Metal-dependent thermodynamics of histidine-mediated protein immobilization revealed by quantum chemical calculations
+  doi: 10.1039/d6dt01812b
+  year: 2026
+  journal: Dalton Transactions
+  groups:
+  - biokt
+  tags:
+  - Bio-KT
+  - IT2067
+  authors:
+  - David Silva-Brea
+  - Julen Aduriz-Arrizabalaga
+  - Giulio Pota
+  - Cecilia Córdoba-Quintero
+  - David De Sancho
+  - Fernando López-Gallego
+  - Xabier Lopez
+  journal_id: dalton-transactions
+  open_access: true
+  volume: '55'
+  issue: '46'
+  pages: 16547-16561

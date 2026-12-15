@@ -2,6 +2,8 @@
 
 This repository contains the Hugo prototype/site for the Donostia Kimika Teorikoa (KT) research groups.
 
+Building the site requires Hugo 0.169.0 or later.
+
 ## How research groups are defined
 
 Each group is a Hugo section under `content/<group>/`. The main source of truth for a group is its landing page:
@@ -91,6 +93,33 @@ The helper checks the DOI in OpenAlex and uses its open-access status. If
 OpenAlex cannot provide a status, it asks you to enter one manually. Authors
 matching group members are shown in bold; recognized author-name variants are
 listed in `data/publication_member_authors.yaml`.
+
+To update a preprint or submitted publication after publication:
+
+```bash
+~/MyTools/publish_preprint
+```
+
+Enter all or part of the title, then select a matching unpublished work. The
+search ignores case and accents and includes preprints in yearly files and
+entries in `data/publications/submitted.yaml`. Alternatively, pass the existing
+ID directly to the wrapper or run `python3 scripts/publish_preprint.py` from
+the repository. Enter `0` to cancel the title search.
+
+The helper preserves the ID, authors, groups, tags and existing metadata. After
+the repository URL, enter the published DOI to retrieve the journal, year,
+volume, issue and pages or article number from Crossref. It asks for missing
+metadata and displays a preview before saving. If lookup fails, no changes are
+saved; retry when Crossref is available. If there is no DOI, leave it blank and
+enter the publication details and required article URL manually. The previous preprint URL (or DOI)
+is offered as a separate repository link, displayed next to the citation with
+the repository name when recognized. If the year changes, the entry moves
+to the corresponding yearly file. OpenAlex supplies the open-access status for
+a DOI when available; otherwise, set or retain it manually. Also
+review existing citation metrics manually: they may describe the preprint rather
+than the published article. Journal metrics are shown when the journal and year match the registry;
+automatic citation lookup requires a DOI. A published submission is moved to
+the yearly file, with group keys derived from its existing group tags.
 
 When adding a group, use its `_index.md` as the only source for its key, label,
 logo, leaders, research lines and contact data. Navigation and scripts derive
@@ -255,7 +284,7 @@ If the monthly group and the under-10-year group are due on the same weekday,
 the monthly group is deferred to the next weekday run to spread the API work.
 The command is a dry run unless `--write` is supplied. Every run records its
 start, results/errors and exit status in
-`~/pobmelat/citation-update.log`; logs rotate daily and retain
+`~/LANA/Web/LOGs/citation-update.log`; logs rotate daily and retain
 30 days. Use `--log-file` to choose another path.
 
 For a one-DOI pilot that calls both APIs but does not write data:
@@ -286,6 +315,31 @@ Cron does not run while the Mac is asleep. On the next weekday run, the updater
 will catch up records whose source-specific check dates are overdue. The job
 updates the local sidecar only; review and publish those changes through the
 normal Git workflow.
+
+### Web of Science citations
+
+The updater supports the Web of Science Starter API with a plan that includes
+times cited. It checks exact DOI matches and reports missing or ambiguous
+results rather than treating them as zero. WoS counts are due after seven
+days; the default `--source both` continues to mean OpenAlex and Scopus.
+Preprints are excluded from WoS updates. A `wos_uid` in the metrics sidecar
+pins a manually verified record, and `citation_updates_excluded: true` on a
+publication excludes it from automatic citation updates.
+
+Store a key privately with `python3 scripts/store_wos_key.py`, or use the macOS
+Keychain service `kt-hugoblox-prototype-wos-api`. The key file is plaintext;
+protect it from backups, cloud synchronization, and unauthorized access.
+Never share or commit it.
+
+For a one-record test without writing:
+
+```bash
+python3 scripts/update_citation_metrics.py --source wos --force --limit 1 --wos-key-file "$HOME/LANA/Web/wos-api.key"
+```
+
+For Thursday-based refreshes with daily retries, use `--source wos
+--wos-thursday-schedule` in a daily cron job. Runs are locked to avoid
+overlapping writes. Errors are logged, and successful results are retained.
 
 ## Local preview and deploy
 

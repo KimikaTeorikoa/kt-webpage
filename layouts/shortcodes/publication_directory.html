@@ -305,15 +305,16 @@
               <em>{{ $publication.booktitle }}</em>
             {{ else if $publication.journal }}
               <em>{{ $publication.journal }}</em>
-            {{ end }}
-            <strong>{{ .year }}</strong>
-            {{ with .volume }}, {{ . }}{{ end }}
-            {{ with .issue }}({{ . }}){{ end }}
-            {{ with .pages }}, {{ . }}{{ end }}
-            {{ with .publisher }}, {{ . }}{{ end }}
-            {{ with .institution }}, {{ . }}{{ end }}
-            {{ with .report_number }}, {{ . }}{{ end }}
+            {{- end -}}
+            {{- with .year }}, <strong>{{ . }}</strong>{{ end }}
+            {{- with .volume }}, {{ . }}{{ end }}
+            {{- with .issue }}({{ . }}){{ end }}
+            {{- with .pages }}, {{ . }}{{ end }}
+            {{- with .publisher }}, {{ . }}{{ end }}
+            {{- with .institution }}, {{ . }}{{ end }}
+            {{- with .report_number }}, {{ . }}{{ end }}
             {{ if partial "publication-is-open-access.html" $publication }}<span class="publication-entry__open-access">Open access</span>{{ end }}
+            {{ partial "publication-repository-link.html" $publication }}
             </p>
             <div class="publication-entry__actions publication-entry__actions--inline">
               {{ with .doi }}

@@ -16,7 +16,7 @@
 }}
 {{ $sections := cond (eq $mode "former") $formerSections $activeSections }}
 {{ $dataOrderRoot := index hugo.Data "member_order" }}
-{{ $legacyFormerMembers := site.Data.former_members }}
+{{ $legacyFormerMembers := hugo.Data.former_members }}
 
 <section class="member-directory{{ if eq $mode "former" }} member-directory--former{{ end }}">
   {{ if $group }}

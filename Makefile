@@ -47,6 +47,7 @@ deploy: check-public-links
 	@test -n "$(SFTP_HOST)" || (echo "Set SFTP_HOST" && exit 1)
 	@test -n "$(REMOTE_PATH)" || (echo "Set REMOTE_PATH" && exit 1)
 	@echo "Incremental deploy to $(SFTP_USER)@$(SFTP_HOST):$(REMOTE_PATH) ..."
+	chmod -R u+rwX,go+rX public
 	lftp sftp://$(SFTP_USER)@$(SFTP_HOST) \
 		-e "set sftp:auto-confirm yes; set net:max-retries 2; mirror -R --only-newer --verbose public/ $(REMOTE_PATH); bye"
 
@@ -57,6 +58,7 @@ deploy-full: check-public-links
 	@test -n "$(SFTP_HOST)" || (echo "Set SFTP_HOST" && exit 1)
 	@test -n "$(REMOTE_PATH)" || (echo "Set REMOTE_PATH" && exit 1)
 	@echo "Full deploy to $(SFTP_USER)@$(SFTP_HOST):$(REMOTE_PATH) ..."
+	chmod -R u+rwX,go+rX public
 	lftp sftp://$(SFTP_USER)@$(SFTP_HOST) \
 		-e "set sftp:auto-confirm yes; set net:max-retries 2; mirror -R --delete --verbose public/ $(REMOTE_PATH); bye"
 

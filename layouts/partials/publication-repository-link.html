@@ -1,0 +1,16 @@
+{{- with .repository_url -}}
+  {{- $url := lower . -}}
+  {{- $name := "" -}}
+  {{- if or (findRE `^https?://([a-z0-9-]+\.)*arxiv\.org([/:?#]|$)` $url) (findRE `^https?://(dx\.)?doi\.org/10\.48550/arxiv\.` $url) -}}
+    {{- $name = "arXiv" -}}
+  {{- else if or (findRE `^https?://([a-z0-9-]+\.)*chemrxiv\.org([/:?#]|$)` $url) (findRE `^https?://(dx\.)?doi\.org/10\.26434/` $url) -}}
+    {{- $name = "ChemRxiv" -}}
+  {{- else if findRE `^https?://([a-z0-9-]+\.)*biorxiv\.org([/:?#]|$)` $url -}}
+    {{- $name = "bioRxiv" -}}
+  {{- else if findRE `^https?://([a-z0-9-]+\.)*medrxiv\.org([/:?#]|$)` $url -}}
+    {{- $name = "medRxiv" -}}
+  {{- else if findRE `^https?://(dx\.)?doi\.org/10\.1101/` $url -}}
+    {{- $name = "bioRxiv / medRxiv" -}}
+  {{- end -}}
+  <a class="publication-entry__repository" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ if $name }}Preprint in {{ $name }}{{ else }}Repository{{ end }}</a>
+{{- end -}}

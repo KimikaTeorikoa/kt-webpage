@@ -1,7 +1,7 @@
 {{ $defaultHeader := dict "menu" "general" "variant" "main" "accent" "primary" "brand_name" site.Title "brand_note" site.Params.site_tagline "brand_url" "/" }}
 {{ $header := .Params.header | default $defaultHeader }}
 {{ $menuKey := $header.menu | default "general" }}
-{{ $menu := index site.Data.navigation $menuKey }}
+{{ $menu := index hugo.Data.navigation $menuKey }}
 {{ $current := .RelPermalink }}
 {{ $brandName := $header.brand_name | default site.Title }}
 {{ $brandNameCompact := replaceRE " Group$" "" $brandName }}

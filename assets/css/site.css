@@ -4008,6 +4008,17 @@ a.matcat-topic-card:hover .matcat-topic-card__cta {
   white-space: nowrap;
 }
 
+.publication-entry__repository {
+  margin-left: 0.6rem;
+  color: #567091;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.publication-entry__repository:hover {
+  color: #2f6ce5;
+}
+
 .publication-entry__title {
   margin: 0;
   color: #2f6ce5;
