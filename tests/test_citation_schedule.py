@@ -10,6 +10,7 @@ from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
+import update_citation_metrics as updater
 from enrich_publication_links import author_matches
 from update_citation_metrics import (
     KEYCHAIN_COMMAND,
@@ -24,6 +25,86 @@ from update_citation_metrics import (
 
 
 class CitationScheduleTests(unittest.TestCase):
+    def test_next_check_summary_uses_source_dates_and_earliest_eligible_doi(self) -> None:
+        args = SimpleNamespace(limit=None, source="both", force=False, write=False,
+                               wos_thursday_schedule=False)
+        publications = [{"doi": "10.1000/a", "year": 2025},
+                        {"doi": "10.1000/b", "year": 2000},
+                        {"doi": "10.1000/excluded", "year": 2025,
+                         "citation_updates_excluded": True}]
+        links = {item["doi"]: {"openalex": "link", "scopus": "link"} for item in publications}
+        metrics = {
+            "10.1000/a": {"openalex": 1, "scopus": 1, "openalex_as_of": "2026-12-10",
+                          "scopus_as_of": "2026-12-12"},
+            "10.1000/b": {"openalex": 1, "scopus": 1, "as_of": "2026-12-01"},
+        }
+        with (
+            patch.object(updater, "date", wraps=date) as clock,
+            patch.object(updater, "load_publications", return_value=publications),
+            patch.object(updater, "load_links", return_value=links),
+            patch.object(updater, "load_citation_metrics", return_value=metrics),
+            self.assertLogs(updater.LOGGER, level="INFO") as logs,
+        ):
+            clock.today.return_value = date(2026, 12, 15)
+            self.assertEqual(updater.run_update(args), 0)
+        output = "\n".join(logs.output)
+        self.assertIn("openalex: next eligible check in 10 day(s) (2026-12-25)", output)
+        self.assertIn("scopus: next eligible check in 12 day(s) (2026-12-27)", output)
+
+    def test_next_check_summary_uses_saved_results_and_keeps_failures_due(self) -> None:
+        args = SimpleNamespace(limit=None, source="both", force=False, write=True,
+                               wos_thursday_schedule=False, scopus_key_file=None)
+        publications = [{"doi": "10.1000/a", "year": 2025}]
+        links = {"10.1000/a": {"openalex": "link", "scopus": "link"}}
+        metrics = {"10.1000/a": {"openalex": 1, "scopus": 1, "as_of": "2026-11-01"}}
+        with (
+            patch.object(updater, "date", wraps=date) as clock,
+            patch.object(updater, "load_publications", return_value=publications),
+            patch.object(updater, "load_links", return_value=links),
+            patch.object(updater, "load_citation_metrics", return_value=metrics),
+            patch.object(updater, "resolve_openalex_records", return_value=({"10.1000/a": {"citations": 2}}, [])),
+            patch.object(updater, "get_keychain_api_key", return_value="secret"),
+            patch.object(updater, "fetch_citation_count", side_effect=RuntimeError("unavailable")),
+            patch.object(updater, "save_metrics"),
+            self.assertLogs(updater.LOGGER, level="INFO") as logs,
+        ):
+            clock.today.return_value = date(2026, 12, 15)
+            self.assertEqual(updater.run_update(args), 1)
+        output = "\n".join(logs.output)
+        self.assertIn("openalex: next eligible check in 15 day(s) (2026-12-30)", output)
+        self.assertIn("scopus: next eligible check in 0 day(s) (already due)", output)
+
+    def test_next_check_respects_age_transition_at_new_year(self) -> None:
+        record = {"openalex": 1, "openalex_as_of": "2026-12-20"}
+        self.assertEqual(updater.next_source_check(record, "10.1000/a", "openalex", 2017,
+                                                   date(2026, 12, 30)), date(2027, 1, 10))
+
+    def test_dry_run_countdown_reflects_saved_not_simulated_updates(self) -> None:
+        args = SimpleNamespace(limit=None, source="openalex", force=False, write=False,
+                               wos_thursday_schedule=False)
+        with (
+            patch.object(updater, "load_publications", return_value=[{"doi": "10.1000/a", "year": 2025}]),
+            patch.object(updater, "load_links", return_value={"10.1000/a": {"openalex": "link"}}),
+            patch.object(updater, "load_citation_metrics", return_value={}),
+            patch.object(updater, "resolve_openalex_records", return_value=({"10.1000/a": {"citations": 2}}, [])),
+            self.assertLogs(updater.LOGGER, level="INFO") as logs,
+        ):
+            self.assertEqual(updater.run_update(args), 0)
+        output = "\n".join(logs.output)
+        self.assertIn("openalex: next eligible check in 0 day(s) (already due)", output)
+        self.assertIn("scopus: next eligible check unavailable (no linked publications)", output)
+
+    def test_invalid_date_is_reported_instead_of_guessing_next_check(self) -> None:
+        with self.assertLogs(updater.LOGGER, level="INFO") as logs:
+            updater.log_next_source_checks(
+                {"10.1000/a": 2025}, {"10.1000/a": {"openalex": "link"}},
+                {"10.1000/a": {"openalex": 1, "openalex_as_of": "invalid"}},
+                {}, set(), date(2026, 12, 15),
+            )
+        output = "\n".join(logs.output)
+        self.assertIn("invalid openalex check date", output)
+        self.assertIn("openalex: next eligible check unavailable (invalid check date)", output)
+
     def test_author_selection_matches_typographic_hyphen(self) -> None:
         self.assertTrue(author_matches(["Irene Casademont‐Reig"], "Irene Casademont-Reig"))
         self.assertFalse(author_matches(["Irene Casademont‐Reig"], "Irene Different-Reig"))

@@ -98,6 +98,22 @@ def last_checked(record: dict[str, Any], doi: str, source: str) -> date | None:
     return None
 
 
+def next_source_check(
+    record: dict[str, Any], doi: str, source: str, year: int, today: date,
+) -> date:
+    if record.get(source) is None:
+        return today
+    checked = last_checked(record, doi, source)
+    if checked is None:
+        return today
+    days = interval_days(year, today)
+    due = checked + timedelta(days=days) if days is not None else next_month(checked)
+    if due > today and due.year > today.year:
+        days = interval_days(year, date(today.year + 1, 1, 1))
+        due = checked + timedelta(days=days) if days is not None else next_month(checked)
+    return max(today, due)
+
+
 def is_due(
     record: dict[str, Any],
     doi: str,
@@ -117,9 +133,39 @@ def is_due(
             latest_thursday = today - timedelta(days=(today.weekday() - 3) % 7)
             return checked < latest_thursday
         return today >= checked + timedelta(days=7)
-    days = interval_days(year, today)
-    next_check = checked + timedelta(days=days) if days is not None else next_month(checked)
-    return today >= next_check
+    return next_source_check(record, doi, source, year, today) <= today
+
+
+def log_next_source_checks(
+    years: dict[str, int],
+    links: dict[str, Any],
+    metrics: dict[str, dict[str, Any]],
+    inline_metrics: dict[str, dict[str, Any]],
+    excluded_dois: set[str],
+    today: date,
+) -> None:
+    for source in SOURCES:
+        next_dates: list[date] = []
+        invalid = False
+        for doi, year in years.items():
+            if doi in excluded_dois or source not in links.get(doi, {}):
+                continue
+            combined = dict(inline_metrics.get(doi, {}))
+            combined.update(metrics.get(doi, {}))
+            try:
+                next_dates.append(next_source_check(combined, doi, source, year, today))
+            except ValueError as error:
+                LOGGER.warning("Cannot calculate next %s check: %s", source, error)
+                invalid = True
+        if invalid:
+            LOGGER.info("%s: next eligible check unavailable (invalid check date).", source)
+        elif not next_dates:
+            LOGGER.info("%s: next eligible check unavailable (no linked publications).", source)
+        else:
+            next_date = min(next_dates)
+            days = (next_date - today).days
+            label = "already due" if days == 0 else next_date.isoformat()
+            LOGGER.info("%s: next eligible check in %d day(s) (%s).", source, days, label)
 
 
 def defer_monthly_during_recent_run(
@@ -328,6 +374,7 @@ def run_update(args: argparse.Namespace) -> int:
     publications = load_publications()
     links = load_links()
     metrics = load_citation_metrics()
+    saved_metrics = {doi: entry.copy() for doi, entry in metrics.items()} if not args.write else metrics
     years, inline_metrics, errors = collect_publication_data(publications)
     excluded_dois = {
         normalize_doi(str(item["doi"]))
@@ -396,6 +443,9 @@ def run_update(args: argparse.Namespace) -> int:
     )
     if not any(due_by_source.values()):
         LOGGER.info("No citation counts are due.")
+        if "wos" in selected_sources:
+            LOGGER.info("WoS citation changes: 0 (no records checked).")
+        log_next_source_checks(years, links, saved_metrics, inline_metrics, excluded_dois, today)
         return 1 if errors else 0
 
     updates: dict[str, dict[str, Any]] = {}
@@ -492,6 +542,18 @@ def run_update(args: argparse.Namespace) -> int:
         LOGGER.info("Wrote %d citation counts.", sum(len(sources) for sources in updates.values()))
     elif updates:
         LOGGER.info("Dry run: no files changed; pass --write to save successful results.")
+
+    if "wos" in selected_sources:
+        changed_wos = [
+            (doi, wos_previous[doi], sources["wos"])
+            for doi, sources in updates.items()
+            if "wos" in sources and wos_previous[doi] != sources["wos"]
+        ]
+        LOGGER.info("WoS citation changes: %d (%d successful results).", len(changed_wos), len(wos_urls))
+        for doi, previous, count in changed_wos:
+            LOGGER.info("  %s: %r -> %s", doi, previous, count)
+
+    log_next_source_checks(years, links, saved_metrics, inline_metrics, excluded_dois, today)
 
     if errors:
         LOGGER.error(

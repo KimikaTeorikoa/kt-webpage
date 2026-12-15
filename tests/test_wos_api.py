@@ -114,6 +114,47 @@ class WosApiTests(unittest.TestCase):
             self.assertEqual(updater.run_update(args), 0)
         fetch.assert_called_once_with("10.1000/b", "secret")
 
+    def test_wos_change_summary_includes_only_changed_and_new_counts(self) -> None:
+        args = SimpleNamespace(limit=None, source="wos", force=True, write=True,
+                               wos_key_file=None, wos_thursday_schedule=False)
+        publications = [{"doi": f"10.1000/{name}", "year": 2025}
+                        for name in ("changed", "same", "new", "failed")]
+        metrics = {
+            "10.1000/changed": {"wos": 1},
+            "10.1000/same": {"wos": 2},
+        }
+        with (
+            patch.object(updater, "load_publications", return_value=publications),
+            patch.object(updater, "load_links", return_value={}),
+            patch.object(updater, "load_citation_metrics", return_value=metrics),
+            patch.object(updater, "get_keychain_api_key", return_value="secret"),
+            patch.object(updater, "save_metrics"),
+            patch.object(updater.time, "sleep"),
+            patch.object(updater, "fetch_wos_citations", side_effect=[
+                (3, "url"), (2, "url"), (0, "url"), RuntimeError("not found"),
+            ]),
+            self.assertLogs(updater.LOGGER, level="INFO") as logs,
+        ):
+            self.assertEqual(updater.run_update(args), 1)
+        summary = "\n".join(logs.output).split("WoS citation changes:")[1]
+        self.assertIn("10.1000/changed: 1 -> 3", summary)
+        self.assertIn("10.1000/new: None -> 0", summary)
+        self.assertNotIn("10.1000/same", summary)
+        self.assertNotIn("10.1000/failed", summary)
+        self.assertIn("2", summary.splitlines()[0])
+
+    def test_wos_summary_when_nothing_is_due(self) -> None:
+        args = SimpleNamespace(limit=None, source="wos", force=False, write=False,
+                               wos_key_file=None, wos_thursday_schedule=True)
+        with (
+            patch.object(updater, "load_publications", return_value=[]),
+            patch.object(updater, "load_links", return_value={}),
+            patch.object(updater, "load_citation_metrics", return_value={}),
+            self.assertLogs(updater.LOGGER, level="INFO") as logs,
+        ):
+            self.assertEqual(updater.run_update(args), 0)
+        self.assertIn("WoS citation changes: 0", "\n".join(logs.output))
+
     @patch("wos_api.urllib.request.urlopen")
     def test_explicit_uid_uses_document_lookup_and_checks_identifier(self, urlopen) -> None:
         record = json.loads(self.response(12).read())["hits"][0]

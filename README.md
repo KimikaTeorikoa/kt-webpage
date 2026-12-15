@@ -286,6 +286,11 @@ The command is a dry run unless `--write` is supplied. Every run records its
 start, results/errors and exit status in
 `~/LANA/Web/LOGs/citation-update.log`; logs rotate daily and retain
 30 days. Use `--log-file` to choose another path.
+Each run also logs the earliest eligible check for OpenAlex and Scopus, based
+on the saved per-publication dates. A value of zero means at least one linked
+publication is already due. These are eligibility dates, not guaranteed cron
+execution dates: weekends, sleep, errors and monthly deferral can delay updates.
+Dry-run results are not used in the countdown.
 
 For a one-DOI pilot that calls both APIs but does not write data:
 
@@ -364,6 +369,9 @@ scheduled run, including daily retries for records without a match. The daily
 cron check refreshes each successful record once per Thursday-to-Wednesday
 cycle. It requires the Mac to be awake at the scheduled time on at least one of those days;
 it does not publish or commit changes automatically.
+Each WoS run ends with a log summary of DOIs whose citation counts changed,
+including newly retrieved counts (`None` indicates no previous value).
+The summary covers successful results only; any errors are reported separately.
 
 ## Local preview and deploy
 
