@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="314" viewBox="0 0 620 314" role="img" aria-labelledby="name description">
+<title id="name">Hydrogen bond in OMP decarboxylase</title>
+<desc id="description">Schematic of the protonated carboxyl group of OMP donating a hydrogen bond to an aspartate carboxylate. Wavy lines indicate the rest of each molecule. The dashed line marks the hydrogen bond.</desc>
+<defs>
+ <linearGradient id="wash" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#f0f5fb"/><stop offset="1" stop-color="#eff9f7"/></linearGradient>
+ <path id="left" d="M-20 35C75 68 60-47 192 3S229 71 278 101S335 167 293 222S213 215 160 273S71 322-20 300Z"/>
+ <path id="right" d="M657 11C561 71 559-23 474 6S437 79 392 100S332 191 364 228S470 254 507 304S604 308 677 317Z"/>
+</defs>
+<rect width="620" height="314" rx="8" fill="url(#wash)"/>
+<g fill="none" stroke-width="1.25">
+ <g stroke="#c3d6e5" opacity=".70"><use href="#left"/><use href="#left" x="-14" y="-2"/><use href="#left" x="-28" y="-4"/><use href="#left" x="-42" y="-6"/></g>
+ <g stroke="#b8dfd8" opacity=".75"><use href="#right"/><use href="#right" x="14" y="2"/><use href="#right" x="28" y="4"/><use href="#right" x="42" y="6"/></g>
+</g>
+<g fill="none" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round">
+ <g stroke="#092e50"><path d="M62 164l76-44 66 38M132.5 122V65M143.5 122V65M242 168h31"/><path stroke-width="3.7" d="M50 145c-8 9 14 4 7 14s14 4 7 14 14 4 7 14"/></g>
+ <g stroke="#006d70"><path d="M558 164l-76-44-66 38M476.5 122V65M487.5 122V65"/><path stroke-width="3.7" d="M570 145c8 9-14 4-7 14s-14 4-7 14-14 4-7 14"/></g>
+ <path d="M335 168h42" stroke="#925028" stroke-dasharray=".1 14" stroke-width="6.3"/>
+</g>
+<circle cx="298" cy="168" r="32" fill="#ffead5"/><circle cx="298" cy="168" r="25" fill="#dc590e"/>
+<g font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="38" fill="#092e50" text-anchor="middle">
+ <text x="138" y="56">O</text><text x="222" y="181">O</text>
+ <text x="298" y="180" fill="white" font-size="33">H</text>
+ <g fill="#006d70"><text x="482" y="56">O</text><text x="398" y="181">O</text><text x="380" y="148" font-size="24">−</text></g>
+ <g font-size="22"><text x="145" y="250">Substrate</text><text x="475" y="250" fill="#006d70">Enzyme</text></g>
+ <g font-weight="normal" font-size="18"><text x="145" y="275">OMP</text><text x="475" y="275" fill="#006d70">Aspartate</text></g>
+</g>
+</svg>
