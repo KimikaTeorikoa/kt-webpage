@@ -1100,6 +1100,7 @@ items:
   - protkt
   tags:
   - Bio-KT
+  - Prot-KT
   authors:
   - Fabian Rabe von Pappenheim
   - Marie Wensien
@@ -1124,6 +1125,7 @@ items:
   - protkt
   tags:
   - Bio-KT
+  - Prot-KT
   authors:
   - Sören Rindfleisch
   - Matthias Krull
@@ -1153,6 +1155,7 @@ items:
   - protkt
   tags:
   - Bio-KT
+  - Prot-KT
   authors:
   - Lisa-Marie Funk
   - Gereon Poschmann

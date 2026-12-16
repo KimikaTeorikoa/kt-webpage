@@ -1026,6 +1026,7 @@ items:
   - protkt
   tags:
   - Bio-KT
+  - Prot-KT
   authors:
   - Marie Wensien
   - Fabian Rabe von Pappenheim
@@ -1055,6 +1056,7 @@ items:
   - protkt
   tags:
   - Bio-KT
+  - Prot-KT
   authors:
   - Jon Uranga
   - Lukas Hasecke

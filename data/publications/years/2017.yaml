@@ -594,6 +594,7 @@ items:
   - MolEles-KT
   - Bio-KT
   - POL-KT
+  - Prot-KT
   authors:
   - Jon Uranga
   - Jon M. Matxain
@@ -831,6 +832,7 @@ items:
   - protkt
   tags:
   - Bio-KT
+  - Prot-KT
   authors:
   - Francesco Manzoni
   - Jon Uranga

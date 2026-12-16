@@ -602,6 +602,7 @@ items:
   tags:
   - ISoM-KT
   - Bio-KT
+  - Prot-KT
   authors:
   - Oksana Azpitarte
   - Ane Zudaire
@@ -1054,6 +1055,7 @@ items:
   - protkt
   tags:
   - Bio-KT
+  - Prot-KT
   authors:
   - Jon Uranga
   - Fabian Rabe von Pappenheim
@@ -1074,6 +1076,7 @@ items:
   - protkt
   tags:
   - Bio-KT
+  - Prot-KT
   authors:
   - Jin Ye
   - Sophia Bazzi
@@ -1096,6 +1099,7 @@ items:
   - protkt
   tags:
   - Bio-KT
+  - Prot-KT
   authors:
   - Ilze Lāce
   - Sophia Bazzi
@@ -1119,6 +1123,7 @@ items:
   - protkt
   tags:
   - Bio-KT
+  - Prot-KT
   authors:
   - Jon Uranga
   - Ricardo A. Mata
