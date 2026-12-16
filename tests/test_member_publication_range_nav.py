@@ -71,5 +71,82 @@ class MemberPublicationRangeNavTests(unittest.TestCase):
         self.assertEqual(parser.links["single"], [])
 
 
+@unittest.skipUnless(shutil.which("node"), "Node.js is required to test the filters")
+class MemberPublicationFilterTests(unittest.TestCase):
+    def test_filter_and_citation_sorting(self):
+        root = Path(__file__).resolve().parents[1]
+        template = (root / "layouts" / "partials" / "member-publications-block.html").read_text()
+        script = template.split("<script>", 1)[1].split("</script>", 1)[0]
+        harness = r"""
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+function control(value) {
+  return {value, addEventListener(event, callback) { this.change = callback; }};
+}
+function item(name, year, quartile, counts, originalNumber) {
+  return {
+    name, dataset: {year}, hidden: false,
+    number: {textContent: originalNumber},
+    querySelector(selector) {
+      if (selector === '.publication-entry__number') return this.number;
+      if (selector === '[data-publication-best-quartile]') {
+        return quartile ? {dataset: {publicationBestQuartile: quartile}} : null;
+      }
+      const source = selector.match(/^\[data-citation-source="(.*)"\]$/)?.[1];
+      return Object.hasOwn(counts, source) ? {dataset: {citationCount: counts[source]}} : null;
+    }
+  };
+}
+const original = [
+  item('submitted', '2026', '', {}, '4.'),
+  item('a', '2025', 'Q1', {openalex: 0, scopus: 8, wos: 2}, '3.'),
+  item('b', '2025', 'Q2', {openalex: 7, scopus: 0, wos: 9}, '2.'),
+  item('c', '2024', 'Q1', {openalex: 2, wos: 2}, '1.')
+];
+let ordered = [...original];
+const list = {
+  querySelectorAll: () => ordered,
+  appendChild(entry) { ordered = ordered.filter(item => item !== entry); ordered.push(entry); }
+};
+const year = control('all'), quartile = control('all'), sort = control('default');
+const empty = {hidden: true};
+const selectors = {
+  '[data-member-publication-list]': list, '[data-member-year-filter]': year,
+  '[data-member-quartile-filter]': quartile, '[data-member-sort]': sort,
+  '[data-member-publications-empty]': empty
+};
+const root = {
+  matches: () => true, querySelector: selector => selectors[selector],
+  querySelectorAll: () => [], addEventListener: () => {}
+};
+vm.runInNewContext(require('node:fs').readFileSync(0, 'utf8'), {
+  document: {currentScript: {previousElementSibling: root}}
+});
+const names = () => ordered.map(entry => entry.name).join(',');
+for (const [source, expected] of [
+  ['openalex', 'b,c,a,submitted'], ['scopus', 'a,b,submitted,c'],
+  ['wos', 'b,a,c,submitted']
+]) {
+  sort.value = source; sort.change();
+  assert.equal(names(), expected);
+  assert.deepEqual(ordered.map(entry => entry.number.textContent), ['1.', '2.', '3.', '4.']);
+}
+sort.value = 'default'; sort.change();
+assert.equal(names(), 'submitted,a,b,c');
+assert.deepEqual(ordered.map(entry => entry.number.textContent), ['4.', '3.', '2.', '1.']);
+year.value = '2025'; quartile.value = 'Q1'; year.change();
+assert.deepEqual(ordered.filter(entry => !entry.hidden).map(entry => entry.name), ['a']);
+assert.equal(ordered.find(entry => entry.name === 'a').number.textContent, '1.');
+quartile.value = 'Q4'; quartile.change();
+assert.equal(empty.hidden, false);
+year.value = 'all'; quartile.value = 'all'; quartile.change();
+assert.equal(empty.hidden, true);
+assert.equal(ordered.filter(entry => !entry.hidden).length, 4);
+assert.deepEqual(ordered.map(entry => entry.number.textContent), ['4.', '3.', '2.', '1.']);
+"""
+        result = subprocess.run(["node", "-e", harness], input=script, text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -259,6 +259,13 @@ It asks for the group and line (or all lines). Command-line options remain avail
 
 When you later add the published article with `scripts/add_publication.py`, the script checks for submitted entries with the same normalized title. It shows the submitted and published authors and asks before removing each possible match; the default is to keep the submitted entry for manual review.
 
+In TX1 profiles, **All Publications** provides year and best-quartile filters
+and descending citation sorting by OpenAlex, Scopus, or Web of Science.
+Publications without a count for the selected source appear after those with
+counts, including zero. Submitted works use their submission year and have no
+quartile or citation count in this view. Filtered or sorted results are numbered
+from one; restoring the default view restores the original numbering.
+
 ## Testing Scopus API access
 
 To check whether Scopus Search API access is available from the current network:

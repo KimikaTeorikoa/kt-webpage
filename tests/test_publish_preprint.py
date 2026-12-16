@@ -186,6 +186,10 @@ class PublicationRenderingTests(unittest.TestCase):
             (root / "layouts" / "shortcodes" / "member.html").write_text(
                 '{{ partial "member-publications-block.html" (dict "member" .Page) }}'
             )
+            (root / "layouts" / "shortcodes" / "member_filtered.html").write_text(
+                '{{ partial "member-publications-block.html" (dict "member" .Page '
+                '"section_id" "all-publications" "filters" true) }}'
+            )
             (root / "layouts" / "_default").mkdir()
             (root / "layouts" / "_default" / "single.html").write_text("{{ .Content }}")
             (root / "hugo.toml").write_text('baseURL = "https://example.org/"\n')
@@ -193,8 +197,8 @@ class PublicationRenderingTests(unittest.TestCase):
             content.mkdir()
             for name, shortcode in (("directory", "publication_directory"),
                                     ("research", 'research_line_publications tag="NOFT-KT"'),
-                                    ("member", "member")):
-                metadata = "title: Other Name\nid: member" if name == "member" else "title: A. Author"
+                                    ("member", "member"), ("member_filtered", "member_filtered")):
+                metadata = "title: Other Name\nid: member" if name.startswith("member") else "title: A. Author"
                 (content / f"{name}.md").write_text(f'---\n{metadata}\n---\n{{{{< {shortcode} >}}}}\n')
             years = root / "data" / "publications" / "years"
             years.mkdir(parents=True)
@@ -203,7 +207,7 @@ class PublicationRenderingTests(unittest.TestCase):
                 "authors": ["A. Author"], "groups": ["noft"], "tags": ["NOFT-KT"],
                 "journal": "Journal Example", "url": "https://journal.example/article",
                 "repository_url": "https://arxiv.org/abs/1234", "volume": "12",
-                "issue": "3", "pages": "100-105", "citation_metrics": {"openalex": 4},
+                "issue": "3", "pages": "100-105", "citation_metrics": {"openalex": 4, "scopus": 0},
                 "profile_ids": ["member"], "open_access": True,
             }
             (years / "2026.yaml").write_text(publish_preprint.dump({"items": [entry]}))
@@ -218,6 +222,12 @@ class PublicationRenderingTests(unittest.TestCase):
             }}))
             result = subprocess.run(["hugo", "--source", str(root)], capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
+            filtered = (root / "public" / "member_filtered" / "index.html").read_text()
+            self.assertIn('data-member-publication data-year="2026"', filtered)
+            self.assertIn('data-publication-best-quartile="Q1"', filtered)
+            self.assertIn('data-citation-source="scopus" data-citation-count="0"', filtered)
+            self.assertIn('value="wos">Citations: Web of Science', filtered)
+            self.assertNotIn('id="all-publications-year"', (root / "public" / "member" / "index.html").read_text())
             for name in ("directory", "research", "member"):
                 html = (root / "public" / name / "index.html").read_text()
                 with self.subTest(view=name):

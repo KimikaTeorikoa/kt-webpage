@@ -5,6 +5,7 @@
 {{ $maximumYear := .maximum_year | default 0 }}
 {{ $publicationType := .type | default "" }}
 {{ $limit := .limit | default 0 }}
+{{ $filters := .filters | default false }}
 {{ $includeSubmitted := true }}
 {{ if isset . "include_submitted" }}
   {{ $includeSubmitted = .include_submitted }}
@@ -72,11 +73,49 @@
     <h2>{{ $sectionTitle }}</h2>
   </div>
 
+  {{ if and $filters (or $displayMatches $sortedSubmissions) }}
+    {{ $years := slice }}
+    {{ range $displayMatches }}
+      {{ with .year }}{{ $years = $years | append (printf "%v" .) }}{{ end }}
+    {{ end }}
+    {{ if $includeSubmitted }}
+      {{ range $sortedSubmissions }}
+        {{ with .date }}{{ $years = $years | append (substr (printf "%v" .) 0 4) }}{{ end }}
+      {{ end }}
+    {{ end }}
+    <div class="publication-filters" aria-label="Filter publications">
+      <div class="publication-filter">
+        <label class="publication-toolbar__label" for="{{ $sectionID }}-year">Year</label>
+        <select id="{{ $sectionID }}-year" class="publication-filter__select" data-member-year-filter>
+          <option value="all">All years</option>
+          {{ range collections.Reverse (sort (uniq $years)) }}<option value="{{ . }}">{{ . }}</option>{{ end }}
+        </select>
+      </div>
+      <div class="publication-filter">
+        <label class="publication-toolbar__label" for="{{ $sectionID }}-quartile">Quartile</label>
+        <select id="{{ $sectionID }}-quartile" class="publication-filter__select" data-member-quartile-filter>
+          <option value="all">All quartiles</option>
+          {{ range slice "Q1" "Q2" "Q3" "Q4" }}<option value="{{ . }}">{{ . }}</option>{{ end }}
+        </select>
+      </div>
+      <div class="publication-filter">
+        <label class="publication-toolbar__label" for="{{ $sectionID }}-sort">Sort by</label>
+        <select id="{{ $sectionID }}-sort" class="publication-filter__select" data-member-sort>
+          <option value="default">Default order</option>
+          <option value="openalex">Citations: OpenAlex</option>
+          <option value="scopus">Citations: Scopus</option>
+          <option value="wos">Citations: Web of Science</option>
+        </select>
+      </div>
+    </div>
+    <ol class="publication-list" data-member-publication-list>
+  {{ end }}
+
   {{ if and $includeSubmitted (gt (len $sortedSubmissions) 0) }}
-    <ol class="publication-list publication-list--submitted">
+    {{ if not $filters }}<ol class="publication-list publication-list--submitted">{{ end }}
       {{ range $index, $submission := collections.Reverse $sortedSubmissions }}
         {{ $number := sub (add (len $allSortedMatches) (len $sortedSubmissions)) $index }}
-        <li class="publication-entry publication-entry--submitted">
+        <li class="publication-entry publication-entry--submitted"{{ if $filters }} data-member-publication data-year="{{ with $submission.date }}{{ substr (printf "%v" .) 0 4 }}{{ end }}"{{ end }}>
           <span class="publication-entry__number">{{ $number }}.</span>
           <p class="publication-entry__authors">{{ partial "publication-authors.html" $submission }}</p>
           <h4 class="publication-entry__title{{ if partial "publication-is-preprint.html" $submission }} publication-entry__title--preprint{{ end }}">
@@ -87,11 +126,11 @@
           {{ partial "submitted-publication-citation.html" $submission }}
         </li>
       {{ end }}
-    </ol>
+    {{ if not $filters }}</ol>{{ end }}
   {{ end }}
 
   {{ if gt (len $displayMatches) 0 }}
-    <ol class="publication-list">
+    {{ if not $filters }}<ol class="publication-list">{{ end }}
       {{ range $index, $publication := $displayMatches }}
         {{ $publicationKey := $publication.id | default (printf "%s|%v|%s" $publication.title ($publication.year | default 0) ($publication.journal | default "")) }}
         {{ $number := index $publicationNumbers $publicationKey }}
@@ -148,7 +187,7 @@
         {{ $bibtexLines = $bibtexLines | append "}" }}
         {{ $bibtex := delimit $bibtexLines "\n" }}
 
-        <li class="publication-entry">
+        <li class="publication-entry"{{ if $filters }} data-member-publication data-year="{{ $publication.year | default "" }}"{{ end }}>
           <span class="publication-entry__number">{{ $number }}.</span>
 
           {{ with $publication.authors }}
@@ -218,9 +257,13 @@
           {{ end }}
         </li>
       {{ end }}
-    </ol>
-  {{ else }}
+    {{ if not $filters }}</ol>{{ end }}
+  {{ else if not (and $filters $includeSubmitted $sortedSubmissions) }}
     <p class="member-directory__empty">No publications linked yet.</p>
+  {{ end }}
+  {{ if and $filters (or $displayMatches $sortedSubmissions) }}
+    </ol>
+    <p class="member-directory__empty" data-member-publications-empty hidden>No publications match the selected filters.</p>
   {{ end }}
 </section>
 
@@ -230,6 +273,48 @@
     if (!root || !root.matches('.member-publications')) return;
 
     const detailsBlocks = Array.from(root.querySelectorAll('.publication-bibtex-details'));
+    const list = root.querySelector('[data-member-publication-list]');
+    if (list) {
+      const items = Array.from(list.querySelectorAll('[data-member-publication]'));
+      const year = root.querySelector('[data-member-year-filter]');
+      const quartile = root.querySelector('[data-member-quartile-filter]');
+      const sort = root.querySelector('[data-member-sort]');
+      const empty = root.querySelector('[data-member-publications-empty]');
+      const originalNumbers = new Map(items.map((item) => {
+        const number = item.querySelector('.publication-entry__number');
+        return [item, number?.textContent];
+      }));
+      const applyFilters = () => {
+        let visible = 0;
+        const ordered = items.map((item, index) => {
+          const metric = item.querySelector(`[data-citation-source="${sort.value}"]`);
+          const count = metric ? Number(metric.dataset.citationCount) : null;
+          const best = item.querySelector('[data-publication-best-quartile]')?.dataset.publicationBestQuartile || '';
+          item.hidden = (year.value !== 'all' && item.dataset.year !== year.value)
+            || (quartile.value !== 'all' && best !== quartile.value);
+          if (!item.hidden) visible++;
+          return { item, index, count };
+        });
+        if (sort.value !== 'default') {
+          ordered.sort((a, b) => {
+            if (a.count === null) return b.count === null ? a.index - b.index : 1;
+            if (b.count === null) return -1;
+            return b.count - a.count || a.index - b.index;
+          });
+        }
+        let number = 0;
+        const filtered = year.value !== 'all' || quartile.value !== 'all' || sort.value !== 'default';
+        ordered.forEach(({ item }) => {
+          list.appendChild(item);
+          const label = item.querySelector('.publication-entry__number');
+          if (label && !item.hidden) {
+            label.textContent = filtered ? `${++number}.` : originalNumbers.get(item);
+          }
+        });
+        empty.hidden = visible > 0;
+      };
+      [year, quartile, sort].forEach((control) => control.addEventListener('change', applyFilters));
+    }
 
     detailsBlocks.forEach((details) => {
       details.addEventListener('toggle', () => {

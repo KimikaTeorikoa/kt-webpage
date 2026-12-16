@@ -20,7 +20,7 @@
   <p class="publication-entry__metrics">
     <strong class="publication-entry__metrics-label">Times cited</strong>
     {{ if isset $metrics "openalex" }}
-      <span class="publication-entry__metrics-source"><img class="publication-entry__metrics-icon publication-entry__metrics-icon--openalex" src="{{ "icons/openalex-lockup.png" | relURL }}" alt="OpenAlex" title="OpenAlex">
+      <span class="publication-entry__metrics-source" data-citation-source="openalex" data-citation-count="{{ index $metrics "openalex" }}"><img class="publication-entry__metrics-icon publication-entry__metrics-icon--openalex" src="{{ "icons/openalex-lockup.png" | relURL }}" alt="OpenAlex" title="OpenAlex">
         {{ with index $links "openalex" }}
           <strong><a href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="OpenAlex: {{ index $metrics "openalex" }} citations">{{ index $metrics "openalex" }}</a></strong>
         {{ else }}
@@ -30,7 +30,7 @@
       {{ with $openalexAsOf }}<span class="publication-entry__metrics-date">as of {{ . }}</span>{{ end }}
     {{ end }}
     {{ if isset $metrics "scopus" }}
-      <span class="publication-entry__metrics-source"><img class="publication-entry__metrics-icon" src="{{ "icons/scopus.webp" | relURL }}" alt="Scopus" title="Scopus">
+      <span class="publication-entry__metrics-source" data-citation-source="scopus" data-citation-count="{{ index $metrics "scopus" }}"><img class="publication-entry__metrics-icon" src="{{ "icons/scopus.webp" | relURL }}" alt="Scopus" title="Scopus">
         {{ with index $links "scopus" }}
           <strong><a href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="Scopus: {{ index $metrics "scopus" }} citations">{{ index $metrics "scopus" }}</a></strong>
         {{ else }}
@@ -40,7 +40,7 @@
       {{ with $scopusAsOf }}<span class="publication-entry__metrics-date">as of {{ . }}</span>{{ end }}
     {{ end }}
     {{ if isset $metrics "wos" }}
-      <span class="publication-entry__metrics-source"><img class="publication-entry__metrics-icon" src="{{ "icons/wos.png" | relURL }}" alt="Web of Science" title="Web of Science">
+      <span class="publication-entry__metrics-source" data-citation-source="wos" data-citation-count="{{ index $metrics "wos" }}"><img class="publication-entry__metrics-icon" src="{{ "icons/wos.png" | relURL }}" alt="Web of Science" title="Web of Science">
         {{ with index $metrics "wos_url" }}
           <strong><a href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="Web of Science: {{ index $metrics "wos" }} citations">{{ index $metrics "wos" }}</a></strong>
         {{ else }}
