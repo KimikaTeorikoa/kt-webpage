@@ -386,6 +386,11 @@ def run_update(args: argparse.Namespace) -> int:
         for item in publications
         if item.get("doi") and is_wos_preprint(item)
     }
+    wos_excluded = {
+        normalize_doi(str(item["doi"]))
+        for item in publications
+        if item.get("doi") and item.get("wos_updates_excluded") is True
+    }
     for error in errors:
         LOGGER.error(error)
 
@@ -398,7 +403,7 @@ def run_update(args: argparse.Namespace) -> int:
         combined_metrics = dict(inline_metrics.get(doi, {}))
         combined_metrics.update(metrics.get(doi, {}))
         for source in selected_sources:
-            if source == "wos" and doi in wos_preprints:
+            if source == "wos" and (doi in wos_preprints or doi in wos_excluded):
                 continue
             if source != "wos" and source not in linked_sources:
                 continue

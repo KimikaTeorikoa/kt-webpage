@@ -1035,7 +1035,9 @@ items:
   chapter: '22'
   pages: 261-278
   publisher: Springer
-  doi: 10.1007/978-3-319-72374-7
+  doi: 10.1007/978-3-319-72374-7_22
+  # WoS returned no exact DOI match; remove this flag to retry.
+  wos_updates_excluded: true
 - id: piris-2018-electron-pairing-approach-noft
   type: inbook
   title: The electron pairing approach in Natural Orbital Functional Theory
