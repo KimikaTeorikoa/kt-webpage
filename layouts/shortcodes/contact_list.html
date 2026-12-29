@@ -1,7 +1,12 @@
 {{ $contact := .Page.Params.contact }}
+{{ if not $contact }}
+  {{ range .Page.Translations }}
+    {{ if eq .Lang "en" }}{{ $contact = .Params.contact }}{{ end }}
+  {{ end }}
+{{ end }}
 {{ $people := $contact.people | default (slice) }}
 {{ if gt (len $people) 0 }}
-<div class="contact-list" aria-label="Group contacts">
+<div class="contact-list" aria-label="{{ i18n "groupContacts" }}">
   {{ range $people }}
     {{ $personName := .name }}
     <article class="contact-card">

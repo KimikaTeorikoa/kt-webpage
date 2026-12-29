@@ -83,28 +83,28 @@
         {{ with .date }}{{ $years = $years | append (substr (printf "%v" .) 0 4) }}{{ end }}
       {{ end }}
     {{ end }}
-    <div class="publication-filters" aria-label="Filter publications">
+    <div class="publication-filters" aria-label="{{ i18n "filterPublications" }}">
       <div class="publication-filter">
-        <label class="publication-toolbar__label" for="{{ $sectionID }}-year">Year</label>
+        <label class="publication-toolbar__label" for="{{ $sectionID }}-year">{{ i18n "year" }}</label>
         <select id="{{ $sectionID }}-year" class="publication-filter__select" data-member-year-filter>
-          <option value="all">All years</option>
+          <option value="all">{{ i18n "allYears" }}</option>
           {{ range collections.Reverse (sort (uniq $years)) }}<option value="{{ . }}">{{ . }}</option>{{ end }}
         </select>
       </div>
       <div class="publication-filter">
-        <label class="publication-toolbar__label" for="{{ $sectionID }}-quartile">Quartile</label>
+        <label class="publication-toolbar__label" for="{{ $sectionID }}-quartile">{{ i18n "quartile" }}</label>
         <select id="{{ $sectionID }}-quartile" class="publication-filter__select" data-member-quartile-filter>
-          <option value="all">All quartiles</option>
+          <option value="all">{{ i18n "allQuartiles" }}</option>
           {{ range slice "Q1" "Q2" "Q3" "Q4" }}<option value="{{ . }}">{{ . }}</option>{{ end }}
         </select>
       </div>
       <div class="publication-filter">
-        <label class="publication-toolbar__label" for="{{ $sectionID }}-sort">Sort by</label>
+        <label class="publication-toolbar__label" for="{{ $sectionID }}-sort">{{ i18n "sortBy" }}</label>
         <select id="{{ $sectionID }}-sort" class="publication-filter__select" data-member-sort>
-          <option value="default">Default order</option>
-          <option value="openalex">Citations: OpenAlex</option>
-          <option value="scopus">Citations: Scopus</option>
-          <option value="wos">Citations: Web of Science</option>
+          <option value="default">{{ i18n "defaultOrder" }}</option>
+          <option value="openalex">{{ i18n "citationsLabel" }}: OpenAlex</option>
+          <option value="scopus">{{ i18n "citationsLabel" }}: Scopus</option>
+          <option value="wos">{{ i18n "citationsLabel" }}: Web of Science</option>
         </select>
       </div>
     </div>
@@ -218,25 +218,25 @@
               {{- with $publication.publisher }}, {{ . }}{{ end }}
               {{- with $publication.institution }}, {{ . }}{{ end }}
               {{- with $publication.report_number }}, {{ . }}{{ end }}
-              {{ if partial "publication-is-open-access.html" $publication }}<span class="publication-entry__open-access">Open access</span>{{ end }}
+              {{ if partial "publication-is-open-access.html" $publication }}<span class="publication-entry__open-access">{{ i18n "openAccess" }}</span>{{ end }}
               {{ partial "publication-repository-link.html" $publication }}
             </p>
             <div class="publication-entry__actions publication-entry__actions--inline">
               {{ with $publication.doi }}
-                <a class="publication-entry__action publication-entry__action--doi" href="https://doi.org/{{ . }}" target="_blank" rel="noopener" aria-label="Open DOI" title="Open DOI">
+                <a class="publication-entry__action publication-entry__action--doi" href="https://doi.org/{{ . }}" target="_blank" rel="noopener" aria-label="{{ i18n "openDoi" }}" title="{{ i18n "openDoi" }}">
                   <span class="publication-entry__action-text">DOI</span>
                 </a>
               {{ end }}
               <details class="publication-bibtex-details">
-                <summary class="publication-entry__action publication-entry__action--bib" aria-label="Open BibTeX" title="Open BibTeX">
+                <summary class="publication-entry__action publication-entry__action--bib" aria-label="{{ i18n "openBibtex" }}" title="{{ i18n "openBibtex" }}">
                   <span class="publication-entry__action-text">BibTeX</span>
                 </summary>
                 <div class="publication-bibtex">
                   <div class="publication-bibtex__header">
                     <span class="publication-bibtex__label">BibTeX</span>
                     <div class="publication-bibtex__controls">
-                      <button class="publication-bibtex__copy" type="button" data-bibtex-copy aria-label="Copy BibTeX" title="Copy BibTeX">Copy</button>
-                      <button class="publication-bibtex__close" type="button" data-bibtex-close aria-label="Close BibTeX" title="Close BibTeX">Close</button>
+                      <button class="publication-bibtex__copy" type="button" data-bibtex-copy data-copied-label="{{ i18n "copied" }}" aria-label="{{ i18n "copyBibtex" }}" title="{{ i18n "copyBibtex" }}">{{ i18n "copy" }}</button>
+                      <button class="publication-bibtex__close" type="button" data-bibtex-close aria-label="{{ i18n "closeBibtex" }}" title="{{ i18n "closeBibtex" }}">{{ i18n "close" }}</button>
                     </div>
                   </div>
                   <pre class="publication-bibtex__code" data-bibtex-code>{{ $bibtex }}</pre>
@@ -259,11 +259,11 @@
       {{ end }}
     {{ if not $filters }}</ol>{{ end }}
   {{ else if not (and $filters $includeSubmitted $sortedSubmissions) }}
-    <p class="member-directory__empty">No publications linked yet.</p>
+    <p class="member-directory__empty">{{ i18n "noLinkedPublications" }}</p>
   {{ end }}
   {{ if and $filters (or $displayMatches $sortedSubmissions) }}
     </ol>
-    <p class="member-directory__empty" data-member-publications-empty hidden>No publications match the selected filters.</p>
+    <p class="member-directory__empty" data-member-publications-empty hidden>{{ i18n "noMatchingPublications" }}</p>
   {{ end }}
 </section>
 
@@ -343,16 +343,17 @@
         const code = details?.querySelector('[data-bibtex-code]');
         const bibtex = code?.textContent?.trim();
         if (!bibtex) return;
+        const originalLabel = copyButton.textContent;
         try {
           await navigator.clipboard.writeText(bibtex);
-          copyButton.textContent = 'Copied';
+          copyButton.textContent = copyButton.dataset.copiedLabel;
           window.setTimeout(() => {
-            copyButton.textContent = 'Copy';
+            copyButton.textContent = originalLabel;
           }, 1400);
         } catch (_) {
           copyButton.textContent = 'Error';
           window.setTimeout(() => {
-            copyButton.textContent = 'Copy';
+            copyButton.textContent = originalLabel;
           }, 1400);
         }
       }

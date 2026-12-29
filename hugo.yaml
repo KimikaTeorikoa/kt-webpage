@@ -1,5 +1,13 @@
 baseURL: "https://www.ehu.eus/chemistry/theory/"
 locale: "en"
+defaultContentLanguage: en
+languages:
+  en:
+    label: Eng
+    weight: 1
+  eu:
+    label: Eu
+    weight: 2
 title: "Kimika Teorikoa"
 enableRobotsTXT: true
 

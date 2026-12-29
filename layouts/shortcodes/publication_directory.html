@@ -11,7 +11,7 @@
 {{ $tagSet := slice }}
 {{ $years := slice }}
 {{ $members := slice }}
-{{ range site.RegularPages }}
+{{ range (index hugo.Sites 0).RegularPages }}
   {{ if and .Params.member_type (or (not $group) (in .Params.groups $group)) }}
     {{ $members = $members | append . }}
   {{ end }}
@@ -33,7 +33,7 @@
 {{ end }}
 {{ $memberIDs := slice }}
 {{ $groupLabels := dict }}
-{{ range where site.Pages "Params.research_group_card" "ne" nil }}
+{{ range where (index hugo.Sites 0).Pages "Params.research_group_card" "ne" nil }}
   {{ $groupPage := . }}
   {{ with $groupPage.Params.research_group_card }}
     {{ $key := .key | default $groupPage.Section }}
@@ -125,18 +125,18 @@
 
 <section class="publication-directory" data-publication-directory>
   {{ if or (gt (len $years) 0) (gt (len $memberIDs) 0) (gt (len $tagSet) 0) }}
-    <div class="publication-filters" aria-label="Filter publications">
+    <div class="publication-filters" aria-label="{{ i18n "filterPublications" }}">
       {{ if gt (len $matches) 0 }}
         <div class="publication-filter">
-          <label class="publication-toolbar__label" for="publication-search-input">Search</label>
-          <input id="publication-search-input" class="publication-filter__input" type="search" data-publication-search-filter placeholder="Title, author or journal">
+          <label class="publication-toolbar__label" for="publication-search-input">{{ i18n "search" }}</label>
+          <input id="publication-search-input" class="publication-filter__input" type="search" data-publication-search-filter placeholder="{{ i18n "searchPlaceholder" }}">
         </div>
       {{ end }}
       {{ if gt (len $years) 0 }}
         <div class="publication-filter">
-          <label class="publication-toolbar__label" for="publication-year-select">Year</label>
+          <label class="publication-toolbar__label" for="publication-year-select">{{ i18n "year" }}</label>
           <select id="publication-year-select" class="publication-filter__select" data-publication-year-filter>
-            <option value="all">All years</option>
+            <option value="all">{{ i18n "allYears" }}</option>
             {{ range (collections.Reverse (uniq (sort $years))) }}
               <option value="{{ . }}">{{ . }}</option>
             {{ end }}
@@ -145,9 +145,9 @@
       {{ end }}
       {{ if gt (len $memberIDs) 0 }}
         <div class="publication-filter">
-          <label class="publication-toolbar__label" for="publication-member-select">Group member</label>
+          <label class="publication-toolbar__label" for="publication-member-select">{{ i18n "groupMember" }}</label>
           <select id="publication-member-select" class="publication-filter__select" data-publication-member-filter>
-            <option value="all">All members</option>
+            <option value="all">{{ i18n "allMembers" }}</option>
             {{ range sort $members "Title" }}
               {{ $memberID := .Params.id | default .File.ContentBaseName }}
               {{ if in $memberIDs $memberID }}
@@ -159,9 +159,9 @@
       {{ end }}
       {{ if gt (len $tagSet) 0 }}
         <div class="publication-filter">
-          <label class="publication-toolbar__label" for="publication-tag-select">Tag</label>
+          <label class="publication-toolbar__label" for="publication-tag-select">{{ i18n "tag" }}</label>
           <select id="publication-tag-select" class="publication-filter__select" data-publication-tag-filter>
-            <option value="all">All tags</option>
+            <option value="all">{{ i18n "allTags" }}</option>
             {{ range sort $tagSet }}
               <option value="{{ . | urlize }}">{{ . }}</option>
             {{ end }}
@@ -170,9 +170,9 @@
       {{ end }}
       {{ if gt (len $matches) 0 }}
         <div class="publication-filter">
-          <label class="publication-toolbar__label" for="publication-quartile-select">Quartile</label>
+          <label class="publication-toolbar__label" for="publication-quartile-select">{{ i18n "quartile" }}</label>
           <select id="publication-quartile-select" class="publication-filter__select" data-publication-quartile-filter>
-            <option value="all">All quartiles</option>
+            <option value="all">{{ i18n "allQuartiles" }}</option>
             <option value="Q1">Q1</option>
             <option value="Q2">Q2</option>
             <option value="Q3">Q3</option>
@@ -313,20 +313,20 @@
             {{- with .publisher }}, {{ . }}{{ end }}
             {{- with .institution }}, {{ . }}{{ end }}
             {{- with .report_number }}, {{ . }}{{ end }}
-            {{ if partial "publication-is-open-access.html" $publication }}<span class="publication-entry__open-access">Open access</span>{{ end }}
+            {{ if partial "publication-is-open-access.html" $publication }}<span class="publication-entry__open-access">{{ i18n "openAccess" }}</span>{{ end }}
             {{ partial "publication-repository-link.html" $publication }}
             </p>
             <div class="publication-entry__actions publication-entry__actions--inline">
               {{ with .doi }}
-                <a class="publication-entry__action publication-entry__action--doi" href="https://doi.org/{{ . }}" target="_blank" rel="noopener" aria-label="Open DOI" title="Open DOI">
+                <a class="publication-entry__action publication-entry__action--doi" href="https://doi.org/{{ . }}" target="_blank" rel="noopener" aria-label="{{ i18n "openDoi" }}" title="{{ i18n "openDoi" }}">
                   <span class="publication-entry__action-text">DOI</span>
                 </a>
               {{ end }}
               <details class="publication-bibtex-details">
                 <summary
                   class="publication-entry__action publication-entry__action--bib"
-                  aria-label="Open BibTeX"
-                  title="Open BibTeX"
+                  aria-label="{{ i18n "openBibtex" }}"
+                  title="{{ i18n "openBibtex" }}"
                 >
                   <span class="publication-entry__action-text">BibTeX</span>
                 </summary>
@@ -338,16 +338,17 @@
                         class="publication-bibtex__copy"
                         type="button"
                         data-bibtex-copy
-                        aria-label="Copy BibTeX"
-                        title="Copy BibTeX"
-                      >Copy</button>
+                        data-copied-label="{{ i18n "copied" }}"
+                        aria-label="{{ i18n "copyBibtex" }}"
+                        title="{{ i18n "copyBibtex" }}"
+                      >{{ i18n "copy" }}</button>
                       <button
                         class="publication-bibtex__close"
                         type="button"
                         data-bibtex-close
-                        aria-label="Close BibTeX"
-                        title="Close BibTeX"
-                      >Close</button>
+                        aria-label="{{ i18n "closeBibtex" }}"
+                        title="{{ i18n "closeBibtex" }}"
+                      >{{ i18n "close" }}</button>
                     </div>
                   </div>
                   <pre class="publication-bibtex__code" data-bibtex-code>{{ $bibtex }}</pre>
@@ -371,9 +372,9 @@
           {{ end }}
         </ol>
       {{ end }}
-      <p class="publication-directory__empty" data-publication-empty hidden>No publications match the selected filters.</p>
+      <p class="publication-directory__empty" data-publication-empty hidden>{{ i18n "noMatchingPublications" }}</p>
     {{ else }}
-      <p class="publication-directory__empty">No publication entries added yet.</p>
+      <p class="publication-directory__empty">{{ i18n "noPublications" }}</p>
     {{ end }}
   </div>
 </section>
@@ -498,16 +499,17 @@
         const code = details?.querySelector('[data-bibtex-code]');
         const bibtex = code?.textContent?.trim();
         if (!bibtex) return;
+        const originalLabel = copyButton.textContent;
         try {
           await navigator.clipboard.writeText(bibtex);
-          copyButton.textContent = 'Copied';
+          copyButton.textContent = copyButton.dataset.copiedLabel;
           window.setTimeout(() => {
-            copyButton.textContent = 'Copy';
+            copyButton.textContent = originalLabel;
           }, 1400);
         } catch (_) {
           copyButton.textContent = 'Error';
           window.setTimeout(() => {
-            copyButton.textContent = 'Copy';
+            copyButton.textContent = originalLabel;
           }, 1400);
         }
         return;

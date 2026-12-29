@@ -8,6 +8,9 @@
 {{ $brandNote := $header.brand_note | default site.Params.site_tagline }}
 {{ $homeURL := "" | absURL }}
 {{ $brandURL := (strings.TrimPrefix "/" ($header.brand_url | default "/")) | absURL }}
+{{ if and (eq $menuKey "matcat") (eq .Lang "eu") }}
+  {{ $brandURL = "eu/matcat/" | absURL }}
+{{ end }}
 {{ $subgroupLogoURL := $header.subgroup_logo_url | default $brandURL }}
 {{ $isSubgroup := eq ($header.variant | default "main") "subgroup" }}
 {{ $subgroupLogo := $header.subgroup_logo }}
@@ -49,8 +52,16 @@
           {{ range .items }}
             {{ if not (and (not $isSubgroup) (eq .name "Research Groups")) }}
               {{ $itemURL := "" }}
+              {{ $itemName := .name }}
               {{ with .url }}
                 {{ $itemURL = cond (or (hasPrefix . "http://") (hasPrefix . "https://")) . ((strings.TrimPrefix "/" .) | absURL) }}
+              {{ end }}
+              {{ if and (eq $menuKey "matcat") (eq $.Lang "eu") }}
+                {{ $names := dict "Home" "Hasiera" "Members" "Kideak" "Research" "Ikerketa" "Publications" "Argitalpenak" "Contact" "Harremana" }}
+                {{ $itemName = index $names .name | default .name }}
+                {{ if hasPrefix .url "/matcat/" }}
+                  {{ $itemURL = (printf "eu%s" .url) | absURL }}
+                {{ end }}
               {{ end }}
               {{ $isActive := false }}
               {{ if $itemURL }}
@@ -63,7 +74,7 @@
               {{ end }}
               <li class="nav-item{{ if .children }} has-children{{ end }}{{ if $isActive }} is-active{{ end }}">
                 {{ if $itemURL }}
-                  <a href="{{ $itemURL }}">{{ .name }}</a>
+                  <a href="{{ $itemURL }}">{{ $itemName }}</a>
                 {{ else }}
                   <button class="nav-item__toggle" type="button" aria-expanded="false" aria-haspopup="true">{{ .name }}</button>
                 {{ end }}
@@ -81,6 +92,11 @@
         {{ end }}
         {{ if not $isSubgroup }}
           <li class="nav-item{{ if hasPrefix $current "/contact/" }} is-active{{ end }}"><a href="{{ "contact/" | absURL }}">Contact</a></li>
+        {{ end }}
+        {{ if eq $menuKey "matcat" }}
+          {{ range $.Translations }}
+            <li class="nav-item nav-item--language"><a href="{{ .RelPermalink }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}">{{ .Language.Label }}</a></li>
+          {{ end }}
         {{ end }}
       </ul>
     </nav>

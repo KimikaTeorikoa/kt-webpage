@@ -1,6 +1,6 @@
 {{ $group := .Get "group" }}
 {{ $mode := .Get "mode" | default "active" }}
-{{ $people := where site.RegularPages "Section" "people" }}
+{{ $people := where (index hugo.Sites 0).RegularPages "Section" "people" }}
 {{ $people = where $people "Params.member_type" "ne" nil }}
 {{ $activeSections := slice
   (dict "key" "researcher" "title" "Researchers")
@@ -83,7 +83,13 @@
             </div>
             <div class="member-card__body">
               <h3 class="member-card__name">
-                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                {{ $memberURL := .RelPermalink }}
+                {{ if eq $.Page.Lang "eu" }}
+                  {{ range .Translations }}
+                    {{ if eq .Lang "eu" }}{{ $memberURL = .RelPermalink }}{{ end }}
+                  {{ end }}
+                {{ end }}
+                <a href="{{ $memberURL }}">{{ .Title }}</a>
               </h3>
 
               {{ with .Params.role }}

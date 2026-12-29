@@ -192,6 +192,20 @@ For each group it creates/updates:
 - `content/<group>/resources/_index.md` — if a `resources:` section exists.
 - `data/navigation/<group>.yaml` — adds a `Resources` menu item if needed.
 
+### MatCat English and Basque pages
+
+MatCat has English pages at `/matcat/` and Basque translations at
+`/eu/matcat/`. Translated content lives alongside the English files as
+`*.eu.md`; keep corresponding research-line slugs and links in sync when
+editing them. The language switch links corresponding translated pages.
+Publication records, selected research-line publications, contacts and member
+data are shared with the English site. Jose M. Mercero's profile has a Basque
+translation in `content/people/jose-m-mercero.eu.md`; keep its translated
+projects and teaching in sync with the English profile. Other member profiles
+remain in English.
+Interface translations used by these pages live in `i18n/en.yaml` and
+`i18n/eu.yaml`. Other groups have not yet been translated.
+
 ## TOC images for research lines
 
 The generator tries to populate a TOC image for each publication:

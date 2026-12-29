@@ -11,7 +11,13 @@
 
 {{/* Prefer page-level publications front matter if present */}}
 {{ $matches := slice }}
-{{ with .Page.Params.publications }}
+{{ $publications := .Page.Params.publications }}
+{{ if not $publications }}
+  {{ range .Page.Translations }}
+    {{ if eq .Lang "en" }}{{ $publications = .Params.publications }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ with $publications }}
   {{ range . }}
     {{ $matches = $matches | append . }}
   {{ end }}
@@ -45,7 +51,7 @@
 
 <section class="research-publications">
   <div class="section-heading">
-    <h2>Selected Publications</h2>
+    <h2>{{ i18n "selectedPublications" }}</h2>
   </div>
 
   {{ if gt (len $matches) 0 }}
@@ -112,25 +118,25 @@
               {{- with .volume }}, {{ . }}{{ end }}
               {{- with .issue }}({{ . }}){{ end }}
               {{- with .pages }}, {{ . }}{{ end }}
-              {{ if partial "publication-is-open-access.html" $item }}<span class="publication-entry__open-access">Open access</span>{{ end }}
+              {{ if partial "publication-is-open-access.html" $item }}<span class="publication-entry__open-access">{{ i18n "openAccess" }}</span>{{ end }}
               {{ partial "publication-repository-link.html" $item }}
             </p>
             <div class="publication-entry__actions publication-entry__actions--inline">
               {{ with .doi }}
-                <a class="publication-entry__action publication-entry__action--doi" href="https://doi.org/{{ . }}" target="_blank" rel="noopener" aria-label="Open DOI" title="Open DOI">
+                <a class="publication-entry__action publication-entry__action--doi" href="https://doi.org/{{ . }}" target="_blank" rel="noopener" aria-label="{{ i18n "openDoi" }}" title="{{ i18n "openDoi" }}">
                   <span class="publication-entry__action-text">DOI</span>
                 </a>
               {{ end }}
               <details class="publication-bibtex-details">
-                <summary class="publication-entry__action publication-entry__action--bib" aria-label="Open BibTeX" title="Open BibTeX">
+                <summary class="publication-entry__action publication-entry__action--bib" aria-label="{{ i18n "openBibtex" }}" title="{{ i18n "openBibtex" }}">
                   <span class="publication-entry__action-text">BibTeX</span>
                 </summary>
                 <div class="publication-bibtex">
                   <div class="publication-bibtex__header">
                     <span class="publication-bibtex__label">BibTeX</span>
                     <div class="publication-bibtex__controls">
-                      <button class="publication-bibtex__copy" type="button" data-bibtex-copy aria-label="Copy BibTeX" title="Copy BibTeX">Copy</button>
-                      <button class="publication-bibtex__close" type="button" data-bibtex-close aria-label="Close BibTeX" title="Close BibTeX">Close</button>
+                      <button class="publication-bibtex__copy" type="button" data-bibtex-copy data-copied-label="{{ i18n "copied" }}" aria-label="{{ i18n "copyBibtex" }}" title="{{ i18n "copyBibtex" }}">{{ i18n "copy" }}</button>
+                      <button class="publication-bibtex__close" type="button" data-bibtex-close aria-label="{{ i18n "closeBibtex" }}" title="{{ i18n "closeBibtex" }}">{{ i18n "close" }}</button>
                     </div>
                   </div>
                   <pre class="publication-bibtex__code" data-bibtex-code>{{ $bibtex }}</pre>
@@ -178,7 +184,7 @@
       {{ end }}
     </div>
   {{ else }}
-    <p class="publication-directory__empty">No publication entries tagged for this research line yet.</p>
+    <p class="publication-directory__empty">{{ i18n "noLinePublications" }}</p>
   {{ end }}
 </section>
 
@@ -198,7 +204,7 @@
         if (text && navigator.clipboard) {
           navigator.clipboard.writeText(text).then(() => {
             const original = copyButton.textContent;
-            copyButton.textContent = 'Copied';
+            copyButton.textContent = copyButton.dataset.copiedLabel;
             setTimeout(() => copyButton.textContent = original, 1200);
           });
         }

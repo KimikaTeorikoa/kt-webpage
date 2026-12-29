@@ -24,13 +24,13 @@
 {{ end }}
 
 <div class="member-profile-tx1">
-  <nav class="member-profile-nav" aria-label="Profile sections">
+  <nav class="member-profile-nav" aria-label="{{ i18n "profileSections" }}">
     <ul class="member-profile-nav__list">
       <li class="member-profile-nav__item">
         <details class="member-profile-nav__dropdown">
-          <summary>Publications</summary>
+          <summary>{{ i18n "publications" }}</summary>
           <ul>
-            <li><a href="#all-publications" data-profile-view-link="all-publications">All Publications</a></li>
+            <li><a href="#all-publications" data-profile-view-link="all-publications">{{ i18n "allPublications" }}</a></li>
             {{ range $publicationRanges }}
               <li><a href="#{{ .id }}" data-profile-view-link="{{ .id }}">{{ .label }}</a></li>
             {{ end }}
@@ -40,24 +40,24 @@
       {{ with $projects }}
         <li class="member-profile-nav__item">
           <details class="member-profile-nav__dropdown">
-            <summary>Projects</summary>
+            <summary>{{ i18n "projects" }}</summary>
             <ul>
-              <li><a href="#member-projects" data-profile-view-link="member-projects">Active Projects</a></li>
-              <li><a href="#completed-projects" data-profile-view-link="completed-projects">Completed Projects</a></li>
+              <li><a href="#member-projects" data-profile-view-link="member-projects">{{ i18n "activeProjects" }}</a></li>
+              <li><a href="#completed-projects" data-profile-view-link="completed-projects">{{ i18n "completedProjects" }}</a></li>
             </ul>
           </details>
         </li>
       {{ end }}
       <li class="member-profile-nav__item">
         <details class="member-profile-nav__dropdown">
-          <summary>Supervised theses</summary>
+          <summary>{{ i18n "supervisedTheses" }}</summary>
           <ul>
-            <li><a href="#member-theses-in-progress" data-profile-view-link="member-theses-in-progress">In Progress</a></li>
-            <li><a href="#member-theses" data-profile-view-link="member-theses">Defended</a></li>
+            <li><a href="#member-theses-in-progress" data-profile-view-link="member-theses-in-progress">{{ i18n "inProgress" }}</a></li>
+            <li><a href="#member-theses" data-profile-view-link="member-theses">{{ i18n "defended" }}</a></li>
           </ul>
         </details>
       </li>
-      <li><a href="#member-teaching" data-profile-view-link="member-teaching">Teaching</a></li>
+      <li><a href="#member-teaching" data-profile-view-link="member-teaching">{{ i18n "teaching" }}</a></li>
     </ul>
   </nav>
 
@@ -66,7 +66,7 @@
       {{ partial "member-publications-block.html" (dict
         "member" $member
         "section_id" "latest-publications"
-        "title" "Latest articles"
+        "title" (i18n "latestArticles")
         "type" "article"
         "limit" 5
       ) }}
@@ -77,7 +77,7 @@
       {{ partial "member-publications-block.html" (dict
         "member" $member
         "section_id" "all-publications"
-        "title" "All Publications"
+        "title" (i18n "allPublications")
         "filters" true
       ) }}
     </div>
@@ -87,7 +87,7 @@
         {{ partial "member-publications-block.html" (dict
           "member" $member
           "section_id" .id
-          "title" (printf "Publications, %s" .label)
+          "title" (printf "%s, %s" (i18n "publications") .label)
           "minimum_year" .start
           "maximum_year" .end
           "include_submitted" false
@@ -99,16 +99,16 @@
     {{ with $projects }}
       <section class="member-projects" id="member-projects" data-profile-view-panel="member-projects" hidden>
         {{ partial "member-projects-panel.html" (dict
-          "title" "Active Projects"
+          "title" (i18n "activeProjects")
           "projects" $activeProjects
-          "empty_message" "No active projects listed."
+          "empty_message" (i18n "noActiveProjects")
         ) }}
       </section>
       <section class="member-projects" id="completed-projects" data-profile-view-panel="completed-projects" hidden>
         {{ partial "member-projects-panel.html" (dict
-          "title" "Completed Projects"
+          "title" (i18n "completedProjects")
           "projects" $completedProjects
-          "empty_message" "No completed projects listed."
+          "empty_message" (i18n "noCompletedProjects")
         ) }}
       </section>
     {{ end }}
@@ -117,24 +117,24 @@
       {{ partial "member-theses-block.html" (dict
         "member" $member
         "status" "in_progress"
-        "title" "Theses in Progress"
+        "title" (i18n "thesesInProgress")
         "id" "member-theses-in-progress"
-        "empty_message" "No theses in progress listed."
+        "empty_message" (i18n "noThesesInProgress")
       ) }}
     </div>
     <div data-profile-view-panel="member-theses" hidden>
       {{ partial "member-theses-block.html" (dict
         "member" $member
         "status" "defended"
-        "title" "Defended Theses"
+        "title" (i18n "defendedTheses")
         "id" "member-theses"
-        "empty_message" "No defended theses listed."
+        "empty_message" (i18n "noDefendedTheses")
       ) }}
     </div>
 
     <section class="member-teaching" id="member-teaching" data-profile-view-panel="member-teaching" hidden>
       <div class="section-heading">
-        <h2>Teaching</h2>
+        <h2>{{ i18n "teaching" }}</h2>
       </div>
       {{ with $teaching }}
         <ul class="member-teaching__list">
@@ -147,7 +147,7 @@
           {{ end }}
         </ul>
       {{ else }}
-        <p class="member-directory__empty">Teaching information has not been added yet.</p>
+        <p class="member-directory__empty">{{ i18n "noTeaching" }}</p>
       {{ end }}
     </section>
   </div>

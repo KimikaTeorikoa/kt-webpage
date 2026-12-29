@@ -51,7 +51,7 @@
       <div class="publication-entry__journal-metrics" data-publication-best-quartile="{{ $bestQuartile }}">
         {{ with .best }}
           <p class="publication-entry__journal-metrics-best">
-            <strong>Journal quartile ({{ $publication.year }}):</strong>
+            <strong>{{ i18n "journalQuartile" }} ({{ $publication.year }}):</strong>
             {{ .quartile }} ({{ index $sourceLabels .source | default .source }})
           </p>
         {{ end }}

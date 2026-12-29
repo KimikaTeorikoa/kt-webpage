@@ -45,6 +45,8 @@ metrics:
     wos: 11
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000260035900016
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/chem.201501350:
     openalex: 27
     as_of: '2026-12-07'
@@ -52,6 +54,8 @@ metrics:
     wos: 22
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000357027300003
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/chem.201902817:
     openalex: 21
     as_of: '2026-12-07'
@@ -68,6 +72,8 @@ metrics:
     wos: 23
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000250253500014
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/cphc.200700428:
     openalex: 28
     as_of: '2026-12-07'
@@ -75,13 +81,17 @@ metrics:
     wos: 27
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000250253500010
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/jrs.4063:
     openalex: 28
     as_of: '2026-12-07'
-    scopus: 23
+    scopus: 24
     wos: 24
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000310248400009
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/qua.20075:
     openalex: 21
     as_of: '2026-12-07'
@@ -113,10 +123,12 @@ metrics:
   10.1016/j.cplett.2011.11.030:
     openalex: 76
     as_of: '2026-12-07'
-    scopus: 68
+    scopus: 69
     wos: 71
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000298147500004
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1016/j.cplett.2012.02.041:
     openalex: 16
     as_of: '2026-12-07'
@@ -124,6 +136,8 @@ metrics:
     wos: 14
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000301931800052
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1016/j.ijms.2004.09.018:
     openalex: 120
     as_of: '2026-12-07'
@@ -145,6 +159,8 @@ metrics:
     wos: 31
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000249966200003
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1016/s0009-2614(03)00988-6:
     openalex: 23
     as_of: '2026-12-07'
@@ -153,12 +169,14 @@ metrics:
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000185168000007
   10.1021/ct700027n:
-    openalex: 10
+    openalex: 11
     as_of: '2026-12-07'
-    scopus: 8
+    scopus: 9
     wos: 9
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000249454500017
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/ic7004776:
     openalex: 11
     as_of: '2026-12-07'
@@ -166,6 +184,8 @@ metrics:
     wos: 10
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000248345200030
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/ja003103q:
     openalex: 64
     as_of: '2026-12-07'
@@ -215,6 +235,8 @@ metrics:
     wos: 14
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000266484700031
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/jp0112121:
     openalex: 12
     as_of: '2026-12-07'
@@ -264,13 +286,17 @@ metrics:
     wos: 85
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000249329600009
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/jp501496b:
-    openalex: 19
+    openalex: 20
     as_of: '2026-12-07'
     scopus: 16
     wos: 16
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000337784000009
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/jp970585s:
     openalex: 19
     as_of: '2026-12-07'
@@ -314,19 +340,23 @@ metrics:
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000240465400008
   10.1039/c2cp40839b:
-    openalex: 60
+    openalex: 59
     as_of: '2026-12-07'
     scopus: 58
     wos: 58
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000310005700005
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c4cp05659k:
     openalex: 90
     as_of: '2026-12-07'
-    scopus: 85
+    scopus: 86
     wos: 86
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000349005900074
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c5cp07263h:
     openalex: 12
     as_of: '2026-12-07'
@@ -334,13 +364,17 @@ metrics:
     wos: 11
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000375623100034
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c5cs00341e:
-    openalex: 171
+    openalex: 172
     as_of: '2026-12-07'
     scopus: 152
     wos: 145
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000360654900010
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c7cp00092h:
     openalex: 34
     as_of: '2026-12-07'
@@ -366,6 +400,8 @@ metrics:
     wos: 7
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000373384100019
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1080/00268970412331292768:
     openalex: 18
     as_of: '2026-12-07'
@@ -429,6 +465,8 @@ metrics:
     wos: 5
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000390320300003
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1209/epl/i2006-10335-x:
     openalex: 12
     as_of: '2026-12-07'
@@ -437,12 +475,14 @@ metrics:
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000242941000011
   10.5936/csbj.201403002:
-    openalex: 61
+    openalex: 62
     as_of: '2026-12-07'
     scopus: 50
     wos: 47
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000219037100002
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/cctc.202201533:
     scopus: 11
     as_of: '2026-12-07'
@@ -468,6 +508,8 @@ metrics:
     wos: 2
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000338632200050
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1016/j.apsusc.2022.154052:
     scopus: 5
     as_of: '2026-12-07'
@@ -502,6 +544,8 @@ metrics:
     wos: 14
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000384626800058
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/acs.jpcc.8b03118:
     scopus: 14
     as_of: '2026-12-07'
@@ -554,6 +598,8 @@ metrics:
     wos: 55
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000362391500008
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/acscatal.8b02443:
     scopus: 38
     as_of: '2026-12-07'
@@ -588,13 +634,17 @@ metrics:
     wos: 8
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000289697400002
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/jp304473p:
     scopus: 34
     as_of: '2026-12-07'
-    openalex: 40
+    openalex: 41
     wos: 32
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000306303800042
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/jp909357c:
     scopus: 12
     as_of: '2026-12-07'
@@ -602,6 +652,8 @@ metrics:
     wos: 12
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000274354800013
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1038/s41598-022-16902-z:
     scopus: 3
     as_of: '2026-12-07'
@@ -627,6 +679,8 @@ metrics:
     wos: 138
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000306176300014
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c2cp41273j:
     scopus: 13
     as_of: '2026-12-07'
@@ -634,13 +688,17 @@ metrics:
     wos: 13
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000305581500018
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c3cp50892g:
     scopus: 151
     as_of: '2026-12-07'
-    openalex: 168
+    openalex: 173
     wos: 145
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000319943200036
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c5cp04330a:
     scopus: 6
     as_of: '2026-12-07'
@@ -648,6 +706,8 @@ metrics:
     wos: 6
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000375623100009
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/d1nj01725j:
     scopus: 8
     as_of: '2026-12-07'
@@ -692,6 +752,7 @@ metrics:
     openalex: 4
     as_of: '2026-12-07'
     scopus: 2
+    openalex_as_of: '2026-12-28'
   10.3390/computation1030031:
     scopus: 6
     as_of: '2026-12-07'
@@ -699,6 +760,8 @@ metrics:
     wos: 6
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000218542400001
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/adma.202517014:
     scopus: 1
     as_of: '2026-12-07'
@@ -715,6 +778,8 @@ metrics:
     wos: 12
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000341630500030
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/chem.202001945:
     scopus: 4
     as_of: '2026-12-07'
@@ -740,6 +805,8 @@ metrics:
     wos: 14
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000350303200007
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1016/j.chemosphere.2004.08.101:
     scopus: 25
     as_of: '2026-12-07'
@@ -750,10 +817,12 @@ metrics:
   10.1016/j.jinorgbio.2011.07.019:
     scopus: 32
     as_of: '2026-12-07'
-    openalex: 43
+    openalex: 46
     wos: 30
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000297565500012
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1016/j.molliq.2020.112588:
     scopus: 34
     as_of: '2026-12-07'
@@ -824,6 +893,8 @@ metrics:
     wos: 14
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000281630000031
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/jp101874p:
     scopus: 14
     as_of: '2026-12-07'
@@ -831,6 +902,8 @@ metrics:
     wos: 13
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000279507800025
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/jp305379s:
     scopus: 20
     as_of: '2026-12-07'
@@ -838,13 +911,17 @@ metrics:
     wos: 20
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000313920300010
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/om5011947:
     scopus: 8
     as_of: '2026-12-07'
-    openalex: 8
+    openalex: 9
     wos: 8
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000347864300046
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c2cp43544f:
     scopus: 16
     as_of: '2026-12-07'
@@ -852,6 +929,8 @@ metrics:
     wos: 16
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000312462400012
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c4cc08434a:
     scopus: 23
     as_of: '2026-12-07'
@@ -859,6 +938,8 @@ metrics:
     wos: 22
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000349324200004
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c4cp02770a:
     scopus: 20
     as_of: '2026-12-07'
@@ -866,6 +947,8 @@ metrics:
     wos: 17
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000341359700038
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c5cp01774b:
     scopus: 20
     as_of: '2026-12-07'
@@ -873,6 +956,8 @@ metrics:
     wos: 17
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000355633400035
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c6dt03565e:
     scopus: 33
     as_of: '2026-12-07'
@@ -961,6 +1046,8 @@ metrics:
     wos: 17
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000256205200028
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.3372793:
     scopus: 8
     as_of: '2026-12-07'
@@ -968,13 +1055,17 @@ metrics:
     wos: 6
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000276972600050
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.3537797:
     scopus: 34
     as_of: '2026-12-07'
-    openalex: 43
+    openalex: 45
     wos: 34
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000287327400024
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1103/physreve.104.024604:
     scopus: 1
     as_of: '2026-12-07'
@@ -1009,6 +1100,8 @@ metrics:
     wos: 18
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000367127800014
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1016/j.jinorgbio.2017.10.014:
     scopus: 35
     as_of: '2026-12-07'
@@ -1048,10 +1141,12 @@ metrics:
   10.1021/jp0668697:
     scopus: 32
     as_of: '2026-12-07'
-    openalex: 33
+    openalex: 34
     wos: 31
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000245006000006
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/jp909004y:
     scopus: 27
     as_of: '2026-12-07'
@@ -1059,13 +1154,17 @@ metrics:
     wos: 25
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000278004300027
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1038/srep08425:
     scopus: 62
     as_of: '2026-12-07'
-    openalex: 73
+    openalex: 78
     wos: 65
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000349245600024
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c5cp06379e:
     scopus: 8
     as_of: '2026-12-07'
@@ -1073,6 +1172,8 @@ metrics:
     wos: 7
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000371608600028
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c5ra06796k:
     scopus: 8
     as_of: '2026-12-07'
@@ -1080,6 +1181,8 @@ metrics:
     wos: 8
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000358734800089
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c6ra27037a:
     scopus: 4
     as_of: '2026-12-07'
@@ -1114,7 +1217,9 @@ metrics:
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000266712300014
     scopus: 20
     as_of: '2026-12-07'
-    openalex: 31
+    openalex: 30
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/chem.200802472:
     scopus: 18
     as_of: '2026-12-07'
@@ -1122,13 +1227,17 @@ metrics:
     wos: 18
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000266292200023
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/chem.201504491:
     scopus: 47
     as_of: '2026-12-07'
-    openalex: 54
+    openalex: 53
     wos: 42
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000372526500028
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/chemv.201600022:
     openalex: 2
     as_of: '2026-12-07'
@@ -1139,6 +1248,8 @@ metrics:
     wos: 28
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000289264400007
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/cphc.201100190:
     scopus: 25
     as_of: '2026-12-07'
@@ -1146,6 +1257,8 @@ metrics:
     wos: 25
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000292213000014
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/cphc.201200205:
     scopus: 21
     as_of: '2026-12-07'
@@ -1153,13 +1266,17 @@ metrics:
     wos: 20
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000305131000011
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/jcc.21225:
     scopus: 88
     as_of: '2026-12-07'
-    openalex: 95
+    openalex: 98
     wos: 85
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000269095700012
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/qua.10707:
     scopus: 38
     as_of: '2026-12-07'
@@ -1195,6 +1312,8 @@ metrics:
     wos: 36
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000242000300001
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/qua.21572:
     scopus: 14
     as_of: '2026-12-07'
@@ -1202,6 +1321,8 @@ metrics:
     wos: 12
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000256689900007
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/qua.24020:
     scopus: 88
     as_of: '2026-12-07'
@@ -1209,13 +1330,17 @@ metrics:
     wos: 88
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000314216800001
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/qua.24663:
     scopus: 84
     as_of: '2026-12-07'
-    openalex: 97
+    openalex: 98
     wos: 80
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000340530500003
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/qua.25039:
     scopus: 4
     as_of: '2026-12-07'
@@ -1223,6 +1348,8 @@ metrics:
     wos: 2
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000374689200003
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/qua.560530402:
     scopus: 17
     as_of: '2026-12-07'
@@ -1244,6 +1371,8 @@ metrics:
     scopus: 38
     as_of: '2026-12-07'
     openalex: 39
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1007/s00214-015-1756-x:
     scopus: 3
     as_of: '2026-12-07'
@@ -1251,6 +1380,8 @@ metrics:
     wos: 2
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000365330100002
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1007/s00214-019-2475-5:
     scopus: 11
     as_of: '2026-12-07'
@@ -1263,10 +1394,12 @@ metrics:
   10.1007/s00894-012-1548-3:
     scopus: 3
     as_of: '2026-12-07'
-    openalex: 8
+    openalex: 7
     wos: 3
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000318274700005
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1007/s10910-018-0870-0:
     scopus: 6
     as_of: '2026-12-07'
@@ -1301,6 +1434,8 @@ metrics:
     wos: 14
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000314074200019
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1016/j.cpc.2020.107651:
     scopus: 38
     as_of: '2026-12-07'
@@ -1317,6 +1452,8 @@ metrics:
     wos: 12
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000282698700034
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1016/j.theochem.2005.01.023:
     scopus: 16
     as_of: '2026-12-07'
@@ -1397,6 +1534,8 @@ metrics:
     wos: 11
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000357963400005
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/acs.jpca.5b02788:
     scopus: 9
     as_of: '2026-12-07'
@@ -1404,6 +1543,8 @@ metrics:
     wos: 8
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000362701800008
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/acs.jpclett.4c03010:
     scopus: 6
     as_of: '2026-12-07'
@@ -1420,6 +1561,8 @@ metrics:
     wos: 26
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000307478800011
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1023/a:1019111828412:
     scopus: 52
     as_of: '2026-12-07'
@@ -1441,13 +1584,17 @@ metrics:
     wos: 19
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000282642800004
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c1cp21696a:
     scopus: 36
     as_of: '2026-12-07'
-    openalex: 39
+    openalex: 40
     wos: 35
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000296871500014
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c2cp43559d:
     scopus: 45
     as_of: '2026-12-07'
@@ -1455,6 +1602,8 @@ metrics:
     wos: 41
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000313566300038
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c7cp03349d:
     scopus: 43
     as_of: '2026-12-07'
@@ -1492,10 +1641,12 @@ metrics:
   10.1063/1.2743019:
     scopus: 51
     as_of: '2026-12-07'
-    openalex: 57
+    openalex: 58
     wos: 50
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000247106600007
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.2883959:
     scopus: 20
     as_of: '2026-12-07'
@@ -1503,6 +1654,8 @@ metrics:
     wos: 21
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000254778800002
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.2937456:
     scopus: 4
     as_of: '2026-12-07'
@@ -1510,6 +1663,8 @@ metrics:
     wos: 3
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000256527500006
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.2950094:
     scopus: 20
     as_of: '2026-12-07'
@@ -1517,6 +1672,8 @@ metrics:
     wos: 18
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000257468100013
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.3180958:
     scopus: 55
     as_of: '2026-12-07'
@@ -1524,27 +1681,35 @@ metrics:
     wos: 53
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000267983100002
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.3298694:
     scopus: 80
     as_of: '2026-12-07'
-    openalex: 95
+    openalex: 96
     wos: 77
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000273890800003
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.3481578:
     scopus: 67
     as_of: '2026-12-07'
-    openalex: 72
+    openalex: 73
     wos: 64
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000282047500001
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.3582792:
     scopus: 136
     as_of: '2026-12-07'
-    openalex: 153
+    openalex: 155
     wos: 132
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000290047600003
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.4709769:
     scopus: 45
     as_of: '2026-12-07'
@@ -1552,6 +1717,8 @@ metrics:
     wos: 42
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000303935700017
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.474363:
     scopus: 15
     as_of: '2026-12-07'
@@ -1566,6 +1733,8 @@ metrics:
     wos: 37
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000317814900002
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.481419:
     scopus: 6
     as_of: '2026-12-07'
@@ -1580,20 +1749,26 @@ metrics:
     wos: 34
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000323177900011
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.4844075:
     scopus: 65
     as_of: '2026-12-07'
-    openalex: 77
+    openalex: 79
     wos: 61
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000329191300009
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.4890653:
     scopus: 68
     as_of: '2026-12-07'
-    openalex: 79
+    openalex: 81
     wos: 64
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000340712200015
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.4903449:
     scopus: 18
     as_of: '2026-12-07'
@@ -1601,13 +1776,17 @@ metrics:
     wos: 18
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000346662700002
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.4934799:
     scopus: 29
     as_of: '2026-12-07'
-    openalex: 37
+    openalex: 36
     wos: 26
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000364235800012
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.4936583:
     scopus: 34
     as_of: '2026-12-07'
@@ -1615,13 +1794,17 @@ metrics:
     wos: 34
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000369806000003
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.4951685:
-    scopus: 21
+    scopus: 22
     as_of: '2026-12-07'
     openalex: 23
     wos: 20
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000377712700010
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.4973271:
     scopus: 12
     as_of: '2026-12-07'
@@ -1728,6 +1911,8 @@ metrics:
     wos: 13
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000333941400001
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1080/00268976.2016.1255799:
     scopus: 3
     as_of: '2026-12-07'
@@ -1735,6 +1920,8 @@ metrics:
     wos: 3
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000390856200011
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1080/00319104.2014.937865:
     scopus: 6
     as_of: '2026-12-07'
@@ -1742,6 +1929,8 @@ metrics:
     wos: 5
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000342843700011
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1080/00319104.2015.1029478:
     scopus: 8
     as_of: '2026-12-07'
@@ -1749,6 +1938,8 @@ metrics:
     wos: 6
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000357487800003
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1080/00319104.2016.1166364:
     scopus: 6
     as_of: '2026-12-07'
@@ -1756,13 +1947,17 @@ metrics:
     wos: 5
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000382560800011
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1088/0953-4075/47/1/015101:
-    scopus: 10
+    scopus: 11
     as_of: '2026-12-07'
-    openalex: 10
+    openalex: 11
     wos: 8
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000328945800005
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1088/1361-648x/aa80ca:
     scopus: 30
     as_of: '2026-12-07'
@@ -2177,6 +2372,8 @@ metrics:
     wos: 0
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000288873300059
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/qua.27019:
     scopus: 1
     as_of: '2026-12-07'
@@ -2203,10 +2400,12 @@ metrics:
   10.1007/s00214-010-0807-6:
     scopus: 20
     as_of: '2026-12-07'
-    openalex: 27
+    openalex: 26
     wos: 19
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000287748900010
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1007/s00214-016-1982-x:
     scopus: 3
     as_of: '2026-12-07'
@@ -2214,6 +2413,8 @@ metrics:
     wos: 3
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000382131900001
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1007/s12633-019-00360-w:
     scopus: 43
     as_of: '2026-12-07'
@@ -2269,10 +2470,12 @@ metrics:
   10.1016/j.jinorgbio.2012.09.008:
     scopus: 118
     as_of: '2026-12-07'
-    openalex: 143
+    openalex: 144
     wos: 115
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000311819300014
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1016/j.jinorgbio.2013.07.024:
     scopus: 19
     as_of: '2026-12-07'
@@ -2280,6 +2483,8 @@ metrics:
     wos: 16
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000326060800020
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1016/j.jinorgbio.2021.111520:
     scopus: 8
     as_of: '2026-12-07'
@@ -2374,12 +2579,14 @@ metrics:
     openalex_as_of: '2026-12-22'
     scopus_as_of: '2026-12-22'
   10.1021/acs.langmuir.6b00927:
-    scopus: 20
+    scopus: 21
     as_of: '2026-12-07'
-    openalex: 25
+    openalex: 26
     wos: 20
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000377151300025
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/acsomega.5c02989:
     scopus: 2
     as_of: '2026-12-07'
@@ -2392,10 +2599,12 @@ metrics:
   10.1021/bi300584p:
     scopus: 48
     as_of: '2026-12-07'
-    openalex: 54
+    openalex: 56
     wos: 46
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000308269700014
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/j100017a023:
     scopus: 14
     as_of: '2026-12-07'
@@ -2571,13 +2780,17 @@ metrics:
     wos: 1
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000248315700057
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/jp203290b:
     scopus: 69
     as_of: '2026-12-07'
-    openalex: 90
+    openalex: 89
     wos: 65
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000291709400049
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/jp209863p:
     scopus: 33
     as_of: '2026-12-07'
@@ -2585,6 +2798,8 @@ metrics:
     wos: 31
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000300462400012
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/jp502724w:
     scopus: 13
     as_of: '2026-12-07'
@@ -2592,6 +2807,8 @@ metrics:
     wos: 11
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000337784100036
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/jp808911p:
     scopus: 23
     as_of: '2026-12-07'
@@ -2599,6 +2816,8 @@ metrics:
     wos: 23
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000265269100032
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/jp9623103:
     scopus: 36
     as_of: '2026-12-07'
@@ -2627,13 +2846,17 @@ metrics:
     wos: 40
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000260534500013
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1038/srep30913:
     scopus: 37
     as_of: '2026-12-07'
-    openalex: 47
+    openalex: 46
     wos: 38
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000381047800001
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/b502568k:
     scopus: 24
     as_of: '2026-12-07'
@@ -2644,10 +2867,12 @@ metrics:
   10.1039/c1ob06444d:
     scopus: 32
     as_of: '2026-12-07'
-    openalex: 31
+    openalex: 33
     wos: 28
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000299342200011
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c2cp40671c:
     scopus: 32
     as_of: '2026-12-07'
@@ -2655,6 +2880,8 @@ metrics:
     wos: 29
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000307900800007
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c2jm33744d:
     scopus: 52
     as_of: '2026-12-07'
@@ -2662,6 +2889,8 @@ metrics:
     wos: 51
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000309852400019
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c39930001450:
     scopus: 31
     as_of: '2026-12-07'
@@ -2672,17 +2901,21 @@ metrics:
   10.1039/c3cp51687c:
     scopus: 68
     as_of: '2026-12-07'
-    openalex: 75
+    openalex: 77
     wos: 65
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000320321600048
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c5ra05142h:
-    scopus: 13
+    scopus: 14
     as_of: '2026-12-07'
-    openalex: 17
+    openalex: 18
     wos: 13
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000354964900045
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c7cp03319b:
     scopus: 22
     as_of: '2026-12-07'
@@ -2790,10 +3023,12 @@ metrics:
   10.1063/1.3682244:
     scopus: 13
     as_of: '2026-12-07'
-    openalex: 17
+    openalex: 15
     wos: 11
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000300944000005
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/5.0056748:
     scopus: 2
     as_of: '2026-12-07'
@@ -2872,6 +3107,8 @@ metrics:
     wos: 0
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000287188500022
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1146/annurev-biophys-060320-091827:
     scopus: 32
     as_of: '2026-12-07'
@@ -2926,6 +3163,8 @@ metrics:
     wos: 4
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000320782400018
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/chem.201601392:
     scopus: 54
     as_of: '2026-12-07'
@@ -2933,6 +3172,8 @@ metrics:
     wos: 55
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000382918700031
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/cphc.200901020:
     scopus: 5
     as_of: '2026-12-07'
@@ -2940,6 +3181,8 @@ metrics:
     wos: 5
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000283386800020
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/cptc.201900128:
     scopus: 18
     as_of: '2026-12-07'
@@ -2965,6 +3208,8 @@ metrics:
     wos: 3
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000309065400004
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/marc.200900528:
     scopus: 8
     as_of: '2026-12-07'
@@ -2972,6 +3217,8 @@ metrics:
     wos: 8
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000272752700011
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/poc.610030303:
     scopus: 3
     as_of: '2026-12-07'
@@ -3001,6 +3248,8 @@ metrics:
     wos: 0
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000242652700001
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/qua.21776:
     scopus: 1
     as_of: '2026-12-07'
@@ -3008,6 +3257,8 @@ metrics:
     wos: 0
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000257642300001
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/slct.201602080:
     scopus: 107
     as_of: '2026-12-07'
@@ -3040,6 +3291,8 @@ metrics:
     wos: 3
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000318274700003
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1007/s10910-004-1465-5:
     scopus: 10
     as_of: '2026-12-07'
@@ -3100,6 +3353,8 @@ metrics:
     wos: 24
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000278592400007
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1016/s0009-2614(01)00222-6:
     scopus: 5
     as_of: '2026-12-07'
@@ -3179,13 +3434,17 @@ metrics:
     wos: 1
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000389160900001
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/acs.jpcc.6b03210:
     scopus: 34
     as_of: '2026-12-07'
-    openalex: 39
+    openalex: 40
     wos: 33
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000378196200044
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/acs.jpcc.8b11879:
     scopus: 10
     as_of: '2026-12-07'
@@ -3247,20 +3506,26 @@ metrics:
     wos: 52
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000291500400007
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/ct400513s:
     scopus: 87
     as_of: '2026-12-07'
-    openalex: 90
+    openalex: 91
     wos: 86
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000330142400009
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/ct5002736:
     scopus: 35
     as_of: '2026-12-07'
-    openalex: 42
+    openalex: 43
     wos: 35
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000340351200018
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/ic200061h:
     scopus: 14
     as_of: '2026-12-07'
@@ -3268,13 +3533,17 @@ metrics:
     wos: 14
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000295115000007
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/ic301657c:
     scopus: 10
     as_of: '2026-12-07'
-    openalex: 13
+    openalex: 14
     wos: 10
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000316439400011
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/j100154a034:
     scopus: 25
     as_of: '2026-12-07'
@@ -3334,10 +3603,12 @@ metrics:
   10.1021/ja903694d:
     scopus: 85
     as_of: '2026-12-07'
-    openalex: 87
+    openalex: 86
     wos: 83
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000267633300059
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/ja9805829:
     scopus: 103
     as_of: '2026-12-07'
@@ -3382,6 +3653,8 @@ metrics:
     wos: 15
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000337871100007
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/jp020470a:
     scopus: 3
     as_of: '2026-12-07'
@@ -3427,24 +3700,30 @@ metrics:
   10.1021/jp103047p:
     scopus: 107
     as_of: '2026-12-07'
-    openalex: 114
+    openalex: 115
     wos: 101
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000279282500039
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/jp409182r:
-    scopus: 13
+    scopus: 14
     as_of: '2026-12-07'
     openalex: 14
     wos: 14
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000331493400045
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/jp501447q:
     scopus: 22
     as_of: '2026-12-07'
-    openalex: 25
+    openalex: 27
     wos: 21
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000335114200052
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/jp9530764:
     scopus: 6
     as_of: '2026-12-07'
@@ -3518,10 +3797,12 @@ metrics:
   10.1039/c1cc10821b:
     scopus: 145
     as_of: '2026-12-07'
-    openalex: 156
+    openalex: 159
     wos: 142
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000290874200004
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c2cp23502a:
     scopus: 10
     as_of: '2026-12-07'
@@ -3529,6 +3810,8 @@ metrics:
     wos: 10
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000305240800007
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c2cp40898h:
     scopus: 24
     as_of: '2026-12-07'
@@ -3536,6 +3819,8 @@ metrics:
     wos: 22
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000304605600031
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c4cp04976d:
     scopus: 23
     as_of: '2026-12-07'
@@ -3543,13 +3828,17 @@ metrics:
     wos: 22
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000349697200063
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c6cc03242g:
-    scopus: 48
+    scopus: 49
     as_of: '2026-12-07'
     openalex: 49
     wos: 46
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000379484200006
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/d1qo00822f:
     scopus: 27
     as_of: '2026-12-07'
@@ -3580,6 +3869,8 @@ metrics:
     wos: 9
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000248905300014
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.462566:
     scopus: 23
     as_of: '2026-12-07'
@@ -3615,6 +3906,8 @@ metrics:
     wos: 0
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000347165600068
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.4960440:
     scopus: 24
     as_of: '2026-12-07'
@@ -3622,6 +3915,8 @@ metrics:
     wos: 24
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000381680300016
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.5040336:
     scopus: 21
     as_of: '2026-12-07'
@@ -3641,10 +3936,12 @@ metrics:
   10.1080/00268970902740563:
     scopus: 31
     as_of: '2026-12-07'
-    openalex: 42
+    openalex: 43
     wos: 31
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000266972800036
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1088/0022-3700/18/20/001:
     scopus: 4
     as_of: '2026-12-07'
@@ -3708,6 +4005,8 @@ metrics:
     wos: 7
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000307072700002
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1103/physreva.49.3081:
     scopus: 29
     as_of: '2026-12-07'
@@ -3792,6 +4091,8 @@ metrics:
     wos: 5
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000280284300012
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1139/v90-120:
     openalex: 7
     as_of: '2026-12-07'
@@ -3866,10 +4167,12 @@ metrics:
   10.1002/chem.201203862:
     scopus: 45
     as_of: '2026-12-07'
-    openalex: 51
+    openalex: 52
     wos: 44
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000318923800039
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/chem.202005338:
     wos: 17
     wos_as_of: '2026-12-24'
@@ -3923,6 +4226,8 @@ metrics:
     wos: 11
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000318274700002
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1016/j.freeradbiomed.2026.02.007:
     scopus: 2
     as_of: '2026-12-07'
@@ -4007,10 +4312,12 @@ metrics:
   10.1021/acs.jpcb.5b09825:
     scopus: 21
     as_of: '2026-12-07'
-    openalex: 23
+    openalex: 24
     wos: 21
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000366881300004
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/acs.jpcb.7b12450:
     scopus: 20
     as_of: '2026-12-07'
@@ -4075,17 +4382,21 @@ metrics:
   10.1021/jp903023c:
     scopus: 80
     as_of: '2026-12-07'
-    openalex: 83
+    openalex: 87
     wos: 70
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000268139600001
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c5cp06660c:
-    scopus: 217
+    scopus: 219
     as_of: '2026-12-07'
-    openalex: 248
+    openalex: 252
     wos: 212
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000369482100046
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c6cp06529e:
     scopus: 11
     as_of: '2026-12-07'
@@ -4093,13 +4404,17 @@ metrics:
     wos: 11
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000388943500012
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c6tc02383e:
-    scopus: 184
+    scopus: 186
     as_of: '2026-12-07'
-    openalex: 200
+    openalex: 202
     wos: 169
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000379492900004
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c7py00448f:
     scopus: 134
     as_of: '2026-12-07'
@@ -4229,17 +4544,21 @@ metrics:
   10.1002/ejic.201100561:
     scopus: 14
     as_of: '2026-12-07'
-    openalex: 15
+    openalex: 16
     wos: 14
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000296624400016
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/marc.201600026:
-    scopus: 79
+    scopus: 80
     as_of: '2026-12-07'
     openalex: 83
     wos: 71
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000383572600006
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/marc.201600278:
     scopus: 44
     as_of: '2026-12-07'
@@ -4247,6 +4566,8 @@ metrics:
     wos: 39
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000383571000009
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/pol.20220099:
     scopus: 15
     as_of: '2026-12-07'
@@ -4268,10 +4589,12 @@ metrics:
   10.1002/pola.27473:
     scopus: 60
     as_of: '2026-12-07'
-    openalex: 71
+    openalex: 70
     wos: 61
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000347785000006
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1007/s00214-017-2061-7:
     scopus: 6
     as_of: '2026-12-07'
@@ -4284,10 +4607,12 @@ metrics:
   10.1007/s00894-016-2950-z:
     scopus: 10
     as_of: '2026-12-07'
-    openalex: 13
+    openalex: 14
     wos: 12
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000372572100008
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1016/j.eurpolymj.2023.112410:
     scopus: 2
     as_of: '2026-12-07'
@@ -4399,10 +4724,12 @@ metrics:
   10.1021/acssuschemeng.6b02137:
     scopus: 81
     as_of: '2026-12-07'
-    openalex: 90
+    openalex: 91
     wos: 71
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000389497900106
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/acssuschemeng.9b01300:
     scopus: 102
     as_of: '2026-12-07'
@@ -4428,6 +4755,8 @@ metrics:
     wos: 11
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000321236700015
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/ma4025637:
     scopus: 27
     as_of: '2026-12-07'
@@ -4435,13 +4764,17 @@ metrics:
     wos: 25
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000331344200011
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/mz500401u:
-    scopus: 90
+    scopus: 91
     as_of: '2026-12-07'
-    openalex: 109
+    openalex: 110
     wos: 88
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000341800700004
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1038/s41598-022-20189-5:
     scopus: 17
     as_of: '2026-12-07'
@@ -4454,10 +4787,12 @@ metrics:
   10.1039/c5py00838g:
     scopus: 28
     as_of: '2026-12-07'
-    openalex: 37
+    openalex: 38
     wos: 26
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000358305900011
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c6cp00046k:
     scopus: 25
     as_of: '2026-12-07'
@@ -4465,20 +4800,26 @@ metrics:
     wos: 24
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000375689200048
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c6py00264a:
-    scopus: 93
+    scopus: 95
     as_of: '2026-12-07'
-    openalex: 124
+    openalex: 127
     wos: 88
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000372249400013
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c6ta01457g:
-    scopus: 55
+    scopus: 56
     as_of: '2026-12-07'
-    openalex: 58
+    openalex: 59
     wos: 56
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000378102400025
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c7cp05120d:
     scopus: 33
     as_of: '2026-12-07'
@@ -4594,6 +4935,8 @@ metrics:
     wos: 13
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000317814900020
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1080/0144235x.2019.1677062:
     scopus: 43
     as_of: '2026-12-07'
@@ -4613,19 +4956,23 @@ metrics:
     openalex_as_of: '2026-12-22'
     scopus_as_of: '2026-12-22'
   10.1002/anie.201600706:
-    scopus: 75
+    scopus: 76
     as_of: '2026-12-07'
-    openalex: 83
+    openalex: 87
     wos: 68
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000375113300022
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/anie.201609497:
     scopus: 50
     as_of: '2026-12-07'
-    openalex: 58
+    openalex: 57
     wos: 45
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000389224000028
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/anie.201709515:
     scopus: 16
     as_of: '2026-12-07'
@@ -4669,6 +5016,8 @@ metrics:
     wos: 40
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000300837100007
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/chem.201304685:
     scopus: 21
     as_of: '2026-12-07'
@@ -4676,6 +5025,8 @@ metrics:
     wos: 19
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000334080800012
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/chem.201800878:
     scopus: 37
     as_of: '2026-12-07'
@@ -4711,12 +5062,14 @@ metrics:
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000234790600016
   10.1002/jcc.20914:
-    scopus: 297
+    scopus: 300
     as_of: '2026-12-07'
-    openalex: 334
+    openalex: 333
     wos: 288
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000257038200002
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/jcc.21291:
     scopus: 47
     as_of: '2026-12-07'
@@ -4724,6 +5077,8 @@ metrics:
     wos: 41
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000271112100020
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/jcc.21621:
     scopus: 37
     as_of: '2026-12-07'
@@ -4731,6 +5086,8 @@ metrics:
     wos: 38
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000285426400002
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/jcc.21672:
     scopus: 9
     as_of: '2026-12-07'
@@ -4738,6 +5095,8 @@ metrics:
     wos: 9
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000285312300020
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/jcc.26003:
     scopus: 150
     as_of: '2026-12-07'
@@ -4750,17 +5109,21 @@ metrics:
   10.1002/wcms.1115:
     scopus: 132
     as_of: '2026-12-07'
-    openalex: 129
+    openalex: 132
     wos: 123
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000318044900001
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1007/978-3-319-29022-5_12:
     scopus: 15
     as_of: '2026-12-07'
-    openalex: 16
+    openalex: 17
     wos: 14
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000398220600012
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1007/s00214-009-0535-y:
     scopus: 8
     as_of: '2026-12-07'
@@ -4768,6 +5131,8 @@ metrics:
     wos: 8
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000265566100006
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1007/s00214-010-0805-8:
     scopus: 62
     as_of: '2026-12-07'
@@ -4775,6 +5140,8 @@ metrics:
     wos: 59
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000287748900005
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1007/s00214-016-1957-y:
     scopus: 18
     as_of: '2026-12-07'
@@ -4782,6 +5149,8 @@ metrics:
     wos: 16
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000381408700001
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1016/j.ccr.2008.10.003:
     scopus: 194
     as_of: '2026-12-07'
@@ -4789,6 +5158,8 @@ metrics:
     wos: 191
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000264701900009
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1016/j.chemphys.2005.08.023:
     scopus: 8
     as_of: '2026-12-07'
@@ -4803,6 +5174,8 @@ metrics:
     wos: 9
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000349591600020
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1016/j.cplett.2007.11.075:
     scopus: 0
     as_of: '2026-12-07'
@@ -4810,6 +5183,8 @@ metrics:
     wos: 0
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000252538600033
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1016/j.jorganchem.2006.01.038:
     scopus: 160
     as_of: '2026-12-07'
@@ -4825,12 +5200,14 @@ metrics:
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000231584900024
   10.1016/j.theochem.2007.01.015:
-    scopus: 46
+    scopus: 47
     as_of: '2026-12-07'
-    openalex: 59
+    openalex: 58
     wos: 46
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000247053500002
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/acs.inorgchem.4c03139:
     scopus: 24
     as_of: '2026-12-07'
@@ -4960,17 +5337,21 @@ metrics:
   10.1021/ct100034p:
     scopus: 91
     as_of: '2026-12-07'
-    openalex: 101
+    openalex: 102
     wos: 87
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000276558100014
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/ct100229f:
     scopus: 48
     as_of: '2026-12-07'
-    openalex: 53
+    openalex: 55
     wos: 46
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000282840600017
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/ct100304c:
     scopus: 53
     as_of: '2026-12-07'
@@ -4978,13 +5359,17 @@ metrics:
     wos: 53
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000281693000011
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/ct1003548:
     scopus: 139
     as_of: '2026-12-07'
-    openalex: 154
+    openalex: 150
     wos: 134
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000281693000016
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/ct200053z:
     scopus: 17
     as_of: '2026-12-07'
@@ -4992,6 +5377,8 @@ metrics:
     wos: 17
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000289315700015
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/ct2001123:
     scopus: 8
     as_of: '2026-12-07'
@@ -4999,20 +5386,26 @@ metrics:
     wos: 7
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000289315700044
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/ct300050c:
     scopus: 52
     as_of: '2026-12-07'
-    openalex: 63
+    openalex: 64
     wos: 47
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000302487700012
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/ct900641w:
     scopus: 21
     as_of: '2026-12-07'
-    openalex: 24
+    openalex: 25
     wos: 21
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000275189400023
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/ed083p1243:
     scopus: 22
     as_of: '2026-12-07'
@@ -5058,17 +5451,21 @@ metrics:
   10.1021/jp0703206:
     scopus: 114
     as_of: '2026-12-07'
-    openalex: 125
+    openalex: 126
     wos: 113
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000246569300050
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/jp0716132:
-    scopus: 129
+    scopus: 131
     as_of: '2026-12-07'
     openalex: 152
     wos: 120
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000247966600050
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/jp200731d:
     scopus: 29
     as_of: '2026-12-07'
@@ -5076,6 +5473,8 @@ metrics:
     wos: 25
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000296685500004
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/jp203465h:
     scopus: 23
     as_of: '2026-12-07'
@@ -5083,13 +5482,17 @@ metrics:
     wos: 21
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000296685500025
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/jp205152n:
     scopus: 31
     as_of: '2026-12-07'
-    openalex: 40
+    openalex: 39
     wos: 30
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000296685500071
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/jp803745f:
     scopus: 44
     as_of: '2026-12-07'
@@ -5097,6 +5500,8 @@ metrics:
     wos: 41
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000261652800062
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1038/s41467-026-73527-w:
     scopus: 5
     as_of: '2026-12-07'
@@ -5107,19 +5512,23 @@ metrics:
     openalex_as_of: '2026-12-22'
     scopus_as_of: '2026-12-22'
   10.1039/b605086g:
-    scopus: 233
+    scopus: 234
     as_of: '2026-12-07'
-    openalex: 283
+    openalex: 280
     wos: 233
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000243024500020
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/b924972a:
     scopus: 44
     as_of: '2026-12-07'
-    openalex: 49
+    openalex: 50
     wos: 41
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000279098300028
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/b926389f:
     scopus: 37
     as_of: '2026-12-07'
@@ -5127,6 +5536,8 @@ metrics:
     wos: 37
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000278824400021
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c004427j:
     scopus: 25
     as_of: '2026-12-07'
@@ -5134,13 +5545,17 @@ metrics:
     wos: 21
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000281726800016
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c1cp22239b:
     scopus: 133
     as_of: '2026-12-07'
-    openalex: 153
+    openalex: 149
     wos: 121
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000297071400021
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c2cp42210g:
     scopus: 20
     as_of: '2026-12-07'
@@ -5148,6 +5563,8 @@ metrics:
     wos: 19
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000310005700015
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c2cp42513k:
     scopus: 28
     as_of: '2026-12-07'
@@ -5155,13 +5572,17 @@ metrics:
     wos: 24
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000310153300006
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c3cp51798e:
     scopus: 10
     as_of: '2026-12-07'
-    openalex: 12
+    openalex: 13
     wos: 10
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000326747200016
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c4dt03445g:
     scopus: 40
     as_of: '2026-12-07'
@@ -5169,27 +5590,35 @@ metrics:
     wos: 33
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000352271900009
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c5cc00215j:
-    scopus: 85
+    scopus: 87
     as_of: '2026-12-07'
-    openalex: 97
+    openalex: 98
     wos: 83
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000351056200029
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c5cs00066a:
-    scopus: 421
+    scopus: 423
     as_of: '2026-12-07'
-    openalex: 481
+    openalex: 482
     wos: 414
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000360654900005
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c6cp00636a:
-    scopus: 189
+    scopus: 190
     as_of: '2026-12-07'
-    openalex: 215
+    openalex: 219
     wos: 189
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000375623100030
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c6cp03072f:
     scopus: 105
     as_of: '2026-12-07'
@@ -5197,6 +5626,8 @@ metrics:
     wos: 105
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000382107200065
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c6cp07616e:
     scopus: 14
     as_of: '2026-12-07'
@@ -5378,6 +5809,8 @@ metrics:
     wos: 31
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000265053200005
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.3158946:
     scopus: 31
     as_of: '2026-12-07'
@@ -5385,6 +5818,8 @@ metrics:
     wos: 29
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000268206800021
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.3553558:
     scopus: 12
     as_of: '2026-12-07'
@@ -5392,6 +5827,8 @@ metrics:
     wos: 13
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000288597700069
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.4717461:
     scopus: 30
     as_of: '2026-12-07'
@@ -5399,6 +5836,8 @@ metrics:
     wos: 31
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000304303500013
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.4891301:
     scopus: 29
     as_of: '2026-12-07'
@@ -5406,6 +5845,8 @@ metrics:
     wos: 30
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000340712200036
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/5.0085284:
     scopus: 8
     as_of: '2026-12-07'
@@ -5427,10 +5868,12 @@ metrics:
   10.1080/00268976.2015.1121297:
     scopus: 18
     as_of: '2026-12-07'
-    openalex: 22
+    openalex: 23
     wos: 17
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000373947100046
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1103/physreva.96.050501:
     scopus: 15
     as_of: '2026-12-07'
@@ -5447,6 +5890,8 @@ metrics:
     wos: 0
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000298668600001
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.3390/molecules25030711:
     scopus: 61
     as_of: '2026-12-07'
@@ -5463,6 +5908,8 @@ metrics:
     wos: 130
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000208831700030
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/9781119356059.ch7:
     wos: 68
     wos_as_of: '2026-12-24'
@@ -5590,12 +6037,14 @@ metrics:
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000227262000013
   10.1002/chem.200701137:
-    scopus: 376
+    scopus: 377
     as_of: '2026-12-07'
-    openalex: 408
+    openalex: 409
     wos: 368
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000252879800023
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/chem.200902996:
     scopus: 25
     as_of: '2026-12-07'
@@ -5603,6 +6052,8 @@ metrics:
     wos: 24
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000279445400020
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/chem.200903404:
     scopus: 25
     as_of: '2026-12-07'
@@ -5610,6 +6061,8 @@ metrics:
     wos: 22
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000278880300012
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/chem.201002128:
     scopus: 11
     as_of: '2026-12-07'
@@ -5617,6 +6070,8 @@ metrics:
     wos: 13
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000286682900037
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/chem.201003093:
     scopus: 9
     as_of: '2026-12-07'
@@ -5624,6 +6079,8 @@ metrics:
     wos: 10
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000291798700015
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/chem.201101329:
     scopus: 5
     as_of: '2026-12-07'
@@ -5631,13 +6088,17 @@ metrics:
     wos: 6
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000298547300025
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/chem.201403889:
-    scopus: 22
+    scopus: 24
     as_of: '2026-12-07'
     openalex: 27
     wos: 24
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000344358900020
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/chem.201801880:
     scopus: 12
     as_of: '2026-12-07'
@@ -5672,6 +6133,8 @@ metrics:
     wos: 52
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000297017900018
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/cphc.201800085:
     scopus: 5
     as_of: '2026-12-07'
@@ -5709,19 +6172,23 @@ metrics:
     openalex_as_of: '2026-12-22'
     scopus_as_of: '2026-12-22'
   10.1002/jcc.20772:
-    scopus: 57
+    scopus: 58
     as_of: '2026-12-07'
-    openalex: 66
+    openalex: 67
     wos: 57
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000252373800005
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/jcc.20990:
-    scopus: 99
+    scopus: 100
     as_of: '2026-12-07'
     openalex: 113
     wos: 98
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000260898300011
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/jcc.21532:
     scopus: 21
     as_of: '2026-12-07'
@@ -5729,13 +6196,17 @@ metrics:
     wos: 22
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000280890700003
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/jcc.23188:
     scopus: 34
     as_of: '2026-12-07'
-    openalex: 39
+    openalex: 40
     wos: 34
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000315494000002
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/jcc.23257:
     scopus: 6
     as_of: '2026-12-07'
@@ -5743,6 +6214,8 @@ metrics:
     wos: 8
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000318250200005
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/jcc.23580:
     scopus: 4
     as_of: '2026-12-07'
@@ -5750,6 +6223,8 @@ metrics:
     wos: 3
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000333588400006
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/jcc.70293:
     scopus: 1
     as_of: '2026-12-07'
@@ -5769,12 +6244,14 @@ metrics:
     openalex_as_of: '2026-12-22'
     scopus_as_of: '2026-12-22'
   10.1002/qua.24869:
-    scopus: 66
+    scopus: 67
     as_of: '2026-12-07'
-    openalex: 76
+    openalex: 78
     wos: 68
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000349978300005
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1002/wcms.1561:
     scopus: 45
     as_of: '2026-12-07'
@@ -5798,6 +6275,8 @@ metrics:
     wos: 6
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000324311800021
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1016/j.chempr.2018.03.020:
     scopus: 138
     as_of: '2026-12-07'
@@ -5832,6 +6311,8 @@ metrics:
     wos: 6
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000293214900059
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1016/j.cplett.2016.09.054:
     scopus: 3
     as_of: '2026-12-07'
@@ -5839,6 +6320,8 @@ metrics:
     wos: 3
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000387193100008
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1016/j.dyepig.2022.110677:
     scopus: 5
     as_of: '2026-12-07'
@@ -5864,6 +6347,8 @@ metrics:
     wos: 6
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000344424500069
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1016/j.poly.2013.01.045:
     scopus: 25
     as_of: '2026-12-07'
@@ -5871,6 +6356,8 @@ metrics:
     wos: 25
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000317529700041
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1016/j.xcrp.2021.100339:
     scopus: 32
     as_of: '2026-12-07'
@@ -5896,6 +6383,8 @@ metrics:
     wos: 27
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000384952400020
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/acs.chemmater.5c01353:
     scopus: 7
     as_of: '2026-12-07'
@@ -5966,6 +6455,8 @@ metrics:
     wos: 21
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000356201700024
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/acs.jctc.5c00514:
     scopus: 3
     as_of: '2026-12-07'
@@ -5996,10 +6487,12 @@ metrics:
   10.1021/acs.jctc.6b00245:
     scopus: 61
     as_of: '2026-12-07'
-    openalex: 75
+    openalex: 73
     wos: 60
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000378016000014
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/acs.jctc.6c00412:
     scopus: 0
     as_of: '2026-12-07'
@@ -6066,10 +6559,12 @@ metrics:
   10.1021/acs.jpcc.6b07666:
     scopus: 61
     as_of: '2026-12-07'
-    openalex: 78
+    openalex: 79
     wos: 62
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000382596900015
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/acs.jpclett.0c01467:
     scopus: 26
     as_of: '2026-12-07'
@@ -6127,10 +6622,12 @@ metrics:
   10.1021/acs.jpclett.5b00198:
     scopus: 126
     as_of: '2026-12-07'
-    openalex: 160
+    openalex: 163
     wos: 122
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000353250500013
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/acs.jpclett.5c01024:
     scopus: 5
     as_of: '2026-12-07'
@@ -6199,34 +6696,44 @@ metrics:
     wos: 0
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000244467800038
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/ct100069q:
     scopus: 75
     as_of: '2026-12-07'
-    openalex: 79
+    openalex: 81
     wos: 71
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000276558100023
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/ct4007635:
     scopus: 129
     as_of: '2026-12-07'
-    openalex: 149
+    openalex: 153
     wos: 130
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000330142400031
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/ct6001785:
-    scopus: 66
+    scopus: 67
     as_of: '2026-12-07'
-    openalex: 70
+    openalex: 73
     wos: 65
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000244855300012
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/ct800509z:
     scopus: 24
     as_of: '2026-12-07'
-    openalex: 28
+    openalex: 29
     wos: 24
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000265991000004
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/ic050648i:
     scopus: 103
     as_of: '2026-12-07'
@@ -6248,6 +6755,8 @@ metrics:
     wos: 7
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000320015700031
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/ic5021077:
     scopus: 20
     as_of: '2026-12-07'
@@ -6255,6 +6764,8 @@ metrics:
     wos: 18
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000345264100036
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/ja036479n:
     scopus: 459
     as_of: '2026-12-07'
@@ -6269,13 +6780,17 @@ metrics:
     wos: 40
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000280861300063
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/ja208431r:
-    scopus: 437
+    scopus: 438
     as_of: '2026-12-07'
-    openalex: 508
+    openalex: 523
     wos: 435
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000298719800061
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/jacs.1c08176:
     scopus: 10
     as_of: '2026-12-07'
@@ -6315,10 +6830,12 @@ metrics:
   10.1021/jacs.5b05457:
     scopus: 45
     as_of: '2026-12-07'
-    openalex: 51
+    openalex: 52
     wos: 44
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000362628300028
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/jacs.5c06175:
     scopus: 13
     as_of: '2026-12-07'
@@ -6329,19 +6846,23 @@ metrics:
     openalex_as_of: '2026-12-22'
     scopus_as_of: '2026-12-22'
   10.1021/jacs.6b04539:
-    scopus: 92
+    scopus: 93
     as_of: '2026-12-07'
-    openalex: 117
+    openalex: 116
     wos: 92
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000378584600053
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/jacs.6b06188:
     scopus: 136
     as_of: '2026-12-07'
-    openalex: 164
+    openalex: 163
     wos: 133
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000381715700043
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/jacs.6b09598:
     scopus: 153
     as_of: '2026-12-07'
@@ -6403,13 +6924,17 @@ metrics:
     wos: 2
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000341121000021
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1021/jp903659u:
     scopus: 23
     as_of: '2026-12-07'
-    openalex: 28
+    openalex: 26
     wos: 22
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000269999100021
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1038/s41467-019-12986-w:
     scopus: 26
     as_of: '2026-12-07'
@@ -6456,12 +6981,14 @@ metrics:
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:001169143500006
     scopus_as_of: '2026-12-22'
   10.1039/b718821h:
-    scopus: 85
+    scopus: 86
     as_of: '2026-12-07'
-    openalex: 92
+    openalex: 94
     wos: 86
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000255445900011
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/b719615f:
     scopus: 44
     as_of: '2026-12-07'
@@ -6469,34 +6996,44 @@ metrics:
     wos: 43
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000256653000001
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/b911513g:
-    scopus: 215
+    scopus: 216
     as_of: '2026-12-07'
-    openalex: 252
+    openalex: 256
     wos: 215
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000271033200021
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c0cp01326a:
     scopus: 16
     as_of: '2026-12-07'
-    openalex: 22
+    openalex: 23
     wos: 18
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000284589900026
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c2cp41506b:
     scopus: 11
     as_of: '2026-12-07'
-    openalex: 14
+    openalex: 15
     wos: 12
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000307017800027
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c2cp43293e:
-    scopus: 64
+    scopus: 65
     as_of: '2026-12-07'
-    openalex: 80
+    openalex: 85
     wos: 69
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000311963200036
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c4dt02266a:
     scopus: 63
     as_of: '2026-12-07'
@@ -6504,13 +7041,17 @@ metrics:
     wos: 63
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000343961000038
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c4tc00466c:
     scopus: 57
     as_of: '2026-12-07'
-    openalex: 59
+    openalex: 60
     wos: 56
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000338646500018
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1039/c6ra24792j:
     scopus: 42
     as_of: '2026-12-07'
@@ -6824,48 +7365,62 @@ metrics:
     wos: 43
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000255456300009
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.2965131:
     scopus: 106
     as_of: '2026-12-07'
-    openalex: 113
+    openalex: 119
     wos: 103
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000258490600005
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.3066652:
-    scopus: 93
+    scopus: 94
     as_of: '2026-12-07'
-    openalex: 101
+    openalex: 104
     wos: 95
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000262965000006
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.4747341:
     scopus: 52
     as_of: '2026-12-07'
-    openalex: 59
+    openalex: 62
     wos: 51
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000308416800007
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.4870638:
     scopus: 10
     as_of: '2026-12-07'
-    openalex: 10
+    openalex: 11
     wos: 10
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000334836600012
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.4921635:
     scopus: 49
     as_of: '2026-12-07'
-    openalex: 58
+    openalex: 57
     wos: 49
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000356176600006
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.4939222:
     scopus: 34
     as_of: '2026-12-07'
-    openalex: 40
+    openalex: 39
     wos: 34
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000368617300003
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1063/1.5018895:
     scopus: 21
     as_of: '2026-12-07'
@@ -6945,6 +7500,8 @@ metrics:
     wos: 1
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000317024300002
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.3390/computation10020018:
     scopus: 8
     as_of: '2026-12-07'
@@ -7119,24 +7676,30 @@ metrics:
   10.1103/physrevb.88.245407:
     scopus: 20
     as_of: '2026-12-07'
-    openalex: 21
+    openalex: 22
     wos: 20
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000328577700005
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1103/physreve.93.062137:
     scopus: 26
     as_of: '2026-12-07'
-    openalex: 33
+    openalex: 32
     wos: 24
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000378376600003
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1103/physrevlett.116.085901:
     scopus: 40
     as_of: '2026-12-07'
-    openalex: 53
+    openalex: 51
     wos: 40
     wos_as_of: '2026-12-24'
     wos_url: https://www.webofscience.com/wos/woscc/full-record/WOS:000370817400014
+    openalex_as_of: '2026-12-28'
+    scopus_as_of: '2026-12-28'
   10.1103/qp52-s5d5:
     scopus: 11
     as_of: '2026-12-07'

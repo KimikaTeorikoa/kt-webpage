@@ -12,5 +12,5 @@
   {{- else if findRE `^https?://(dx\.)?doi\.org/10\.1101/` $url -}}
     {{- $name = "bioRxiv / medRxiv" -}}
   {{- end -}}
-  <a class="publication-entry__repository" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ if $name }}Preprint in {{ $name }}{{ else }}Repository{{ end }}</a>
+  <a class="publication-entry__repository" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ if $name }}{{ i18n "preprintIn" }} {{ $name }}{{ else }}{{ i18n "repository" }}{{ end }}</a>
 {{- end -}}

@@ -1,16 +1,24 @@
 {{ define "main" }}
+  {{ $member := . }}
+  {{ if ne .Lang "en" }}
+    {{ range .Translations }}
+      {{ if eq .Lang "en" }}
+        {{ $member = dict "Params" (merge .Params $.Params) "Title" $.Title }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
   <section class="page-content">
     <div class="container page-layout">
       <article class="prose prose--plain">
-        {{ partial "member-profile-block.html" . }}
+        {{ partial "member-profile-block.html" $member }}
         {{ if .Content }}
           {{ .Content }}
         {{ end }}
-        {{ if eq (.Params.template | default "regular") "tx1" }}
-          {{ partial "member-profile-tx1.html" . }}
+        {{ if eq ($member.Params.template | default "regular") "tx1" }}
+          {{ partial "member-profile-tx1.html" $member }}
         {{ else }}
-          {{ partial "member-publications-block.html" (dict "member" .) }}
-          {{ partial "member-theses-block.html" (dict "member" .) }}
+          {{ partial "member-publications-block.html" (dict "member" $member) }}
+          {{ partial "member-theses-block.html" (dict "member" $member) }}
         {{ end }}
       </article>
     </div>

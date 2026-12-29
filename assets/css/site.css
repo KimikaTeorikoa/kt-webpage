@@ -438,6 +438,11 @@ img {
   cursor: pointer;
 }
 
+.nav-item--language > a {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
 .nav-item.has-children > .nav-item__toggle::after {
   content: "";
   width: 0.42em;

@@ -97,7 +97,7 @@
             </h3>
             <p class="publication-entry__citation">
               {{ if eq $status "in_progress" }}
-                In progress{{ with $thesis.start_year }} since {{ . }}{{ else with $thesis.year }} since {{ . }}{{ end }}
+                {{ i18n "inProgress" }}{{ with $thesis.start_year }} {{ i18n "since" }} {{ . }}{{ else with $thesis.year }} {{ i18n "since" }} {{ . }}{{ end }}
               {{ else }}
                 {{ with $thesis.defense_date }}{{ . }}{{ else with $thesis.year }}{{ . }}{{ end }}
               {{ end }}
@@ -109,7 +109,7 @@
                 {{ else if $thesis.pdf_url }}
                   <a class="publication-entry__action" href="{{ $thesis.pdf_url }}">PDF</a>
                 {{ else }}
-                  <a class="publication-entry__action" href="{{ $thesis.original_url }}">Original link</a>
+                  <a class="publication-entry__action" href="{{ $thesis.original_url }}">{{ i18n "originalLink" }}</a>
                 {{ end }}
               </div>
             {{ end }}

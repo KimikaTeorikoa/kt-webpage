@@ -41,7 +41,7 @@
                   <path d="M5 20.25h14v-1.5h-1.5V4.5a.75.75 0 0 0-.75-.75h-9.5a.75.75 0 0 0-.75.75v14.25H5v1.5zm3-15h8v13.5h-2.25v-2.5a.75.75 0 0 0-.75-.75h-2a.75.75 0 0 0-.75.75v2.5H8V5.25zm1.75 2.25v1.5h1.5V7.5h-1.5zm3 0v1.5h1.5V7.5h-1.5zm-3 3v1.5h1.5v-1.5h-1.5zm3 0v1.5h1.5v-1.5h-1.5z" fill="currentColor"/>
                 </svg>
               </span>
-              <span><strong>Office:</strong> {{ . }}</span>
+              <span><strong>{{ i18n "office" }}:</strong> {{ . }}</span>
             </p>
           {{ end }}
           {{ with $member.Params.location }}
@@ -51,7 +51,7 @@
                   <path d="M12 21s-6.5-5.8-6.5-11A6.5 6.5 0 0 1 12 3.5 6.5 6.5 0 0 1 18.5 10c0 5.2-6.5 11-6.5 11zm0-8a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" fill="currentColor"/>
                 </svg>
               </span>
-              <span><strong>Location:</strong> {{ . }}</span>
+              <span><strong>{{ i18n "location" }}:</strong> {{ . }}</span>
             </p>
           {{ end }}
           {{ with $member.Params.phone }}
@@ -61,7 +61,7 @@
                   <path d="M7.2 4.25h2.1c.36 0 .67.25.74.61l.6 3.19a.75.75 0 0 1-.22.68l-1.54 1.5a13.86 13.86 0 0 0 4.89 4.89l1.5-1.54a.75.75 0 0 1 .68-.22l3.19.6c.36.07.61.38.61.74v2.1a1.2 1.2 0 0 1-1.2 1.2h-.8C10.15 19 5 13.85 5 7.45v-.8a1.2 1.2 0 0 1 1.2-1.2z" fill="currentColor"/>
                 </svg>
               </span>
-              <span><strong>Phone:</strong> {{ . }}</span>
+              <span><strong>{{ i18n "phone" }}:</strong> {{ . }}</span>
             </p>
           {{ end }}
           {{ with $member.Params.email }}
@@ -71,7 +71,7 @@
                   <path d="M3.75 6.5h16.5A1.75 1.75 0 0 1 22 8.25v7.5a1.75 1.75 0 0 1-1.75 1.75H3.75A1.75 1.75 0 0 1 2 15.75v-7.5A1.75 1.75 0 0 1 3.75 6.5zm0 1.5v.2l8.25 5.6 8.25-5.6V8H3.75zm16.5 8V9.98l-7.76 5.27a.75.75 0 0 1-.98 0L3.75 9.98V16h16.5z" fill="currentColor"/>
                 </svg>
               </span>
-              <span><strong>Email:</strong> {{ . }}</span>
+              <span><strong>{{ i18n "email" }}:</strong> {{ . }}</span>
             </p>
           {{ end }}
           {{ with $member.Params.cv }}

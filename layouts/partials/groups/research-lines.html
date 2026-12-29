@@ -12,10 +12,10 @@
 {{ $groupHome := in (slice "polkt" "biokt") $page.Section }}
 
 {{ if gt (len $lines) 0 }}
-<div class="research-lines-page{{ if eq $page.Section "matcat" }} research-lines-page--matcat-home{{ else if eq $page.Section "isom" }} research-lines-page--isom-home{{ else if $groupHome }} research-lines-page--group-home{{ end }}" aria-label="Research lines for {{ $page.Title }}">
+<div class="research-lines-page{{ if eq $page.Section "matcat" }} research-lines-page--matcat-home{{ else if eq $page.Section "isom" }} research-lines-page--isom-home{{ else if $groupHome }} research-lines-page--group-home{{ end }}" aria-label="{{ i18n "researchLines" }}: {{ $page.Title }}">
   {{ if or (in (slice "matcat" "isom") $page.Section) $groupHome }}
     <header class="research-lines-section-heading">
-      <h2>Research Lines</h2>
+      <h2>{{ i18n "researchLines" }}</h2>
     </header>
   {{ end }}
   {{ if ne $intro "" }}
@@ -41,6 +41,9 @@
         {{- $groupKey = or $last $page.Section $page.Page.Section "matcat" -}}
       {{- end -}}
       {{ $href := printf "%s/research/%s/" (print $groupKey) $slug | relURL }}
+      {{ if and (eq $groupKey "matcat") (eq $page.Lang "eu") }}
+        {{ $href = printf "eu/%s/research/%s/" $groupKey $slug | relURL }}
+      {{ end }}
       {{ $imagePath := index $imageOverrides $slug | default $ln.image }}
 
       <a class="research-line-card research-line-card--{{ $mod }} research-line-card--{{ $groupKey }}{{ if eq $page.Section "matcat" }} research-line-card--matcat-home{{ else if eq $page.Section "isom" }} research-line-card--isom-home{{ else if $groupHome }} research-line-card--group-home{{ end }}" href="{{ $href }}">
@@ -63,7 +66,7 @@
           {{ if $excerpt }}
             <p>{{ $excerpt }}{{ if not $ln.card_excerpt }}…{{ end }}</p>
           {{ end }}
-          <p class="research-line-card__cta">Learn more →</p>
+          <p class="research-line-card__cta">{{ i18n "learnMore" }} →</p>
         </div>
       </a>
     {{ end }}

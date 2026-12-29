@@ -7,10 +7,10 @@
   {{ $later = where $ranges "start" "gt" .start }}
 {{ end }}
 {{ if or $previous $later }}
-  <nav class="member-publication-range-nav" aria-label="Publication periods">
+  <nav class="member-publication-range-nav" aria-label="{{ i18n "publicationPeriods" }}">
     {{ with $previous }}
       <div>
-        <span>{{ if $current }}Previous:{{ else }}Publication periods:{{ end }}</span>
+        <span>{{ if $current }}{{ i18n "previous" }}{{ else }}{{ i18n "publicationPeriods" }}{{ end }}:</span>
         {{ range . }}
           <a href="#{{ .id }}" data-profile-view-link="{{ .id }}" data-profile-scroll>{{ .label }}</a>
         {{ end }}
@@ -18,7 +18,7 @@
     {{ end }}
     {{ with $later }}
       <div>
-        <span>Later:</span>
+        <span>{{ i18n "later" }}:</span>
         {{ range . }}
           <a href="#{{ .id }}" data-profile-view-link="{{ .id }}" data-profile-scroll>{{ .label }}</a>
         {{ end }}
