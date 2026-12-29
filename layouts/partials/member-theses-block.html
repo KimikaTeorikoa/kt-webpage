@@ -1,8 +1,8 @@
 {{ $member := .member }}
 {{ $status := .status | default "" }}
-{{ $sectionTitle := .title | default "Supervised theses" }}
+{{ $sectionTitle := .title | default (i18n "supervisedTheses") }}
 {{ $sectionID := .id | default "member-theses" }}
-{{ $emptyMessage := .empty_message | default "No theses listed." }}
+{{ $emptyMessage := .empty_message | default (i18n "noTheses") }}
 {{ $memberTheses := $member.Params.theses_in_progress | default (slice) }}
 {{ $profileNames := slice }}
 {{ with $member.Params.publication_names }}

@@ -37,6 +37,8 @@ class MatcatI18nTests(unittest.TestCase):
                     self.assertIn('<html lang="eu">', basque)
                     self.assertIn(f'href="/chemistry/theory/eu/{path}" hreflang="eu"', english)
                     self.assertIn(f'href="/chemistry/theory/{path}" hreflang="en"', basque)
+                    self.assertIn('class="nav-item nav-item--language"', english)
+                    self.assertIn('class="nav-item nav-item--language"', basque)
                     self.assertIn(f'{BASE}eu/matcat/research/', basque)
 
             en_members = (site / "matcat/members/index.html").read_text()
@@ -44,7 +46,7 @@ class MatcatI18nTests(unittest.TestCase):
             self.assertIn("Elisa Jimenez-Izal", eu_members)
             self.assertEqual(en_members.count('class="member-card member-card--'), eu_members.count('class="member-card member-card--'))
             self.assertIn('href="/chemistry/theory/eu/matcat/people/jose-m-mercero/"', eu_members)
-            self.assertIn('href="/chemistry/theory/matcat/people/elisa-jimenez-izal/"', eu_members)
+            self.assertIn('href="/chemistry/theory/eu/matcat/people/elisa-jimenez-izal/"', eu_members)
             en_pubs = (site / "matcat/publications/index.html").read_text()
             eu_pubs = (site / "eu/matcat/publications/index.html").read_text()
             self.assertGreater(en_pubs.count("data-publication-item"), 0)
@@ -90,6 +92,27 @@ class MatcatI18nTests(unittest.TestCase):
                 set(re.findall(r'https://doi.org/[^" ]+', en_profile)),
                 set(re.findall(r'https://doi.org/[^" ]+', eu_profile)),
             )
+            profiles = (
+                ("people/jesus-m-ugalde/", "KT laborategiko zuzendaria", "Kimika kuantikoak"),
+                ("matcat/people/elisa-jimenez-izal/", "MatCat-KT taldeko zuzendarikidea", "katalisi heterogeneoan"),
+                ("isom/people/elixabete-rezabal/", "ISoM-KT taldeko zuzendaria", "Irakasle titularra"),
+            )
+            for path, role, content in profiles:
+                with self.subTest(profile=path):
+                    english = (site / path / "index.html").read_text()
+                    basque = (site / "eu" / path / "index.html").read_text()
+                    self.assertIn(f'href="/chemistry/theory/eu/{path}" hreflang="eu" lang="eu">Eu</a>', english)
+                    self.assertIn(f'href="/chemistry/theory/{path}" hreflang="en" lang="en">Eng</a>', basque)
+                    self.assertIn('class="nav-item nav-item--language"', english)
+                    self.assertIn('class="nav-item nav-item--language"', basque)
+                    self.assertIn(role, basque)
+                    self.assertIn(content, basque)
+                    self.assertIn("Argitalpenak", basque)
+                    en_dois = set(re.findall(r'https://doi.org/[^" ]+', english))
+                    self.assertTrue(en_dois)
+                    self.assertEqual(en_dois, set(re.findall(r'https://doi.org/[^" ]+', basque)))
+                    self.assertEqual(english.count('class="publication-entry"'), basque.count('class="publication-entry"'))
+                    self.assertIn("ISoM-KT" if "elixabete" in path else "EHU", basque)
 
 
 if __name__ == "__main__":

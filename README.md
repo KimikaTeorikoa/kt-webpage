@@ -199,10 +199,10 @@ MatCat has English pages at `/matcat/` and Basque translations at
 `*.eu.md`; keep corresponding research-line slugs and links in sync when
 editing them. The language switch links corresponding translated pages.
 Publication records, selected research-line publications, contacts and member
-data are shared with the English site. Jose M. Mercero's profile has a Basque
-translation in `content/people/jose-m-mercero.eu.md`; keep its translated
-projects and teaching in sync with the English profile. Other member profiles
-remain in English.
+data are shared with the English site. Basque profile translations are stored
+alongside the English profiles in `content/people/*.eu.md`; keep translated
+projects and teaching in sync with their English counterparts. Untranslated
+profiles remain in English.
 Interface translations used by these pages live in `i18n/en.yaml` and
 `i18n/eu.yaml`. Other groups have not yet been translated.
 

@@ -1,6 +1,6 @@
 {{ $member := .member }}
 {{ $sectionID := .section_id | default "" }}
-{{ $sectionTitle := .title | default "Publications" }}
+{{ $sectionTitle := .title | default (i18n "publications") }}
 {{ $minimumYear := .minimum_year | default 0 }}
 {{ $maximumYear := .maximum_year | default 0 }}
 {{ $publicationType := .type | default "" }}

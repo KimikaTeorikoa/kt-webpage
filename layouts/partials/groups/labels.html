@@ -1,6 +1,9 @@
 {{- $labels := slice -}}
 {{- range .ids -}}
   {{- $groupPage := site.GetPage (printf "/%s/" .) -}}
+  {{- if or (not $groupPage) (not $groupPage.Params.research_group_card) -}}
+    {{- $groupPage = (index hugo.Sites 0).GetPage (printf "/%s/" .) -}}
+  {{- end -}}
   {{- $label := . -}}
   {{- with $groupPage -}}
     {{- with .Params.research_group_card -}}

@@ -93,7 +93,7 @@
         {{ if not $isSubgroup }}
           <li class="nav-item{{ if hasPrefix $current "/contact/" }} is-active{{ end }}"><a href="{{ "contact/" | absURL }}">Contact</a></li>
         {{ end }}
-        {{ if eq $menuKey "matcat" }}
+        {{ if or (eq $menuKey "matcat") (eq .Section "people") }}
           {{ range $.Translations }}
             <li class="nav-item nav-item--language"><a href="{{ .RelPermalink }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}">{{ .Language.Label }}</a></li>
           {{ end }}
