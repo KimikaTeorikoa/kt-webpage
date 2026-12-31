@@ -312,6 +312,11 @@ on the saved per-publication dates. A value of zero means at least one linked
 publication is already due. These are eligibility dates, not guaranteed cron
 execution dates: weekends, sleep and errors can delay updates.
 Dry-run results are not used in the countdown.
+Changes to citation counts for Jose M. Mercero's publications are also logged
+with source, DOI, title and old and new counts. Matches use the author's
+`publication_names` in `content/people/jose-m-mercero.md` and `profile_ids`;
+`None` means no previous count. Dry-run changes are explicitly labelled and
+are not saved. Cron's `--log-file` determines where these messages are written.
 
 For a one-DOI pilot that calls both APIs but does not write data:
 

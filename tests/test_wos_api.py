@@ -126,6 +126,48 @@ class WosApiTests(unittest.TestCase):
         self.assertNotIn("10.1000/failed", summary)
         self.assertIn("2", summary.splitlines()[0])
 
+    def test_mercero_wos_dry_run_reports_first_count_without_saving(self) -> None:
+        args = SimpleNamespace(limit=None, source="wos", force=True, write=False,
+                               wos_key_file=None, wos_thursday_schedule=False)
+        publication = {"doi": "10.1000/a", "year": 2025, "title": "A study",
+                       "authors": ["J.M. Mercero"]}
+        with (
+            patch.object(updater, "load_publications", return_value=[publication]),
+            patch.object(updater, "load_links", return_value={}),
+            patch.object(updater, "load_citation_metrics", return_value={}),
+            patch.object(updater, "get_keychain_api_key", return_value="secret"),
+            patch.object(updater, "fetch_wos_citations", return_value=(0, "url")),
+            patch.object(updater, "save_metrics") as save,
+            self.assertLogs(updater.LOGGER, level="INFO") as logs,
+        ):
+            self.assertEqual(updater.run_update(args), 0)
+        self.assertIn(
+            "Jose M. Mercero citation change (dry run): wos | 10.1000/a | A study | None -> 0",
+            "\n".join(logs.output),
+        )
+        save.assert_not_called()
+
+    def test_mercero_wos_change_uses_count_before_in_place_update(self) -> None:
+        args = SimpleNamespace(limit=None, source="wos", force=True, write=True,
+                               wos_key_file=None, wos_thursday_schedule=False)
+        publication = {"doi": "10.1000/a", "year": 2025, "title": "A study",
+                       "authors": ["J. M. Mercero"]}
+        with (
+            patch.object(updater, "load_publications", return_value=[publication]),
+            patch.object(updater, "load_links", return_value={}),
+            patch.object(updater, "load_citation_metrics", return_value={"10.1000/a": {"wos": 3}}),
+            patch.object(updater, "get_keychain_api_key", return_value="secret"),
+            patch.object(updater, "fetch_wos_citations", return_value=(5, "url")),
+            patch.object(updater, "save_metrics") as save,
+            self.assertLogs(updater.LOGGER, level="INFO") as logs,
+        ):
+            self.assertEqual(updater.run_update(args), 0)
+        self.assertIn(
+            "Jose M. Mercero citation change: wos | 10.1000/a | A study | 3 -> 5",
+            "\n".join(logs.output),
+        )
+        save.assert_called_once()
+
     def test_wos_summary_when_nothing_is_due(self) -> None:
         args = SimpleNamespace(limit=None, source="wos", force=False, write=False,
                                wos_key_file=None, wos_thursday_schedule=True)

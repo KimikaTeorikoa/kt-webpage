@@ -26,9 +26,15 @@
       <a class="institution-logo institution-logo--ehu" href="https://www.ehu.eus" aria-label="EHU">
         <img src="{{ "images/institutions/ehu.svg" | absURL }}" alt="EHU">
       </a>
-      <a class="institution-logo institution-logo--ikerbasque" href="https://www.ikerbasque.net" aria-label="Ikerbasque">
-        <img src="{{ "images/institutions/ikerbasque.png" | absURL }}" alt="Ikerbasque">
-      </a>
+      {{ if and .IsHome (eq .Lang "en") }}<div class="footer-institution">{{ end }}
+        <a class="institution-logo institution-logo--ikerbasque" href="https://www.ikerbasque.net" aria-label="Ikerbasque">
+          <img src="{{ "images/institutions/ikerbasque.png" | absURL }}" alt="Ikerbasque">
+        </a>
+        {{ if and .IsHome (eq .Lang "en") }}
+          {{ $updated := now }}
+          <p class="footer-updated">Last updated: <time datetime="{{ $updated.Format "2006-01-02" }}">{{ $updated.Format "2 January 2006" }}</time></p>
+        </div>
+        {{ end }}
     </div>
   </div>
 </footer>

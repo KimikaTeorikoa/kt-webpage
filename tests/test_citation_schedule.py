@@ -172,6 +172,43 @@ class CitationScheduleTests(unittest.TestCase):
             self.assertEqual(updater.run_update(args), 0)
         self.assertCountEqual(lookup.call_args.args[0], ["10.1000/recent", "10.1000/monthly"])
 
+    def test_mercero_changes_include_title_source_and_previous_count(self) -> None:
+        args = SimpleNamespace(limit=None, source="both", force=True, write=True,
+                               wos_thursday_schedule=False, scopus_key_file=None)
+        publications = [
+            {"doi": "10.1000/a", "year": 2025, "title": "Mercero article",
+             "authors": ["J. M. Mercero"]},
+            {"doi": "10.1000/b", "year": 2025, "title": "Other article",
+             "authors": ["Other Author"]},
+            {"doi": "10.1000/c", "year": 2025, "title": "Profile match",
+             "profile_ids": ["jose-m-mercero"]},
+        ]
+        links = {item["doi"]: {"openalex": "link", "scopus": "link"} for item in publications}
+        metrics = {
+            "10.1000/a": {"openalex": 2, "scopus": 4},
+            "10.1000/b": {"openalex": 2, "scopus": 4},
+            "10.1000/c": {"openalex": 2, "scopus": 4},
+        }
+        with (
+            patch.object(updater, "load_publications", return_value=publications),
+            patch.object(updater, "load_links", return_value=links),
+            patch.object(updater, "load_citation_metrics", return_value=metrics),
+            patch.object(updater, "resolve_openalex_records", return_value=(
+                {doi: {"citations": 3} for doi in links}, [],
+            )),
+            patch.object(updater, "get_keychain_api_key", return_value="secret"),
+            patch.object(updater, "fetch_citation_count", side_effect=[4, 5, 6]),
+            patch.object(updater, "save_metrics"),
+            self.assertLogs(updater.LOGGER, level="INFO") as logs,
+        ):
+            self.assertEqual(updater.run_update(args), 0)
+        changes = [line for line in logs.output if "Jose M. Mercero citation change" in line]
+        self.assertEqual(len(changes), 3)
+        self.assertTrue(any("openalex | 10.1000/a | Mercero article | 2 -> 3" in line for line in changes))
+        self.assertTrue(any("openalex | 10.1000/c | Profile match | 2 -> 3" in line for line in changes))
+        self.assertTrue(any("scopus | 10.1000/c | Profile match | 4 -> 6" in line for line in changes))
+        self.assertFalse(any("Other article" in line for line in changes))
+
     @patch("update_citation_metrics.subprocess.run")
     def test_reads_api_key_from_keychain_without_printing_it(self, run: MagicMock) -> None:
         run.return_value = SimpleNamespace(stdout="fresh-test-key\n")

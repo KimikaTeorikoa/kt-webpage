@@ -26,8 +26,10 @@ from enrich_publication_links import (
     load_links,
     load_publications,
     normalize_doi,
+    normalize_name,
     resolve_openalex_records,
 )
+from group_metadata import ROOT, load_front_matter
 from scopus_api import fetch_citation_count
 from wos_api import WosFatalError, fetch_wos_citations
 
@@ -39,6 +41,7 @@ LOCK_FILE = Path.home() / "LANA" / "Web" / "LOGs" / ".citation-update.lock"
 SOURCES = ("openalex", "scopus")
 WOS_KEYCHAIN_SERVICE = "kt-hugoblox-prototype-wos-api"
 LOGGER = logging.getLogger("citation_updater")
+MERCERO_PROFILE = ROOT / "content" / "people" / "jose-m-mercero.md"
 
 
 def configure_logging(log_file: Path, quiet: bool) -> None:
@@ -244,6 +247,40 @@ def collect_publication_data(
     return years, inline_metrics, errors
 
 
+def mercero_publication_titles(publications: list[dict[str, Any]]) -> dict[str, str]:
+    profile = load_front_matter(MERCERO_PROFILE)
+    aliases = profile.get("publication_names")
+    if not isinstance(aliases, list) or not aliases:
+        raise ValueError(f"{MERCERO_PROFILE}: publication_names must be a non-empty list.")
+    normalized_aliases = {"".join(normalize_name(str(alias))) for alias in aliases}
+    titles: dict[str, str] = {}
+    for item in publications:
+        if not item.get("doi"):
+            continue
+        authors = item.get("authors") or []
+        if "jose-m-mercero" not in (item.get("profile_ids") or []) and not any(
+            "".join(normalize_name(str(author))) in normalized_aliases for author in authors
+        ):
+            continue
+        doi = normalize_doi(str(item["doi"]))
+        title = item.get("title")
+        if not isinstance(title, str) or not title.strip():
+            LOGGER.warning("%s: Jose M. Mercero publication has no title.", doi)
+            title = "[title unavailable]"
+        titles.setdefault(doi, " ".join(title.split()))
+    return titles
+
+
+def log_mercero_change(
+    titles: dict[str, str], doi: str, source: str, previous: Any, count: int, write: bool,
+) -> None:
+    if doi in titles and previous != count:
+        LOGGER.info(
+            "Jose M. Mercero citation change%s: %s | %s | %s | %r -> %s",
+            "" if write else " (dry run)", source, doi, titles[doi], previous, count,
+        )
+
+
 def is_wos_preprint(item: dict[str, Any]) -> bool:
     doi = normalize_doi(str(item.get("doi") or ""))
     source = str(item.get("journal") or "").casefold()
@@ -347,6 +384,7 @@ def run_update(args: argparse.Namespace) -> int:
     metrics = load_citation_metrics()
     saved_metrics = {doi: entry.copy() for doi, entry in metrics.items()} if not args.write else metrics
     years, inline_metrics, errors = collect_publication_data(publications)
+    mercero_titles = mercero_publication_titles(publications)
     excluded_dois = {
         normalize_doi(str(item["doi"]))
         for item in publications
@@ -474,6 +512,7 @@ def run_update(args: argparse.Namespace) -> int:
                     wos_previous[doi] = metrics.get(doi, {}).get(
                         "wos", inline_metrics.get(doi, {}).get("wos")
                     )
+                    log_mercero_change(mercero_titles, doi, "wos", wos_previous[doi], count, args.write)
                     if args.write:
                         entry = metrics.setdefault(doi, {})
                         entry.update({"wos": count, "wos_as_of": as_of, "wos_url": url})
@@ -496,6 +535,8 @@ def run_update(args: argparse.Namespace) -> int:
                 else metrics.get(doi, {}).get(source, inline_metrics.get(doi, {}).get(source))
             )
             LOGGER.info("%s: %s %r -> %s", source, doi, previous, count)
+            if source != "wos":
+                log_mercero_change(mercero_titles, doi, source, previous, count, args.write)
             entry = metrics.setdefault(doi, {})
             entry[source] = count
             entry[f"{source}_as_of"] = as_of

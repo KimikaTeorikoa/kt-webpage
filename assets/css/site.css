@@ -2482,6 +2482,23 @@ a.matcat-topic-card:hover .matcat-topic-card__cta {
   max-width: 170px;
 }
 
+.footer-institution {
+  position: relative;
+}
+
+.footer-updated {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.7rem;
+  font-style: italic;
+  text-align: center;
+  white-space: nowrap;
+}
+
 .institution-logo:hover {
   opacity: 0.82;
   transform: translateY(-1px);

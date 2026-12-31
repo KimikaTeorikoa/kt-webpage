@@ -3,6 +3,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 
 
@@ -24,11 +25,20 @@ PAGES = (
 class MatcatI18nTests(unittest.TestCase):
     def test_translations_navigation_and_shared_data(self):
         with tempfile.TemporaryDirectory() as output:
+            before_build = date.today()
             subprocess.run(
                 ["hugo", "--source", str(ROOT), "--baseURL", BASE, "--destination", output, "--quiet"],
                 check=True, capture_output=True, text=True,
             )
+            after_build = date.today()
             site = Path(output)
+            home = (site / "index.html").read_text()
+            updated = re.search(r'<p class="footer-updated">Last updated: <time datetime="([^"]+)">([^<]+)</time></p>', home)
+            self.assertIsNotNone(updated)
+            self.assertIn(date.fromisoformat(updated.group(1)), (before_build, after_build))
+            updated_date = date.fromisoformat(updated.group(1))
+            self.assertEqual(updated.group(2), f"{updated_date.day} {updated_date:%B %Y}")
+            self.assertNotIn('class="footer-updated"', (site / "matcat/index.html").read_text())
             for path in PAGES:
                 english = (site / path / "index.html").read_text()
                 basque = (site / "eu" / path / "index.html").read_text()
