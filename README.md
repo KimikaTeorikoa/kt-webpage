@@ -298,11 +298,11 @@ checking institutional access. Never put the key in this repository or share it.
 ## Updating citation counts
 
 `scripts/update_citation_metrics.py` checks linked publications and refreshes
-only counts that are due: every 15 days for publications under 10 years old,
-every 21 days for publications 10–19 years old, and once per calendar month
-for older publications. OpenAlex and Scopus check dates are stored separately.
-If the monthly group and the under-10-year group are due on the same weekday,
-the monthly group is deferred to the next weekday run to spread the API work.
+only counts that are due: every 7 days for publications aged 0–4 years,
+every 14 days for those aged 5–14 years, every 21 days for those aged 15–29
+years, and once per calendar month for those aged 30 years or more. Age is
+the current calendar year minus the publication year. OpenAlex, Scopus and WoS
+check dates are stored separately.
 The command is a dry run unless `--write` is supplied. Every run records its
 start, results/errors and exit status in
 `~/LANA/Web/LOGs/citation-update.log`; logs rotate daily and retain
@@ -310,7 +310,7 @@ start, results/errors and exit status in
 Each run also logs the earliest eligible check for OpenAlex and Scopus, based
 on the saved per-publication dates. A value of zero means at least one linked
 publication is already due. These are eligibility dates, not guaranteed cron
-execution dates: weekends, sleep, errors and monthly deferral can delay updates.
+execution dates: weekends, sleep and errors can delay updates.
 Dry-run results are not used in the countdown.
 
 For a one-DOI pilot that calls both APIs but does not write data:
@@ -347,9 +347,9 @@ normal Git workflow.
 The updater supports the **Web of Science Starter API** with a plan that returns
 times cited. The Free Trial plan does not include them. It searches each DOI in
 the Core Collection and stores an exact match's count, date and record link;
-ambiguous or missing results are reported, not treated as zero. Each WoS count
-is due after seven days regardless of publication age. Existing OpenAlex and
-Scopus schedules and the default `--source both` remain unchanged.
+ambiguous or missing results are reported, not treated as zero. WoS uses the
+same age-based schedule described above, independently of OpenAlex and Scopus.
+The default `--source both` still selects only OpenAlex and Scopus.
 For a manually verified match, `wos_uid` in the metrics sidecar pins the WoS
 record for subsequent refreshes, including records without a DOI.
 Set `citation_updates_excluded: true` on a publication to exclude its DOI
@@ -375,21 +375,22 @@ python3 scripts/update_citation_metrics.py --source wos --force --limit 1 --wos-
 ```
 
 After confirming access and results, add `--write` to store successful
-counts. To refresh WoS on Thursdays and retry overdue records on following
-days, add the following to the existing crontab, using the actual absolute
+counts. To check for due WoS updates daily, add the following to the existing
+crontab, using the actual absolute
 paths and leaving other jobs intact:
 
 ```cron
-30 9 * * * cd "/absolute/path/to/repository" && "/absolute/path/to/python3" scripts/update_citation_metrics.py --source wos --wos-thursday-schedule --write --quiet --wos-key-file "/absolute/path/to/wos-api.key"
+30 9 * * * cd "/absolute/path/to/repository" && "/absolute/path/to/python3" scripts/update_citation_metrics.py --source wos --write --quiet --wos-key-file "/absolute/path/to/wos-api.key"
 ```
 
 The script stops on authentication, quota, server, network or missing-entitlement
 errors and retains successful results. Runs are locked to avoid overlapping
 sidecar writes. A 404 or unmatched DOI is reported and retried on the next
 scheduled run, including daily retries for records without a match. The daily
-cron check refreshes each successful record once per Thursday-to-Wednesday
-cycle. It requires the Mac to be awake at the scheduled time on at least one of those days;
-it does not publish or commit changes automatically.
+cron check refreshes only records due under the age-based schedule. The old
+`--wos-thursday-schedule` option remains accepted for existing cron jobs,
+but no longer selects a Thursday cycle. The Mac must be awake for cron to run;
+the job does not publish or commit changes automatically.
 Each WoS run ends with a log summary of DOIs whose citation counts changed,
 including newly retrieved counts (`None` indicates no previous value).
 The summary covers successful results only; any errors are reported separately.

@@ -73,33 +73,14 @@ class WosApiTests(unittest.TestCase):
             fetch_wos_citations("10.1000/example", "secret")
         self.assertNotIn("secret", str(raised.exception))
 
-    def test_weekly_schedule(self) -> None:
-        from datetime import date
-        metric = {"wos": 5, "wos_as_of": "2026-12-01"}
-        self.assertFalse(updater.is_due(metric, "doi", "wos", 2000, date(2026, 12, 7), False))
-        self.assertTrue(updater.is_due(metric, "doi", "wos", 2000, date(2026, 12, 8), False))
-
-    def test_thursday_schedule_retries_after_missed_run_and_resets_on_thursday(self) -> None:
-        from datetime import date
-        metric = {"wos": 5, "wos_as_of": "2026-12-09"}
-        def due(today):
-            return updater.is_due(metric, "doi", "wos", 2000, today, False, True)
-
-        self.assertFalse(due(date(2026, 12, 9)))
-        self.assertTrue(due(date(2026, 12, 10)))
-        self.assertTrue(due(date(2026, 12, 11)))
-        metric["wos_as_of"] = "2026-12-11"
-        self.assertFalse(due(date(2026, 12, 16)))
-        self.assertTrue(due(date(2026, 12, 17)))
-
-    def test_thursday_scheduled_run_retries_only_unchecked_records(self) -> None:
+    def test_legacy_thursday_option_uses_age_schedule(self) -> None:
         from datetime import date
         args = SimpleNamespace(limit=None, source="wos", force=False, write=False,
                                wos_key_file=None, wos_thursday_schedule=True)
         publications = [{"doi": "10.1000/a", "year": 2025}, {"doi": "10.1000/b", "year": 2025}]
         metrics = {
-            "10.1000/a": {"wos": 1, "wos_as_of": "2026-12-10"},
-            "10.1000/b": {"wos": 1, "wos_as_of": "2026-12-09"},
+            "10.1000/a": {"wos": 1, "wos_as_of": "2026-12-09"},
+            "10.1000/b": {"wos": 1, "wos_as_of": "2026-12-04"},
         }
         with (
             patch.object(updater, "date") as clock,
@@ -108,11 +89,13 @@ class WosApiTests(unittest.TestCase):
             patch.object(updater, "load_citation_metrics", return_value=metrics),
             patch.object(updater, "get_keychain_api_key", return_value="secret"),
             patch.object(updater, "fetch_wos_citations", return_value=(2, "https://example.test/record")) as fetch,
+            self.assertLogs(updater.LOGGER, level="WARNING") as logs,
         ):
             clock.today.return_value = date(2026, 12, 11)
             clock.fromisoformat.side_effect = date.fromisoformat
             self.assertEqual(updater.run_update(args), 0)
         fetch.assert_called_once_with("10.1000/b", "secret")
+        self.assertIn("deprecated", "\n".join(logs.output))
 
     def test_wos_change_summary_includes_only_changed_and_new_counts(self) -> None:
         args = SimpleNamespace(limit=None, source="wos", force=True, write=True,
@@ -278,6 +261,8 @@ class WosApiTests(unittest.TestCase):
             site = Path(directory)
             (site / "layouts" / "partials").mkdir(parents=True)
             (site / "data" / "publications").mkdir(parents=True)
+            (site / "i18n").mkdir()
+            shutil.copy(root / "i18n" / "en.yaml", site / "i18n")
             (site / "hugo.toml").write_text('baseURL = "https://example.test/"\n', encoding="utf-8")
             (site / "layouts" / "index.html").write_text(
                 '{{ partial "publication-citation-metrics.html" (dict "doi" "10.1000/example") }}',
@@ -296,9 +281,10 @@ class WosApiTests(unittest.TestCase):
             subprocess.run(["hugo", "--source", str(site), "--quiet"], check=True, capture_output=True)
             html = (site / "public" / "index.html").read_text(encoding="utf-8")
             self.assertIn('alt="Web of Science"', html)
+            self.assertIn("Times cited", html)
             self.assertIn('Web of Science: 0 citations', html)
             self.assertIn("WOS:000123", html)
-            self.assertIn("2026-12-09", html)
+            self.assertIn("as of 2026-12-09", html)
 
 
 if __name__ == "__main__":

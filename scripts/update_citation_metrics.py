@@ -66,9 +66,11 @@ def configure_logging(log_file: Path, quiet: bool) -> None:
 
 def interval_days(year: int, today: date) -> int | None:
     age = today.year - year
-    if age < 10:
-        return 15
-    if age < 20:
+    if age < 5:
+        return 7
+    if age < 15:
+        return 14
+    if age < 30:
         return 21
     return None
 
@@ -121,18 +123,12 @@ def is_due(
     year: int,
     today: date,
     force: bool,
-    wos_thursday_schedule: bool = False,
 ) -> bool:
     if force or record.get(source) is None:
         return True
     checked = last_checked(record, doi, source)
     if checked is None:
         return True
-    if source == "wos":
-        if wos_thursday_schedule:
-            latest_thursday = today - timedelta(days=(today.weekday() - 3) % 7)
-            return checked < latest_thursday
-        return today >= checked + timedelta(days=7)
     return next_source_check(record, doi, source, year, today) <= today
 
 
@@ -166,35 +162,6 @@ def log_next_source_checks(
             days = (next_date - today).days
             label = "already due" if days == 0 else next_date.isoformat()
             LOGGER.info("%s: next eligible check in %d day(s) (%s).", source, days, label)
-
-
-def defer_monthly_during_recent_run(
-    due_by_source: dict[str, list[str]],
-    years: dict[str, int],
-    today: date,
-    force: bool,
-) -> int:
-    if force:
-        return 0
-    has_recent_due = any(
-        today.year - years[doi] < 10
-        for source_dois in due_by_source.values()
-        for doi in source_dois
-    )
-    if not has_recent_due:
-        return 0
-
-    monthly_dois = {
-        doi
-        for source_dois in due_by_source.values()
-        for doi in source_dois
-        if today.year - years[doi] >= 20
-    }
-    if not monthly_dois:
-        return 0
-    for source, source_dois in due_by_source.items():
-        due_by_source[source] = [doi for doi in source_dois if doi not in monthly_dois]
-    return len(monthly_dois)
 
 
 def get_keychain_api_key(service: str = KEYCHAIN_SERVICE) -> str:
@@ -346,7 +313,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--wos-thursday-schedule",
         action="store_true",
-        help="Refresh WoS counts not checked since the latest Thursday.",
+        help="Legacy cron option; WoS now uses the same age-based schedule as other sources.",
     )
     parser.add_argument(
         "--log-file",
@@ -369,6 +336,10 @@ def run_update(args: argparse.Namespace) -> int:
     if args.limit is not None and args.limit < 1:
         LOGGER.error("--limit must be a positive integer.")
         return 2
+    if args.wos_thursday_schedule:
+        LOGGER.warning(
+            "--wos-thursday-schedule is deprecated; WoS now uses the age-based schedule."
+        )
 
     today = date.today()
     publications = load_publications()
@@ -415,7 +386,6 @@ def run_update(args: argparse.Namespace) -> int:
                     year,
                     today,
                     args.force,
-                    wos_thursday_schedule=args.wos_thursday_schedule,
                 )
             except ValueError as error:
                 errors.append(str(error))
@@ -423,16 +393,6 @@ def run_update(args: argparse.Namespace) -> int:
                 due = True
             if due:
                 due_by_source[source].append(doi)
-
-    scheduled_sources = {source: dois for source, dois in due_by_source.items() if source != "wos"}
-    deferred_monthly_count = defer_monthly_during_recent_run(scheduled_sources, years, today, args.force)
-    due_by_source.update(scheduled_sources)
-    if deferred_monthly_count:
-        LOGGER.info(
-            "Deferred %d monthly DOI because recent-article counts are due; "
-            "they will be retried on the next weekday run.",
-            deferred_monthly_count,
-        )
 
     due_dois = sorted({doi for source_dois in due_by_source.values() for doi in source_dois})
     if args.limit is not None:
